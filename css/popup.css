@@ -1,0 +1,129 @@
+/* Safari shows its translucent popover material through a transparent page, so pin an opaque surface. */
+html, body { background: var(--bg); }
+/* Safari caps a popover near 600 px and clips the rest instead of scrolling; three provider cards pass that.
+   html must not be visible-overflow, or body's overflow moves to the viewport and body never scrolls. */
+html { overflow: hidden; }
+body {
+  width: 328px;
+  max-height: 572px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 0;
+  padding: 14px;
+  font-family: -apple-system, system-ui, sans-serif;
+  color: var(--text);
+}
+[hidden] { display: none !important; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#setup header { justify-content: flex-start; }
+h1 { font-size: 14px; margin: 0; }
+.brand { display: flex; align-items: center; gap: 6px; }
+h2 { font-size: 13px; margin: 0 0 2px; }
+p { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+a { color: var(--link); }
+
+button {
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.primary { background: #4f46e5; color: #fff; }
+button.secondary { background: var(--secondary); color: #fff; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.icon {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  background: none;
+  color: var(--muted);
+  border-radius: 6px;
+}
+button.icon:hover { background: var(--hover); color: var(--text); }
+button.icon svg { width: 20px; height: 20px; fill: currentColor; }
+button.link {
+  width: auto;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.row > span:first-child { color: var(--text-2); }
+select, input.key {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 7px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.voice { display: flex; align-items: center; gap: 4px; }
+.voice select { flex: 1; min-width: 0; }
+.voice .icon { flex: none; }
+.speed { display: flex; align-items: center; gap: 8px; }
+.speed input { flex: 1; accent-color: #4f46e5; }
+.speed output { width: 34px; text-align: right; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+.expressiveness { grid-template-columns: auto 1fr; margin-bottom: 8px; }
+
+.pair { display: flex; gap: 8px; }
+.note {
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--hover);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.hint { margin-bottom: 12px; }
+.first-use { margin: 10px 0 0; }
+.first-use button { margin-top: 8px; }
+
+.card { padding: 12px 0; border-top: 1px solid var(--line); }
+.card input.key { margin-bottom: 8px; }
+.key-set {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.status { margin-top: 8px; font-size: 12px; color: var(--text-2); white-space: pre-wrap; }
+.status:empty { display: none; }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--error); }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--faint);
+}
+footer a { color: var(--faint); }

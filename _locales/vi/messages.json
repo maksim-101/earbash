@@ -1,0 +1,326 @@
+{
+  "extension_name": {
+    "message": "Earbash: giọng nói tự nhiên cho bài viết trên web"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: giọng nói tự nhiên cho bài viết trên web"
+  },
+  "options_heading": {
+    "message": "Tùy Chọn"
+  },
+  "options_voice_label": {
+    "message": "Giọng đọc"
+  },
+  "options_voicegroup_offline": {
+    "message": "Giọng đọc ngoại tuyến"
+  },
+  "options_voicegroup_standard": {
+    "message": "Giọng đọc chuẩn"
+  },
+  "options_voicegroup_premium": {
+    "message": "Giọng đọc chất lượng cao"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Giọng AI thử nghiệm"
+  },
+  "options_voicegroup_additional": {
+    "message": "Bổ sung thêm giọng đọc"
+  },
+  "options_add_more_languages": {
+    "message": "Thêm nhiều ngôn ngữ hơn"
+  },
+  "options_enable_custom_voices": {
+    "message": "Bật giọng nói tùy chỉnh"
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Cài đặt giọng Pocket TTS..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Cài đặt giọng NghiTTS..."
+  },
+  "options_rate_label": {
+    "message": "Tốc độ đọc"
+  },
+  "options_rate_warning": {
+    "message": "Lưu ý: một số tiếng nói có thể không hoạt động ở tốc độ cao."
+  },
+  "options_pitch_label": {
+    "message": "Giọng cao/thấp"
+  },
+  "options_volume_label": {
+    "message": "Volume"
+  },
+  "options_show_highlighting": {
+    "message": "Highlight câu đang đọc"
+  },
+  "options_highlighting_off": {
+    "message": "Tắt"
+  },
+  "options_highlighting_popup": {
+    "message": "Hiển thị trong cửa sổ bật lên"
+  },
+  "options_highlighting_window": {
+    "message": "Hiển thị trong cửa sổ riêng"
+  },
+  "options_highlighting_reader": {
+    "message": "Hiển thị ở chế độ đọc"
+  },
+  "reader_play": {
+    "message": "Phát"
+  },
+  "reader_pause": {
+    "message": "Tạm dừng"
+  },
+  "reader_stop": {
+    "message": "Dừng"
+  },
+  "reader_forward": {
+    "message": "Tiến tới"
+  },
+  "reader_rewind": {
+    "message": "Lùi lại"
+  },
+  "reader_settings": {
+    "message": "Cài đặt"
+  },
+  "reader_display_settings": {
+    "message": "Cài đặt hiển thị"
+  },
+  "reader_expand": {
+    "message": "Mở rộng"
+  },
+  "reader_close": {
+    "message": "Đóng"
+  },
+  "reader_text_size": {
+    "message": "Cỡ chữ"
+  },
+  "reader_size_small": {
+    "message": "Nhỏ"
+  },
+  "reader_size_medium": {
+    "message": "Vừa"
+  },
+  "reader_size_large": {
+    "message": "Lớn"
+  },
+  "reader_typography": {
+    "message": "Kiểu chữ"
+  },
+  "reader_serif": {
+    "message": "Có chân"
+  },
+  "reader_sans": {
+    "message": "Không chân"
+  },
+  "reader_theme": {
+    "message": "Giao diện"
+  },
+  "reader_theme_light": {
+    "message": "Sáng"
+  },
+  "reader_theme_dark": {
+    "message": "Tối"
+  },
+  "reader_by": {
+    "message": "Tác giả: $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Phát thanh"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Sử dụng tab riêng biệt"
+  },
+  "options_audio_playback_embedded": {
+    "message": "trong trang"
+  },
+  "options_hotkeys_link": {
+    "message": "Chỉnh sửa phím tắt"
+  },
+  "options_test_button": {
+    "message": "Kiểm Tra"
+  },
+  "options_reset_button": {
+    "message": "Reset"
+  },
+  "options_stop_button": {
+    "message": "Dừng"
+  },
+  "options_logged_in_as": {
+    "message": "đăng nhập như"
+  },
+  "options_account_button": {
+    "message": "Tài khoản"
+  },
+  "options_logout_button": {
+    "message": "Đăng xuất"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash sử dụng tab này để phát lại âm thanh. Tab này sẽ tự động đóng sau 5 phút không hoạt động."
+  },
+  "player_hidethistab_link": {
+    "message": "Ẩn tab này"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Ẩn tab này?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Nếu bạn ẩn tab này, Earbash sẽ phát âm thanh bên trong trang web hiện tại. Điều này có nghĩa là điều hướng khỏi trang sẽ khiến bài phát biểu dừng lại. (Cài đặt này có thể được hoàn nguyên từ trang Tùy chọn tiện ích mở rộng)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Ẩn tab"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Hủy bỏ"
+  },
+  "player_permission_dialog_title": {
+    "message": "Yêu cầu quyền"
+  },
+  "player_permission_dialog_body": {
+    "message": "Cho phép Earbash để phát âm thanh?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Cho phép"
+  },
+  "context_read_selection": {
+    "message": "Đọc"
+  },
+  "error_no_text": {
+    "message": "Không tìm thấy bất kỳ văn bản nào để đọc"
+  },
+  "error_no_voice": {
+    "message": "Chưa thiết lập giọng nói tự nhiên cho '{lang}'. Nhấp vào biểu tượng Earbash, rồi nhấp Setup."
+  },
+  "error_page_unreadable": {
+    "message": "Không thể đọc to trang web này"
+  },
+  "error_file_access": {
+    "message": "Bạn cần cấp quyền Earbash cho các URL của tệp trong phần mở rộng [cài đặt](open-extension-settings)"
+  },
+  "error_add_permissions": {
+    "message": "Bạn cần cấp thêm [quyền](request-permissions) Earbash cho trang web này"
+  },
+  "error_login_required": {
+    "message": "Vui lòng [đăng nhập](sign-in) để sử dụng các giọng chất lượng cao"
+  },
+  "error_voice_unavailable": {
+    "message": "Giọng nói không khả dụng, vui lòng chọn một giọng nói khác"
+  },
+  "error_payment_required": {
+    "message": "Hết tín dụng"
+  },
+  "error_chatgpt": {
+    "message": "Nhấp vào biểu tượng loa bên cạnh mỗi câu trả lời để đọc to"
+  },
+  "languages_heading": {
+    "message": "Lựa chọn ngôn ngữ"
+  },
+  "languages_back_button": {
+    "message": "Trở về"
+  },
+  "playback_status_detected_language": {
+    "message": "Ngôn ngữ phát hiện: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Ngôn ngữ đọc: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Giọng đọc: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Xử lý: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Ngoại tuyến"
+  },
+  "playback_status_cloud": {
+    "message": "Đám mây"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Đang chuẩn bị giọng đọc…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Còn dưới 1 phút"
+  },
+  "playback_status_minutes_left": {
+    "message": "Còn khoảng $value$ phút",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Đang tải…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Đang tải $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Đã tạm dừng"
+  },
+  "playback_status_unavailable": {
+    "message": "Không có"
+  },
+  "playback_status_reading_controls": {
+    "message": "Điều khiển đọc"
+  },
+  "playback_status_report_issue": {
+    "message": "Báo cáo sự cố"
+  },
+  "playback_status_smaller_text": {
+    "message": "Giảm cỡ chữ"
+  },
+  "playback_status_larger_text": {
+    "message": "Tăng cỡ chữ"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Thu nhỏ cửa sổ bật lên"
+  },
+  "playback_status_larger_popup": {
+    "message": "Phóng to cửa sổ bật lên"
+  },
+  "options_voice_information": {
+    "message": "Thông tin giọng đọc"
+  },
+  "options_rate_information": {
+    "message": "Thông tin tốc độ"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Bật/tắt chế độ tối"
+  }
+}

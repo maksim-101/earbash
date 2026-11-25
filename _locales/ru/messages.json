@@ -1,0 +1,323 @@
+{
+  "extension_name": {
+    "message": "Earbash: естественные голоса для статей из интернета"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: естественные голоса для статей из интернета"
+  },
+  "options_heading": {
+    "message": "Параметры"
+  },
+  "options_voice_label": {
+    "message": "Голос"
+  },
+  "options_voicegroup_offline": {
+    "message": "Автономные голоса"
+  },
+  "options_voicegroup_standard": {
+    "message": "Стандартные голоса"
+  },
+  "options_voicegroup_premium": {
+    "message": "Премиум-голоса"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Экспериментальные AI-голоса"
+  },
+  "options_voicegroup_additional": {
+    "message": "Дополнительные голоса"
+  },
+  "options_add_more_languages": {
+    "message": "Добавить больше языков"
+  },
+  "options_enable_custom_voices": {
+    "message": "Включить пользовательские голоса"
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Установить голоса Pocket TTS..."
+  },
+  "options_rate_label": {
+    "message": "Скорость"
+  },
+  "options_rate_warning": {
+    "message": "Примечание: некоторые голоса могут не работать на высокой скорости."
+  },
+  "options_pitch_label": {
+    "message": "Высота"
+  },
+  "options_volume_label": {
+    "message": "Громкость"
+  },
+  "options_show_highlighting": {
+    "message": "Выделение текста"
+  },
+  "options_highlighting_off": {
+    "message": "Выключить"
+  },
+  "options_highlighting_popup": {
+    "message": "Показать во всплывающем окне"
+  },
+  "options_highlighting_window": {
+    "message": "Показать в отдельном окне"
+  },
+  "options_highlighting_reader": {
+    "message": "Показать в режиме чтения"
+  },
+  "reader_play": {
+    "message": "Воспроизвести"
+  },
+  "reader_pause": {
+    "message": "Пауза"
+  },
+  "reader_stop": {
+    "message": "Стоп"
+  },
+  "reader_forward": {
+    "message": "Вперёд"
+  },
+  "reader_rewind": {
+    "message": "Назад"
+  },
+  "reader_settings": {
+    "message": "Настройки"
+  },
+  "reader_display_settings": {
+    "message": "Настройки отображения"
+  },
+  "reader_expand": {
+    "message": "Развернуть"
+  },
+  "reader_close": {
+    "message": "Закрыть"
+  },
+  "reader_text_size": {
+    "message": "Размер текста"
+  },
+  "reader_size_small": {
+    "message": "Мелкий"
+  },
+  "reader_size_medium": {
+    "message": "Средний"
+  },
+  "reader_size_large": {
+    "message": "Крупный"
+  },
+  "reader_typography": {
+    "message": "Шрифт"
+  },
+  "reader_serif": {
+    "message": "С засечками"
+  },
+  "reader_sans": {
+    "message": "Без засечек"
+  },
+  "reader_theme": {
+    "message": "Тема"
+  },
+  "reader_theme_light": {
+    "message": "Светлая"
+  },
+  "reader_theme_dark": {
+    "message": "Тёмная"
+  },
+  "reader_by": {
+    "message": "Автор: $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Воспроизведение аудио"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Использовать отдельную вкладку"
+  },
+  "options_audio_playback_embedded": {
+    "message": "На странице"
+  },
+  "options_hotkeys_link": {
+    "message": "Изменить сочетания клавиш"
+  },
+  "options_test_button": {
+    "message": "Тест"
+  },
+  "options_reset_button": {
+    "message": "Сброс"
+  },
+  "options_stop_button": {
+    "message": "Остановить"
+  },
+  "options_logged_in_as": {
+    "message": "Вы вошли как"
+  },
+  "options_account_button": {
+    "message": "Аккаунт"
+  },
+  "options_logout_button": {
+    "message": "Выйти"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash использует эту вкладку для воспроизведения звука. Эта вкладка автоматически закроется через 5 минут бездействия."
+  },
+  "player_hidethistab_link": {
+    "message": "Скрыть эту вкладку"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Скрыть эту вкладку?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Если вы скроете эту вкладку, Earbash будет воспроизводить аудио на текущей веб-странице. Это означает, что переход со страницы приведет к остановке речи. (Эту настройку можно отменить на странице параметров расширения)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Скрывать"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Отмена"
+  },
+  "player_permission_dialog_title": {
+    "message": "Запрошено разрешение"
+  },
+  "player_permission_dialog_body": {
+    "message": "Разрешить Earbash воспроизводить звук?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Разрешать"
+  },
+  "context_read_selection": {
+    "message": "Прочитать вслух выделенный текст"
+  },
+  "error_no_text": {
+    "message": "Не удалось найти текст для чтения. Попробуйте сначала выделить текст, который хотите прочитать."
+  },
+  "error_no_voice": {
+    "message": "Для '{lang}' не настроен естественный голос. Нажмите на значок Earbash, затем на Setup."
+  },
+  "error_page_unreadable": {
+    "message": "Невозможно прочитать вслух этот сайт"
+  },
+  "error_file_access": {
+    "message": "Вам необходимо предоставить доступ для Earbash к URL-адресам файлов в расширении [настройки](open-extension-settings)"
+  },
+  "error_add_permissions": {
+    "message": "Вам необходимо предоставить Earbash дополнительные [разрешения](request-permissions) для этого веб-сайта."
+  },
+  "error_login_required": {
+    "message": "Пожалуйста, [войдите](sign-in), чтобы использовать Премиум-голоса"
+  },
+  "error_voice_unavailable": {
+    "message": "Голос недоступен, выберите другой"
+  },
+  "error_payment_required": {
+    "message": "Требуется оплата"
+  },
+  "error_chatgpt": {
+    "message": "Нажмите на значок динамика рядом с каждым ответом, чтобы прочитать его вслух"
+  },
+  "languages_heading": {
+    "message": "Параметры языка"
+  },
+  "languages_back_button": {
+    "message": "Вернуться к параметрам"
+  },
+  "playback_status_detected_language": {
+    "message": "Определённый язык: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Язык чтения: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Голос: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Обработка: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Офлайн"
+  },
+  "playback_status_cloud": {
+    "message": "В облаке"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Подготовка голоса…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Менее 1 мин"
+  },
+  "playback_status_minutes_left": {
+    "message": "Осталось ~ $value$ мин",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Загрузка…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Загрузка $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Приостановлено"
+  },
+  "playback_status_unavailable": {
+    "message": "Недоступно"
+  },
+  "playback_status_reading_controls": {
+    "message": "Настройки чтения"
+  },
+  "playback_status_report_issue": {
+    "message": "Сообщить о проблеме"
+  },
+  "playback_status_smaller_text": {
+    "message": "Уменьшить текст"
+  },
+  "playback_status_larger_text": {
+    "message": "Увеличить текст"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Уменьшить всплывающее окно"
+  },
+  "playback_status_larger_popup": {
+    "message": "Увеличить всплывающее окно"
+  },
+  "options_voice_information": {
+    "message": "Информация о голосе"
+  },
+  "options_rate_information": {
+    "message": "Информация о скорости"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Переключить тёмный режим"
+  }
+}

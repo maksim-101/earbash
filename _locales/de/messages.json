@@ -1,0 +1,347 @@
+{
+  "extension_name": {
+    "message": "Earbash: natürliche Stimmen für Webartikel"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: natürliche Stimmen für Webartikel"
+  },
+  "options_heading": {
+    "message": "Optionen"
+  },
+  "options_voice_label": {
+    "message": "Stimme"
+  },
+  "options_voicegroup_offline": {
+    "message": "Offline-Stimmen"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Experimentelle KI-Stimmen"
+  },
+  "options_voicegroup_standard": {
+    "message": "Standardstimmen"
+  },
+  "options_voicegroup_premium": {
+    "message": "Premium-Stimmen"
+  },
+  "options_voicegroup_additional": {
+    "message": "Zusätzliche Stimmen"
+  },
+  "options_add_more_languages": {
+    "message": "Weitere Sprachen hinzufügen..."
+  },
+  "options_enable_custom_voices": {
+    "message": "Benutzerdefinierte Stimmen aktivieren..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Pocket-TTS-Stimmen installieren..."
+  },
+  "options_rate_label": {
+    "message": "Geschwindigkeit"
+  },
+  "options_rate_warning": {
+    "message": "Hinweis: Einige Stimmen funktionieren möglicherweise nicht bei hoher Geschwindigkeit."
+  },
+  "options_pitch_label": {
+    "message": "Tonhöhe"
+  },
+  "options_volume_label": {
+    "message": "Lautstärke"
+  },
+  "options_show_highlighting": {
+    "message": "Texthervorhebung"
+  },
+  "options_highlighting_off": {
+    "message": "Ausschalten"
+  },
+  "options_highlighting_popup": {
+    "message": "Im Popup anzeigen"
+  },
+  "options_highlighting_window": {
+    "message": "In separatem Fenster anzeigen"
+  },
+  "options_highlighting_reader": {
+    "message": "Im Lesemodus anzeigen"
+  },
+  "reader_play": {
+    "message": "Wiedergabe"
+  },
+  "reader_pause": {
+    "message": "Pause"
+  },
+  "reader_stop": {
+    "message": "Stopp"
+  },
+  "reader_forward": {
+    "message": "Vorspulen"
+  },
+  "reader_rewind": {
+    "message": "Zurückspulen"
+  },
+  "reader_settings": {
+    "message": "Einstellungen"
+  },
+  "reader_display_settings": {
+    "message": "Anzeigeeinstellungen"
+  },
+  "reader_expand": {
+    "message": "Erweitern"
+  },
+  "reader_close": {
+    "message": "Schließen"
+  },
+  "reader_text_size": {
+    "message": "Textgröße"
+  },
+  "reader_size_small": {
+    "message": "Klein"
+  },
+  "reader_size_medium": {
+    "message": "Mittel"
+  },
+  "reader_size_large": {
+    "message": "Groß"
+  },
+  "reader_typography": {
+    "message": "Schrift"
+  },
+  "reader_serif": {
+    "message": "Serif"
+  },
+  "reader_sans": {
+    "message": "Sans"
+  },
+  "reader_theme": {
+    "message": "Design"
+  },
+  "reader_theme_light": {
+    "message": "Hell"
+  },
+  "reader_theme_dark": {
+    "message": "Dunkel"
+  },
+  "reader_local_file": {
+    "message": "Lokale Datei"
+  },
+  "reader_by": {
+    "message": "Von $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Audio-Wiedergabe"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Separaten Tab verwenden"
+  },
+  "options_audio_playback_embedded": {
+    "message": "Auf der Seite"
+  },
+  "options_hotkeys_link": {
+    "message": "Tastenkürzel bearbeiten"
+  },
+  "options_test_button": {
+    "message": "Testen"
+  },
+  "options_reset_button": {
+    "message": "Zurücksetzen"
+  },
+  "options_stop_button": {
+    "message": "Stoppen"
+  },
+  "options_logged_in_as": {
+    "message": "Angemeldet als"
+  },
+  "options_account_button": {
+    "message": "Konto"
+  },
+  "options_logout_button": {
+    "message": "Abmelden"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash spielt den Ton über diesen Tab ab. Er schließt sich nach 5 Minuten ohne Vorlesen von selbst."
+  },
+  "player_tab_explanation_session": {
+    "message": "Earbash spielt den Ton über diesen Tab ab, solange Seiten es nicht können. Er bleibt für diese Safari-Sitzung offen."
+  },
+  "player_hidethistab_link": {
+    "message": "Diesen Tab ausblenden"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Diesen Tab ausblenden?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Wenn Sie diesen Tab ausblenden, wird Earbash Audio innerhalb der aktuellen Webseite abspielen. Das bedeutet, dass das Verlassen der Seite die Sprachwiedergabe stoppt.\n\n(Diese Einstellung kann auf der Optionen-Seite der Erweiterung rückgängig gemacht werden)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Ausblenden"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Abbrechen"
+  },
+  "player_permission_dialog_title": {
+    "message": "Ton erlauben?"
+  },
+  "player_permission_dialog_body": {
+    "message": "Safari braucht einen Klick in diesem Tab, bevor Earbash Ton abspielen kann. Danach geht es gleich zurück zu deiner Seite."
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Ton erlauben"
+  },
+  "player_permission_dialog_cancel_button": {
+    "message": "Nicht jetzt"
+  },
+  "player_start_sound": {
+    "message": "Ton starten"
+  },
+  "context_read_selection": {
+    "message": "Markierten Text vorlesen"
+  },
+  "error_no_text": {
+    "message": "Kein Text zum Lesen gefunden, versuchen Sie zuerst den Text auszuwählen, den Sie lesen möchten"
+  },
+  "error_no_voice": {
+    "message": "Für '{lang}' ist keine natürliche Stimme eingerichtet. Klicke auf das Earbash-Symbol und dann auf Setup."
+  },
+  "error_page_unreadable": {
+    "message": "Diese Webseite kann nicht vorgelesen werden"
+  },
+  "error_pdf_unsupported": {
+    "message": "Earbash kann PDF-Dateien noch nicht vorlesen."
+  },
+  "error_local_not_html": {
+    "message": "Earbash liest nur HTML-Dateien vor."
+  },
+  "error_local_too_large": {
+    "message": "Diese Datei ist zu groß, als dass Earbash sie vorlesen könnte."
+  },
+  "error_automation_denied": {
+    "message": "Earbash darf Safari nicht nach lokalen Dateien fragen. Um es zu erlauben, öffne Systemeinstellungen › Datenschutz & Sicherheit › Automation › Earbash, schalte Safari ein und drücke dann noch einmal Play."
+  },
+  "error_file_access": {
+    "message": "Sie müssen Earbash Zugriff auf Datei-URLs in den [Einstellungen](open-extension-settings) der Erweiterung gewähren"
+  },
+  "error_add_permissions": {
+    "message": "Sie müssen Earbash zusätzliche [Berechtigungen](request-permissions) für diese Webseite gewähren"
+  },
+  "error_login_required": {
+    "message": "Bitte [anmelden](sign-in), um die Premium-Stimmen zu nutzen"
+  },
+  "error_voice_unavailable": {
+    "message": "Stimme nicht verfügbar, bitte wählen Sie eine andere"
+  },
+  "error_payment_required": {
+    "message": "Guthaben aufgebraucht"
+  },
+  "error_chatgpt": {
+    "message": "Klicken Sie auf das Lautsprecher-Symbol neben jeder Antwort, um sie vorzulesen"
+  },
+  "languages_heading": {
+    "message": "Sprachoptionen"
+  },
+  "languages_back_button": {
+    "message": "Zurück zu den Optionen"
+  },
+  "playback_status_detected_language": {
+    "message": "Erkannte Sprache: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Vorlesesprache: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Stimme: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Verarbeitung: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Offline"
+  },
+  "playback_status_cloud": {
+    "message": "Cloud"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Stimme wird vorbereitet…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Weniger als 1 Min."
+  },
+  "playback_status_minutes_left": {
+    "message": "Noch ~ $value$ Min.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Wird geladen…"
+  },
+  "playback_status_loading_engine": {
+    "message": "$value$ wird geladen…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Pausiert"
+  },
+  "playback_status_unavailable": {
+    "message": "Nicht verfügbar"
+  },
+  "playback_status_reading_controls": {
+    "message": "Leseeinstellungen"
+  },
+  "playback_status_report_issue": {
+    "message": "Problem melden"
+  },
+  "playback_status_smaller_text": {
+    "message": "Text verkleinern"
+  },
+  "playback_status_larger_text": {
+    "message": "Text vergrößern"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Popup verkleinern"
+  },
+  "playback_status_larger_popup": {
+    "message": "Popup vergrößern"
+  },
+  "options_voice_information": {
+    "message": "Informationen zur Stimme"
+  },
+  "options_rate_information": {
+    "message": "Informationen zur Geschwindigkeit"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Dunkelmodus umschalten"
+  }
+}

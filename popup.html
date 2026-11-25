@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Earbash</title>
+  <link rel="stylesheet" type="text/css" href="css/theme.css">
+  <link rel="stylesheet" type="text/css" href="css/popup.css">
+  <script src="js/rxjs.umd.min.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/messaging.js"></script>
+  <script src="js/tts-engines.js"></script>
+  <script src="js/local-address.js"></script>
+  <script src="js/popup.js"></script>
+</head>
+<body>
+  <section id="main">
+    <header>
+      <span class="brand"><img src="img/toolbar-32.png" width="16" height="16" alt=""><h1>Earbash</h1></span>
+      <button id="open-setup" class="icon" type="button" title="Setup" aria-label="Setup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </button>
+    </header>
+
+    <div id="no-keys" class="note" hidden>
+      No voice provider is set up yet. Add an API key under <a href="#" id="no-keys-setup">Setup</a> first.
+    </div>
+
+    <div id="voices">
+      <div class="row">
+        <span>German</span>
+        <span class="voice">
+          <select id="voice-de" data-lang="de" aria-label="German voice"></select>
+          <button class="icon preview" type="button" data-lang="de" title="Preview" aria-label="Preview German voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+        </span>
+      </div>
+      <div class="row">
+        <span>English</span>
+        <span class="voice">
+          <select id="voice-en" data-lang="en" aria-label="English voice"></select>
+          <button class="icon preview" type="button" data-lang="en" title="Preview" aria-label="Preview English voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
+        </span>
+      </div>
+      <label class="row">
+        <span>Speed</span>
+        <span class="speed">
+          <input id="rate" type="range" min="0.5" max="3" step="0.1"/>
+          <output id="rate-value"></output>
+        </span>
+      </label>
+    </div>
+
+    <div id="idle-controls">
+      <button id="play" class="primary" type="button">Play</button>
+    </div>
+    <div id="playing-controls" class="pair" hidden>
+      <button id="pause" class="secondary" type="button">Pause</button>
+      <button id="stop" class="secondary" type="button">Stop</button>
+    </div>
+    <div id="first-use" class="note first-use" hidden>
+      This is a file on your Mac. To read it, Earbash asks Safari for the page; macOS will ask you once to allow that.
+      <button id="continue" class="primary" type="button">Continue</button>
+    </div>
+    <div id="main-status" class="status"></div>
+  </section>
+
+  <section id="setup" hidden>
+    <header>
+      <button id="close-setup" class="icon" type="button" title="Back" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>
+      </button>
+      <h1>Setup</h1>
+    </header>
+    <p class="hint">Keys stay in this browser and go only to their own provider.</p>
+
+    <div class="card" data-provider="assemblyai">
+      <h2>AssemblyAI</h2>
+      <p>English voices, e.g. aai-charles.</p>
+      <div class="key-set"><span class="key-mask"></span><button class="link remove" type="button">Remove</button></div>
+      <input class="key" type="password" placeholder="API key" spellcheck="false" autocomplete="off"/>
+      <button class="save primary" type="button">Save and test</button>
+      <div class="status"></div>
+    </div>
+
+    <div class="card" data-provider="openrouter">
+      <h2>OpenRouter</h2>
+      <p>Google Gemini voices for German and English, e.g. Algenib. Billed by the length of the audio to your OpenRouter credit.</p>
+      <div class="key-set"><span class="key-mask"></span><button class="link remove" type="button">Remove</button></div>
+      <input class="key" type="password" placeholder="API key" spellcheck="false" autocomplete="off"/>
+      <button class="save primary" type="button">Save and test</button>
+      <div class="status"></div>
+    </div>
+
+    <div class="card" data-provider="qwen">
+      <h2>Qwen3-TTS-Flash</h2>
+      <p>German voices, e.g. Lenn and Andre. Alibaba Cloud Model Studio (Singapore).</p>
+      <div class="key-set"><span class="key-mask"></span><button class="link remove" type="button">Remove</button></div>
+      <input class="key" type="password" placeholder="API key" spellcheck="false" autocomplete="off"/>
+      <button class="save primary" type="button">Save and test</button>
+      <div class="status"></div>
+    </div>
+
+    <div class="card" data-provider="mistral">
+      <h2>Mistral Voxtral</h2>
+      <p>English voices and German (Heidi). Processed in the EU.</p>
+      <div class="key-set"><span class="key-mask"></span><button class="link remove" type="button">Remove</button></div>
+      <label class="row expressiveness" hidden>
+        <span>Expressiveness</span>
+        <span class="speed">
+          <input type="range" min="1" max="3" step="0.1"/>
+          <output></output>
+        </span>
+      </label>
+      <input class="key" type="password" placeholder="API key" spellcheck="false" autocomplete="off"/>
+      <button class="save primary" type="button">Save and test</button>
+      <div class="status"></div>
+    </div>
+
+    <footer><span id="version"></span><a href="js/debug.html" target="_blank">Debug</a></footer>
+  </section>
+</body>
+</html>

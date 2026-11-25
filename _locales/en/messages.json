@@ -1,0 +1,437 @@
+{
+  "advanced_back_to_options": {"message": "← Back to Options"},
+  "wr_help_order_body": {"message": "Plain-text rules run together in one pass, preferring longer matches. Regex rules run afterward, from top to bottom. Use $$1, $$2, etc. in regex replacements for captured groups."},
+  "wr_help_patterns_body": {"message": "Ask AI for a JavaScript regex pattern for your use case, without surrounding slashes or flags. Give examples of text to match and text to keep, then try it on a short sample."},
+  "wr_help_matching_body": {"message": "Plain text matches whole words or phrases, ignoring case. Regex matches patterns and is case-sensitive. Enter patterns without surrounding /slashes/ or flags."},
+  "wr_example_capture": {"message": "$$1 kilograms"},
+  "wr_example_result": {"message": "Reads “5kg” as “5 kilograms”."},
+  "wr_example_empty": {"message": "Leave empty"},
+  "wr_example_units": {"message": "Expand a unit after a number"},
+  "wr_example_references": {"message": "Remove references such as [12]"},
+  "wr_example_abbreviation": {"message": "Expand an abbreviation"},
+  "wr_example_pronunciation": {"message": "Change pronunciation"},
+  "wr_help_examples": {"message": "Examples"},
+  "wr_help_order": {"message": "Processing order"},
+  "wr_help_patterns": {"message": "Writing patterns"},
+  "wr_help_matching": {"message": "Matching"},
+  "wr_existing_invalid": {"message": "This rule is invalid or duplicated and is ignored. Edit or delete it."},
+  "wr_remove": {"message": "(empty)"},
+  "wr_delete": {"message": "Delete rule"},
+  "wr_edit": {"message": "Edit rule"},
+  "wr_cancel": {"message": "Cancel"},
+  "wr_add": {"message": "Add"},
+  "wr_save": {"message": "Save"},
+  "wr_required": {"message": "Enter text or a pattern to find."},
+  "wr_invalid": {"message": "Invalid regular expression. Check the pattern."},
+  "wr_duplicate": {"message": "A rule with this match type and search already exists."},
+  "wr_empty": {"message": "Leave Replace with empty to remove matching text."},
+  "wr_retry": {"message": "Retry"},
+  "wr_undo": {"message": "Undo"},
+  "wr_deleted": {"message": "Rule deleted."},
+  "wr_regex": {"message": "Regex"},
+  "wr_text": {"message": "Plain text"},
+  "wr_actions": {"message": "Actions"},
+  "wr_replace": {"message": "Replace with"},
+  "wr_find": {"message": "Find"},
+  "wr_type": {"message": "Match type"},
+  "extension_name": {
+    "message": "Earbash: natural voices for web articles"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: natural voices for web articles"
+  },
+  "options_heading": {
+    "message": "Options"
+  },
+  "options_voice_label": {
+    "message": "Voice"
+  },
+  "options_voicegroup_offline": {
+    "message": "Offline Voices"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Experimental AI Voices"
+  },
+  "options_voicegroup_standard": {
+    "message": "Standard Voices"
+  },
+  "options_voicegroup_premium": {
+    "message": "Premium Voices"
+  },
+  "options_voicegroup_additional": {
+    "message": "Additional Voices"
+  },
+  "options_add_more_languages": {
+    "message": "➕ Add more languages..."
+  },
+  "options_enable_custom_voices": {
+    "message": "🧩 Enable custom voices..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "⚡ Install Pocket TTS voices..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Enable Google Natural voices..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "⚡ Install NghiTTS voices..."
+  },
+  "options_rate_label": {
+    "message": "Speed"
+  },
+  "options_rate_warning": {
+    "message": "Note: some voices may not work at a high speed."
+  },
+  "options_pitch_label": {
+    "message": "Pitch"
+  },
+  "options_volume_label": {
+    "message": "Volume"
+  },
+  "options_show_highlighting": {
+    "message": "Text Highlighting"
+  },
+  "options_highlighting_off": {
+    "message": "Turn off"
+  },
+  "options_highlighting_popup": {
+    "message": "Show in popup"
+  },
+  "options_highlighting_window": {
+    "message": "Show in a separate window"
+  },
+  "options_highlighting_reader": {
+    "message": "Show in reader mode"
+  },
+  "reader_play": {
+    "message": "Play"
+  },
+  "reader_pause": {
+    "message": "Pause"
+  },
+  "reader_stop": {
+    "message": "Stop"
+  },
+  "reader_forward": {
+    "message": "Forward"
+  },
+  "reader_rewind": {
+    "message": "Rewind"
+  },
+  "reader_settings": {
+    "message": "Settings"
+  },
+  "reader_display_settings": {
+    "message": "Display settings"
+  },
+  "reader_expand": {
+    "message": "Expand"
+  },
+  "reader_close": {
+    "message": "Close"
+  },
+  "reader_text_size": {
+    "message": "Text size"
+  },
+  "reader_size_small": {
+    "message": "Small"
+  },
+  "reader_size_medium": {
+    "message": "Medium"
+  },
+  "reader_size_large": {
+    "message": "Large"
+  },
+  "reader_typography": {
+    "message": "Typography"
+  },
+  "reader_serif": {
+    "message": "Serif"
+  },
+  "reader_sans": {
+    "message": "Sans"
+  },
+  "reader_theme": {
+    "message": "Theme"
+  },
+  "reader_theme_light": {
+    "message": "Light"
+  },
+  "reader_theme_dark": {
+    "message": "Dark"
+  },
+  "reader_local_file": {
+    "message": "Local file"
+  },
+  "reader_by": {
+    "message": "By $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Audio Playback"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Use separate tab"
+  },
+  "options_audio_playback_embedded": {
+    "message": "In page"
+  },
+  "advanced_word_replacements_help": {
+    "message": "How to use word replacements"
+  },
+
+  "advanced_word_replacements_error_regex": {
+    "message": "Line $LINE$: invalid regular expression",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "advanced_word_replacements_title": {
+    "message": "Word replacements"
+  },
+
+  "advanced_word_replacements_saving": {
+    "message": "Saving…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Saved"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Couldn’t save"
+  },
+  "advanced_word_replacements_error_separator": {
+    "message": "Line $LINE$: missing “=”",
+    "placeholders": {
+      "line": {"content": "$1", "example": "3"}
+    }
+  },
+  "advanced_word_replacements_error_missing_word": {
+    "message": "Line $LINE$: add a word before “=”",
+    "placeholders": {
+      "line": {"content": "$1", "example": "3"}
+    }
+  },
+  "advanced_word_replacements_error_duplicate": {
+    "message": "Line $LINE$: the word $WORD$ is already replaced on line $FIRST_LINE$",
+    "placeholders": {
+      "line": {"content": "$1", "example": "5"},
+      "word": {"content": "$2", "example": "GIF"},
+      "first_line": {"content": "$3", "example": "2"}
+    }
+  },
+  "options_hotkeys_link": {
+    "message": "Edit shortcut keys"
+  },
+  "options_test_button": {
+    "message": "Test"
+  },
+  "options_stop_button": {
+    "message": "Stop"
+  },
+  "options_reset_button": {
+    "message": "Reset"
+  },
+  "options_logged_in_as": {
+    "message": "Logged in as"
+  },
+  "options_account_button": {
+    "message": "Account"
+  },
+  "options_logout_button": {
+    "message": "Logout"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash plays its audio from this tab. It closes by itself after 5 minutes without reading."
+  },
+  "player_tab_explanation_session": {
+    "message": "Earbash plays its audio from this tab while pages cannot. It stays open for this Safari session."
+  },
+  "player_hidethistab_link": {
+    "message": "Hide this tab"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Hide this tab?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "If you hide this tab, Earbash will play audio inside the current webpage. This means navigating away from the page will cause the speech to stop.\n\n(This setting can be reverted from the extension Options page)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Hide"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Cancel"
+  },
+  "player_permission_dialog_title": {
+    "message": "Allow sound?"
+  },
+  "player_permission_dialog_body": {
+    "message": "Safari needs one click on this tab before Earbash can play audio. You go back to your page right after."
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Allow sound"
+  },
+  "player_permission_dialog_cancel_button": {
+    "message": "Not now"
+  },
+  "player_start_sound": {
+    "message": "Start sound"
+  },
+  "context_read_selection": {
+    "message": "Read aloud selected text"
+  },
+  "error_no_text": {
+    "message": "Didn't find any text to read, try selecting the text you want to read first"
+  },
+  "error_no_voice": {
+    "message": "No natural voice is set up for '{lang}'. Click the Earbash icon, then Setup."
+  },
+  "error_page_access": {
+    "message": "Safari doesn't let Earbash read this page. On a website, allow Earbash under Safari Settings > Websites > Earbash, then press Play again."
+  },
+  "error_page_unreadable": {
+    "message": "Cannot read aloud this website"
+  },
+  "error_pdf_unsupported": {
+    "message": "Earbash can't read PDF files yet."
+  },
+  "error_local_not_html": {
+    "message": "Earbash reads only HTML files."
+  },
+  "error_local_too_large": {
+    "message": "This file is too large for Earbash to read."
+  },
+  "error_automation_denied": {
+    "message": "Earbash may not ask Safari for local files. To allow it, open System Settings › Privacy & Security › Automation › Earbash and turn on Safari, then press Play again."
+  },
+  "error_file_access": {
+    "message": "You need to grant Earbash access to file URLs in extension [settings](open-extension-settings)"
+  },
+  "error_add_permissions": {
+    "message": "You need to grant Earbash additional [permissions](request-permissions) for this website"
+  },
+  "error_login_required": {
+    "message": "Please [sign in](sign-in) to use the Premium Voices"
+  },
+  "error_voice_unavailable": {
+    "message": "Voice unavailable, please pick another"
+  },
+  "error_payment_required": {
+    "message": "Out of credits"
+  },
+  "error_chatgpt": {
+    "message": "Click the speaker icon next to each answer to read it aloud"
+  },
+  "languages_heading": {
+    "message": "Language Options"
+  },
+  "languages_back_button": {
+    "message": "Back to Options"
+  },
+  "playback_status_detected_language": {
+    "message": "Detected language: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Reading language: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Voice: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Processing: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Offline"
+  },
+  "playback_status_cloud": {
+    "message": "Cloud"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Preparing voice…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Less than 1 min"
+  },
+  "playback_status_minutes_left": {
+    "message": "~ $value$ min left",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Loading…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Loading $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Paused"
+  },
+  "playback_status_unavailable": {
+    "message": "Unavailable"
+  },
+  "playback_status_reading_controls": {
+    "message": "Reading controls"
+  },
+  "playback_status_report_issue": {
+    "message": "Report an issue"
+  },
+  "playback_status_smaller_text": {
+    "message": "Decrease text size"
+  },
+  "playback_status_larger_text": {
+    "message": "Increase text size"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Shrink popup"
+  },
+  "playback_status_larger_popup": {
+    "message": "Enlarge popup"
+  },
+  "options_voice_information": {
+    "message": "Voice information"
+  },
+  "options_rate_information": {
+    "message": "Speed information"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Toggle dark mode"
+  }
+}

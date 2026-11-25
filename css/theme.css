@@ -1,0 +1,33 @@
+/* Colour tokens shared by the popup and the player tab; dark follows the system. */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --text: #18181b;
+  --text-2: #3f3f46;
+  --muted: #71717a;
+  --faint: #a1a1aa;
+  --border: #d4d4d8;
+  --line: #e4e4e7;
+  --hover: #f4f4f5;
+  --secondary: #3f3f46;
+  --link: #0284c7;
+  --ok: #16a34a;
+  --error: #dc2626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #18181b;
+    --text: #f4f4f5;
+    --text-2: #d4d4d8;
+    --muted: #a1a1aa;
+    --faint: #71717a;
+    --border: #3f3f46;
+    --line: #27272a;
+    --hover: #27272a;
+    --secondary: #52525b;
+    --link: #38bdf8;
+    --ok: #4ade80;
+    --error: #f87171;
+  }
+}

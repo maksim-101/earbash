@@ -1,0 +1,323 @@
+{
+  "extension_name": {
+    "message": "Earbash: suara alami untuk artikel web"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: suara alami untuk artikel web"
+  },
+  "options_heading": {
+    "message": "Opsi"
+  },
+  "options_voice_label": {
+    "message": "Suara"
+  },
+  "options_voicegroup_offline": {
+    "message": "Suara Offline"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Suara AI Eksperimental"
+  },
+  "options_voicegroup_standard": {
+    "message": "Suara Standar"
+  },
+  "options_voicegroup_premium": {
+    "message": "Suara Premium"
+  },
+  "options_voicegroup_additional": {
+    "message": "Suara Tambahan"
+  },
+  "options_add_more_languages": {
+    "message": "Tambah lebih banyak bahasa..."
+  },
+  "options_enable_custom_voices": {
+    "message": "Aktifkan suara kustom..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Instal suara Pocket TTS..."
+  },
+  "options_rate_label": {
+    "message": "Kecepatan"
+  },
+  "options_rate_warning": {
+    "message": "Catatan: beberapa suara mungkin tidak berfungsi pada kecepatan tinggi."
+  },
+  "options_pitch_label": {
+    "message": "Nada"
+  },
+  "options_volume_label": {
+    "message": "Volume"
+  },
+  "options_show_highlighting": {
+    "message": "Penyorotan Teks"
+  },
+  "options_highlighting_off": {
+    "message": "Matikan"
+  },
+  "options_highlighting_popup": {
+    "message": "Tampilkan di popup"
+  },
+  "options_highlighting_window": {
+    "message": "Tampilkan di jendela terpisah"
+  },
+  "options_highlighting_reader": {
+    "message": "Tampilkan dalam mode baca"
+  },
+  "reader_play": {
+    "message": "Putar"
+  },
+  "reader_pause": {
+    "message": "Jeda"
+  },
+  "reader_stop": {
+    "message": "Berhenti"
+  },
+  "reader_forward": {
+    "message": "Maju"
+  },
+  "reader_rewind": {
+    "message": "Mundur"
+  },
+  "reader_settings": {
+    "message": "Setelan"
+  },
+  "reader_display_settings": {
+    "message": "Setelan tampilan"
+  },
+  "reader_expand": {
+    "message": "Perluas"
+  },
+  "reader_close": {
+    "message": "Tutup"
+  },
+  "reader_text_size": {
+    "message": "Ukuran teks"
+  },
+  "reader_size_small": {
+    "message": "Kecil"
+  },
+  "reader_size_medium": {
+    "message": "Sedang"
+  },
+  "reader_size_large": {
+    "message": "Besar"
+  },
+  "reader_typography": {
+    "message": "Tipografi"
+  },
+  "reader_serif": {
+    "message": "Serif"
+  },
+  "reader_sans": {
+    "message": "Sans"
+  },
+  "reader_theme": {
+    "message": "Tema"
+  },
+  "reader_theme_light": {
+    "message": "Terang"
+  },
+  "reader_theme_dark": {
+    "message": "Gelap"
+  },
+  "reader_by": {
+    "message": "Oleh $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Pemutaran Audio"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Gunakan tab terpisah"
+  },
+  "options_audio_playback_embedded": {
+    "message": "Di halaman"
+  },
+  "options_hotkeys_link": {
+    "message": "Edit tombol pintasan"
+  },
+  "options_test_button": {
+    "message": "Tes"
+  },
+  "options_reset_button": {
+    "message": "Reset"
+  },
+  "options_stop_button": {
+    "message": "Berhenti"
+  },
+  "options_logged_in_as": {
+    "message": "Masuk sebagai"
+  },
+  "options_account_button": {
+    "message": "Akun"
+  },
+  "options_logout_button": {
+    "message": "Keluar"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash menggunakan tab ini untuk pemutaran audio. Tab ini akan ditutup secara otomatis setelah 5 menit tidak ada aktivitas."
+  },
+  "player_hidethistab_link": {
+    "message": "Sembunyikan tab ini"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Sembunyikan tab ini?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Jika Anda menyembunyikan tab ini, Earbash akan memutar audio di dalam halaman web saat ini. Ini berarti meninggalkan halaman akan menyebabkan ucapan berhenti.\n\n(Pengaturan ini dapat dikembalikan dari halaman Opsi ekstensi)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Sembunyikan"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Batal"
+  },
+  "player_permission_dialog_title": {
+    "message": "Izin Diminta"
+  },
+  "player_permission_dialog_body": {
+    "message": "Izinkan Earbash memutar audio?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Izinkan"
+  },
+  "context_read_selection": {
+    "message": "Baca keras teks yang dipilih"
+  },
+  "error_no_text": {
+    "message": "Tidak menemukan teks untuk dibaca, coba pilih teks yang ingin Anda baca terlebih dahulu"
+  },
+  "error_no_voice": {
+    "message": "Belum ada suara alami yang disiapkan untuk '{lang}'. Klik ikon Earbash, lalu Setup."
+  },
+  "error_page_unreadable": {
+    "message": "Tidak dapat membaca keras situs web ini"
+  },
+  "error_file_access": {
+    "message": "Anda perlu memberikan akses Earbash ke URL file di [pengaturan](open-extension-settings) ekstensi"
+  },
+  "error_add_permissions": {
+    "message": "Anda perlu memberikan Earbash [izin](request-permissions) tambahan untuk situs web ini"
+  },
+  "error_login_required": {
+    "message": "Silakan [masuk](sign-in) untuk menggunakan Suara Premium"
+  },
+  "error_voice_unavailable": {
+    "message": "Suara tidak tersedia, silakan pilih yang lain"
+  },
+  "error_payment_required": {
+    "message": "Kredit habis"
+  },
+  "error_chatgpt": {
+    "message": "Klik ikon speaker di samping setiap jawaban untuk membacanya dengan keras"
+  },
+  "languages_heading": {
+    "message": "Opsi Bahasa"
+  },
+  "languages_back_button": {
+    "message": "Kembali ke Opsi"
+  },
+  "playback_status_detected_language": {
+    "message": "Bahasa terdeteksi: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Bahasa pembacaan: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Suara: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Pemrosesan: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Offline"
+  },
+  "playback_status_cloud": {
+    "message": "Cloud"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Menyiapkan suara…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Kurang dari 1 menit"
+  },
+  "playback_status_minutes_left": {
+    "message": "Sisa ~ $value$ menit",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Memuat…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Memuat $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Dijeda"
+  },
+  "playback_status_unavailable": {
+    "message": "Tidak tersedia"
+  },
+  "playback_status_reading_controls": {
+    "message": "Kontrol pembacaan"
+  },
+  "playback_status_report_issue": {
+    "message": "Laporkan masalah"
+  },
+  "playback_status_smaller_text": {
+    "message": "Perkecil teks"
+  },
+  "playback_status_larger_text": {
+    "message": "Perbesar teks"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Perkecil popup"
+  },
+  "playback_status_larger_popup": {
+    "message": "Perbesar popup"
+  },
+  "options_voice_information": {
+    "message": "Informasi suara"
+  },
+  "options_rate_information": {
+    "message": "Informasi kecepatan"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Beralih mode gelap"
+  }
+}

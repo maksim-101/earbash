@@ -1,0 +1,323 @@
+{
+  "extension_name": {
+    "message": "Earbash: voces naturales para artículos web"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: voces naturales para artículos web"
+  },
+  "options_heading": {
+    "message": "Configuración"
+  },
+  "options_voice_label": {
+    "message": "Voz"
+  },
+  "options_voicegroup_offline": {
+    "message": "Voces sin conexión"
+  },
+  "options_voicegroup_standard": {
+    "message": "Voces Estándar"
+  },
+  "options_voicegroup_premium": {
+    "message": "Voces Premium"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Voces de IA experimentales"
+  },
+  "options_voicegroup_additional": {
+    "message": "Voces adicionales"
+  },
+  "options_add_more_languages": {
+    "message": "Añadir más idiomas"
+  },
+  "options_enable_custom_voices": {
+    "message": "Habilitar voces personalizadas"
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Instalar voces Pocket TTS..."
+  },
+  "options_rate_label": {
+    "message": "Velocidad"
+  },
+  "options_rate_warning": {
+    "message": "Nota: algunas voces pueden no funcionar a alta velocidad."
+  },
+  "options_pitch_label": {
+    "message": "Tono"
+  },
+  "options_volume_label": {
+    "message": "Volumen"
+  },
+  "options_show_highlighting": {
+    "message": "Resaltado De Texto"
+  },
+  "options_highlighting_off": {
+    "message": "Apagar"
+  },
+  "options_highlighting_popup": {
+    "message": "Mostrar en ventana emergente"
+  },
+  "options_highlighting_window": {
+    "message": "Mostrar en una ventana separada"
+  },
+  "options_highlighting_reader": {
+    "message": "Mostrar en modo lectura"
+  },
+  "reader_play": {
+    "message": "Reproducir"
+  },
+  "reader_pause": {
+    "message": "Pausar"
+  },
+  "reader_stop": {
+    "message": "Detener"
+  },
+  "reader_forward": {
+    "message": "Avanzar"
+  },
+  "reader_rewind": {
+    "message": "Retroceder"
+  },
+  "reader_settings": {
+    "message": "Configuración"
+  },
+  "reader_display_settings": {
+    "message": "Opciones de visualización"
+  },
+  "reader_expand": {
+    "message": "Expandir"
+  },
+  "reader_close": {
+    "message": "Cerrar"
+  },
+  "reader_text_size": {
+    "message": "Tamaño del texto"
+  },
+  "reader_size_small": {
+    "message": "Pequeño"
+  },
+  "reader_size_medium": {
+    "message": "Mediano"
+  },
+  "reader_size_large": {
+    "message": "Grande"
+  },
+  "reader_typography": {
+    "message": "Tipografía"
+  },
+  "reader_serif": {
+    "message": "Serif"
+  },
+  "reader_sans": {
+    "message": "Sans"
+  },
+  "reader_theme": {
+    "message": "Tema"
+  },
+  "reader_theme_light": {
+    "message": "Claro"
+  },
+  "reader_theme_dark": {
+    "message": "Oscuro"
+  },
+  "reader_by": {
+    "message": "Por $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Reproducción de audio"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Usar pestaña separada"
+  },
+  "options_audio_playback_embedded": {
+    "message": "En pagina"
+  },
+  "options_hotkeys_link": {
+    "message": "Editar teclas de acceso directo"
+  },
+  "options_test_button": {
+    "message": "Probar"
+  },
+  "options_reset_button": {
+    "message": "Reiniciar"
+  },
+  "options_stop_button": {
+    "message": "Detener"
+  },
+  "options_logged_in_as": {
+    "message": "Conectado como"
+  },
+  "options_account_button": {
+    "message": "Cuenta"
+  },
+  "options_logout_button": {
+    "message": "Cerrar sesión"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash utiliza esta pestaña para la reproducción de audio. Esta pestaña se cerrará automáticamente después de 5 minutos sin actividad."
+  },
+  "player_hidethistab_link": {
+    "message": "Ocultar esta pestaña"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "¿Ocultar esta pestaña?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Si oculta esta pestaña, Earbash reproducirá audio dentro de la página web actual. Esto significa que navegar fuera de la página hará que el discurso se detenga. (Esta configuración se puede revertir desde la página Opciones de extensión)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Esconder"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Cancelar"
+  },
+  "player_permission_dialog_title": {
+    "message": "Permiso solicitado"
+  },
+  "player_permission_dialog_body": {
+    "message": "¿Permitir que Earbash reproduzca audio?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Permitir"
+  },
+  "context_read_selection": {
+    "message": "Leer en voz alta el texto seleccionado"
+  },
+  "error_no_text": {
+    "message": "No encontré ningún texto para leer"
+  },
+  "error_no_voice": {
+    "message": "No hay ninguna voz natural configurada para '{lang}'. Haz clic en el icono de Earbash y luego en Setup."
+  },
+  "error_page_unreadable": {
+    "message": "No puedo leer en voz alta este sitio web"
+  },
+  "error_file_access": {
+    "message": "Debe otorgar acceso de Earbash a las URL de los archivos en la extensión [configuración](open-extension-settings)"
+  },
+  "error_add_permissions": {
+    "message": "Debe conceder [permisos](request-permissions) adicionales para Earbash en este sitio web"
+  },
+  "error_login_required": {
+    "message": "Por favor [inicie sesión](sign-in) para utilizar las voces premium"
+  },
+  "error_voice_unavailable": {
+    "message": "Voz no disponible, por favor elija otro"
+  },
+  "error_payment_required": {
+    "message": "Sin creditos"
+  },
+  "error_chatgpt": {
+    "message": "Haga clic en el icono del altavoz junto a cada respuesta para leerla en voz alta"
+  },
+  "languages_heading": {
+    "message": "Opciones de lenguaje"
+  },
+  "languages_back_button": {
+    "message": "Volver a la configuración"
+  },
+  "playback_status_detected_language": {
+    "message": "Idioma detectado: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Idioma de lectura: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Voz: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Procesamiento: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Sin conexión"
+  },
+  "playback_status_cloud": {
+    "message": "Nube"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Preparando voz…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Menos de 1 min"
+  },
+  "playback_status_minutes_left": {
+    "message": "Quedan ~ $value$ min",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Cargando…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Cargando $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "En pausa"
+  },
+  "playback_status_unavailable": {
+    "message": "No disponible"
+  },
+  "playback_status_reading_controls": {
+    "message": "Controles de lectura"
+  },
+  "playback_status_report_issue": {
+    "message": "Informar de un problema"
+  },
+  "playback_status_smaller_text": {
+    "message": "Reducir el tamaño del texto"
+  },
+  "playback_status_larger_text": {
+    "message": "Aumentar el tamaño del texto"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Reducir la ventana emergente"
+  },
+  "playback_status_larger_popup": {
+    "message": "Ampliar la ventana emergente"
+  },
+  "options_voice_information": {
+    "message": "Información de la voz"
+  },
+  "options_rate_information": {
+    "message": "Información sobre la velocidad"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Alternar modo oscuro"
+  }
+}

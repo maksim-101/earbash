@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earbash</title>
+  <link rel="stylesheet" type="text/css" href="css/theme.css">
+  <link rel="stylesheet" type="text/css" href="css/player.css">
+
+  <script src="js/rxjs.umd.min.js"></script>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/messaging.js"></script>
+  <script src="js/tts-engines.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/document.js"></script>
+  <script src="js/player.js"></script>
+</head>
+<body>
+  <p class="intro">
+    <span data-i18n="player_tab_explanation"></span>
+    <span id="hidethistab-link" class="link" data-i18n="player_hidethistab_link"></span>
+  </p>
+
+  <button type="button" id="start-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg><span data-i18n="player_start_sound"></span></button>
+
+  <div class="backdrop" id="dialog-backdrop"></div>
+
+  <div class="modal" role="dialog" id="hidethistab-dialog">
+    <div class="card">
+      <h1 data-i18n="player_hidethistab_dialog_title"></h1>
+      <p data-i18n="player_hidethistab_dialog_body"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary btn-cancel" data-i18n="player_hidethistab_dialog_cancel_button"></button>
+        <button type="button" class="btn btn-primary btn-ok" data-i18n="player_hidethistab_dialog_ok_button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" role="dialog" id="audio-playback-permission-dialog">
+    <div class="card">
+      <h1 data-i18n="player_permission_dialog_title"></h1>
+      <p data-i18n="player_permission_dialog_body"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary close" data-i18n="player_permission_dialog_cancel_button"></button>
+        <button type="button" class="btn btn-primary" data-i18n="player_permission_dialog_ok_button"></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

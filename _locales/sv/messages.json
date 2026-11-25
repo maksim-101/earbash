@@ -1,0 +1,323 @@
+{
+  "extension_name": {
+    "message": "Earbash: naturliga röster för webbartiklar"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: naturliga röster för webbartiklar"
+  },
+  "options_heading": {
+    "message": "Alternativ"
+  },
+  "options_voice_label": {
+    "message": "Röst"
+  },
+  "options_voicegroup_offline": {
+    "message": "Offlineröster"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Experimentella AI-röster"
+  },
+  "options_voicegroup_standard": {
+    "message": "Standardröster"
+  },
+  "options_voicegroup_premium": {
+    "message": "Premiumröster"
+  },
+  "options_voicegroup_additional": {
+    "message": "Ytterligare röster"
+  },
+  "options_add_more_languages": {
+    "message": "Lägg till fler språk..."
+  },
+  "options_enable_custom_voices": {
+    "message": "Aktivera anpassade röster..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Installera Pocket-TTS-röster..."
+  },
+  "options_rate_label": {
+    "message": "Hastighet"
+  },
+  "options_rate_warning": {
+    "message": "Obs: vissa röster kanske inte fungerar vid hög hastighet."
+  },
+  "options_pitch_label": {
+    "message": "Tonhöjd"
+  },
+  "options_volume_label": {
+    "message": "Volym"
+  },
+  "options_show_highlighting": {
+    "message": "Textmarkering"
+  },
+  "options_highlighting_off": {
+    "message": "Stäng av"
+  },
+  "options_highlighting_popup": {
+    "message": "Visa i popup"
+  },
+  "options_highlighting_window": {
+    "message": "Visa i separat fönster"
+  },
+  "options_highlighting_reader": {
+    "message": "Visa i läsläge"
+  },
+  "reader_play": {
+    "message": "Spela"
+  },
+  "reader_pause": {
+    "message": "Pausa"
+  },
+  "reader_stop": {
+    "message": "Stoppa"
+  },
+  "reader_forward": {
+    "message": "Framåt"
+  },
+  "reader_rewind": {
+    "message": "Bakåt"
+  },
+  "reader_settings": {
+    "message": "Inställningar"
+  },
+  "reader_display_settings": {
+    "message": "Visningsinställningar"
+  },
+  "reader_expand": {
+    "message": "Expandera"
+  },
+  "reader_close": {
+    "message": "Stäng"
+  },
+  "reader_text_size": {
+    "message": "Textstorlek"
+  },
+  "reader_size_small": {
+    "message": "Liten"
+  },
+  "reader_size_medium": {
+    "message": "Mellan"
+  },
+  "reader_size_large": {
+    "message": "Stor"
+  },
+  "reader_typography": {
+    "message": "Typsnitt"
+  },
+  "reader_serif": {
+    "message": "Serif"
+  },
+  "reader_sans": {
+    "message": "Sans"
+  },
+  "reader_theme": {
+    "message": "Tema"
+  },
+  "reader_theme_light": {
+    "message": "Ljust"
+  },
+  "reader_theme_dark": {
+    "message": "Mörkt"
+  },
+  "reader_by": {
+    "message": "Av $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Ljuduppspelning"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Använd separat flik"
+  },
+  "options_audio_playback_embedded": {
+    "message": "På sidan"
+  },
+  "options_hotkeys_link": {
+    "message": "Redigera kortkommandon"
+  },
+  "options_test_button": {
+    "message": "Testa"
+  },
+  "options_reset_button": {
+    "message": "Återställ"
+  },
+  "options_stop_button": {
+    "message": "Stoppa"
+  },
+  "options_logged_in_as": {
+    "message": "Inloggad som"
+  },
+  "options_account_button": {
+    "message": "Konto"
+  },
+  "options_logout_button": {
+    "message": "Logga ut"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash använder denna flik för ljuduppspelning. Denna flik stängs automatiskt efter 5 minuters inaktivitet."
+  },
+  "player_hidethistab_link": {
+    "message": "Dölj denna flik"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Dölj denna flik?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Om du döljer denna flik kommer Earbash att spela upp ljud inne på den aktuella webbsidan. Det betyder att navigering bort från sidan kommer att stoppa talet.\n\n(Denna inställning kan återställas från tilläggets alternativsida)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Dölj"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Avbryt"
+  },
+  "player_permission_dialog_title": {
+    "message": "Behörighet begärd"
+  },
+  "player_permission_dialog_body": {
+    "message": "Tillåt Earbash att spela upp ljud?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Tillåt"
+  },
+  "context_read_selection": {
+    "message": "Läs markerad text högt"
+  },
+  "error_no_text": {
+    "message": "Hittade ingen text att läsa, försök att markera texten du vill läsa först"
+  },
+  "error_no_voice": {
+    "message": "Ingen naturlig röst är inställd för '{lang}'. Klicka på Earbash-ikonen och sedan på Setup."
+  },
+  "error_page_unreadable": {
+    "message": "Kan inte läsa denna webbplats högt"
+  },
+  "error_file_access": {
+    "message": "Du måste ge Earbash åtkomst till fil-URL:er i tilläggets [inställningar](open-extension-settings)"
+  },
+  "error_add_permissions": {
+    "message": "Du måste ge Earbash ytterligare [behörigheter](request-permissions) för denna webbplats"
+  },
+  "error_login_required": {
+    "message": "Vänligen [logga in](sign-in) för att använda Premiumröster"
+  },
+  "error_voice_unavailable": {
+    "message": "Röst inte tillgänglig, välj en annan"
+  },
+  "error_payment_required": {
+    "message": "Slut på krediter"
+  },
+  "error_chatgpt": {
+    "message": "Klicka på högtalarikonen bredvid varje svar för att läsa det högt"
+  },
+  "languages_heading": {
+    "message": "Språkalternativ"
+  },
+  "languages_back_button": {
+    "message": "Tillbaka till alternativ"
+  },
+  "playback_status_detected_language": {
+    "message": "Identifierat språk: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Uppläsningsspråk: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Röst: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Bearbetning: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Offline"
+  },
+  "playback_status_cloud": {
+    "message": "Moln"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Förbereder röst…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Mindre än 1 min"
+  },
+  "playback_status_minutes_left": {
+    "message": "~ $value$ min kvar",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Läser in…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Läser in $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Pausad"
+  },
+  "playback_status_unavailable": {
+    "message": "Inte tillgänglig"
+  },
+  "playback_status_reading_controls": {
+    "message": "Läsinställningar"
+  },
+  "playback_status_report_issue": {
+    "message": "Rapportera ett problem"
+  },
+  "playback_status_smaller_text": {
+    "message": "Minska textstorleken"
+  },
+  "playback_status_larger_text": {
+    "message": "Öka textstorleken"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Förminska popupfönstret"
+  },
+  "playback_status_larger_popup": {
+    "message": "Förstora popupfönstret"
+  },
+  "options_voice_information": {
+    "message": "Röstinformation"
+  },
+  "options_rate_information": {
+    "message": "Hastighetsinformation"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Växla mörkt läge"
+  }
+}

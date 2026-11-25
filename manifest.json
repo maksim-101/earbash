@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+
+  "name": "__MSG_extension_name__",
+  "short_name": "__MSG_extension_short_name__",
+  "description": "__MSG_extension_description__",
+  "version": "4.4.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "99",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "img/toolbar-16.png",
+      "32": "img/toolbar-32.png"
+    }
+  },
+  "icons": {
+    "16": "img/icon-16.png",
+    "32": "img/icon-32.png",
+    "48": "img/icon-48.png",
+    "128": "img/icon.png"
+  },
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "optional_permissions": [
+    "webRequest",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://tts.eu.assemblyai.com/",
+    "https://dashscope-intl.aliyuncs.com/",
+    "https://api.mistral.ai/",
+    "https://openrouter.ai/"
+  ],
+  "optional_host_permissions": [
+    "http://*/",
+    "https://*/",
+    "file://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [ "player.html", "sound/silence.mp3", "img/icon.png" ],
+      "matches": [ "<all_urls>" ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "play": {
+      "suggested_key": {"default": "Alt+O"},
+      "description": "Play/Stop"
+    },
+    "pause": {
+      "suggested_key": {"default": "Alt+P"},
+      "description": "Play/Pause"
+    },
+    "stop": {
+      "description": "Stop"
+    },
+    "forward": {
+      "suggested_key": {"default": "Alt+Period"},
+      "description": "Forward"
+    },
+    "rewind": {
+      "suggested_key": {"default": "Alt+Comma"},
+      "description": "Rewind"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Earbash debug</title>
+  <script src="rxjs.umd.min.js"></script>
+  <script src="defaults.js"></script>
+  <script src="debug.js"></script>
+</head>
+<body>
+  <h3>Settings import</h3>
+  <button id="import">Import settings from clipboard</button>
+  <div id="import-status"></div>
+  <h3>Request log</h3>
+  <label><input type="checkbox" id="log-enabled"> Record requests</label>
+  <label>Cap per writer <input type="number" id="log-cap" min="1" step="100" style="width:6em"></label>
+  <button id="log-refresh">Refresh</button>
+  <button id="log-clear">Clear</button>
+  <button id="log-copy">Copy log</button>
+  <h3>Storage (names and value lengths)</h3>
+  <pre id="storage"></pre>
+  <h3>Log</h3>
+  <pre id="log"></pre>
+  <h3>Tests</h3>
+  <label><input type="checkbox" id="skip-unlock"> Skip page unlock for one hour (test only: forces Safari's sound refusal)</label>
+</body>
+</html>

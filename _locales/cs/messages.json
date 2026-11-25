@@ -1,0 +1,323 @@
+{
+  "extension_name": {
+    "message": "Earbash: přirozené hlasy pro webové články"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: přirozené hlasy pro webové články"
+  },
+  "options_heading": {
+    "message": "Možnosti"
+  },
+  "options_voice_label": {
+    "message": "Hlas"
+  },
+  "options_voicegroup_offline": {
+    "message": "Offline hlasy"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Experimentální AI hlasy"
+  },
+  "options_voicegroup_standard": {
+    "message": "Standardní hlasy"
+  },
+  "options_voicegroup_premium": {
+    "message": "Prémiové hlasy"
+  },
+  "options_voicegroup_additional": {
+    "message": "Další hlasy"
+  },
+  "options_add_more_languages": {
+    "message": "Přidat další jazyky..."
+  },
+  "options_enable_custom_voices": {
+    "message": "Povolit vlastní hlasy..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Nainstalovat hlasy Pocket TTS..."
+  },
+  "options_rate_label": {
+    "message": "Rychlost"
+  },
+  "options_rate_warning": {
+    "message": "Poznámka: některé hlasy nemusí fungovat při vysoké rychlosti."
+  },
+  "options_pitch_label": {
+    "message": "Výška"
+  },
+  "options_volume_label": {
+    "message": "Hlasitost"
+  },
+  "options_show_highlighting": {
+    "message": "Zvýraznění textu"
+  },
+  "options_highlighting_off": {
+    "message": "Vypnout"
+  },
+  "options_highlighting_popup": {
+    "message": "Zobrazit ve vyskakovacím okně"
+  },
+  "options_highlighting_window": {
+    "message": "Zobrazit v samostatném okně"
+  },
+  "options_highlighting_reader": {
+    "message": "Zobrazit v režimu čtečky"
+  },
+  "reader_play": {
+    "message": "Přehrát"
+  },
+  "reader_pause": {
+    "message": "Pozastavit"
+  },
+  "reader_stop": {
+    "message": "Zastavit"
+  },
+  "reader_forward": {
+    "message": "Vpřed"
+  },
+  "reader_rewind": {
+    "message": "Zpět"
+  },
+  "reader_settings": {
+    "message": "Nastavení"
+  },
+  "reader_display_settings": {
+    "message": "Nastavení zobrazení"
+  },
+  "reader_expand": {
+    "message": "Rozbalit"
+  },
+  "reader_close": {
+    "message": "Zavřít"
+  },
+  "reader_text_size": {
+    "message": "Velikost textu"
+  },
+  "reader_size_small": {
+    "message": "Malý"
+  },
+  "reader_size_medium": {
+    "message": "Střední"
+  },
+  "reader_size_large": {
+    "message": "Velký"
+  },
+  "reader_typography": {
+    "message": "Písmo"
+  },
+  "reader_serif": {
+    "message": "Patkové"
+  },
+  "reader_sans": {
+    "message": "Bezpatkové"
+  },
+  "reader_theme": {
+    "message": "Motiv"
+  },
+  "reader_theme_light": {
+    "message": "Světlý"
+  },
+  "reader_theme_dark": {
+    "message": "Tmavý"
+  },
+  "reader_by": {
+    "message": "Autor: $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "Přehrávání zvuku"
+  },
+  "options_audio_playback_standalone": {
+    "message": "Použít samostatnou kartu"
+  },
+  "options_audio_playback_embedded": {
+    "message": "Na stránce"
+  },
+  "options_hotkeys_link": {
+    "message": "Upravit klávesové zkratky"
+  },
+  "options_test_button": {
+    "message": "Test"
+  },
+  "options_reset_button": {
+    "message": "Obnovit"
+  },
+  "options_stop_button": {
+    "message": "Zastavit"
+  },
+  "options_logged_in_as": {
+    "message": "Přihlášen jako"
+  },
+  "options_account_button": {
+    "message": "Účet"
+  },
+  "options_logout_button": {
+    "message": "Odhlásit"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash používá tuto kartu pro přehrávání zvuku. Tato karta se automaticky zavře po 5 minutách nečinnosti."
+  },
+  "player_hidethistab_link": {
+    "message": "Skrýt tuto kartu"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "Skrýt tuto kartu?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "Pokud skryjete tuto kartu, Earbash bude přehrávat zvuk uvnitř aktuální webové stránky. To znamená, že opuštění stránky způsobí zastavení řeči.\n\n(Toto nastavení lze vrátit zpět ze stránky možností rozšíření)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "Skrýt"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "Zrušit"
+  },
+  "player_permission_dialog_title": {
+    "message": "Vyžadováno oprávnění"
+  },
+  "player_permission_dialog_body": {
+    "message": "Povolit Earbash přehrávat zvuk?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "Povolit"
+  },
+  "context_read_selection": {
+    "message": "Přečíst nahlas vybraný text"
+  },
+  "error_no_text": {
+    "message": "Nebyl nalezen žádný text ke čtení, zkuste nejprve vybrat text, který chcete přečíst"
+  },
+  "error_no_voice": {
+    "message": "Pro '{lang}' není nastaven žádný přirozený hlas. Klikněte na ikonu Earbash a pak na Setup."
+  },
+  "error_page_unreadable": {
+    "message": "Nelze číst nahlas tuto webovou stránku"
+  },
+  "error_file_access": {
+    "message": "Musíte udělit Earbash přístup k URL souborů v [nastavení](open-extension-settings) rozšíření"
+  },
+  "error_add_permissions": {
+    "message": "Musíte udělit Earbash dodatečná [oprávnění](request-permissions) pro tuto webovou stránku"
+  },
+  "error_login_required": {
+    "message": "Prosím [přihlaste se](sign-in) pro použití prémiových hlasů"
+  },
+  "error_voice_unavailable": {
+    "message": "Hlas není dostupný, vyberte prosím jiný"
+  },
+  "error_payment_required": {
+    "message": "Vyčerpán kredit"
+  },
+  "error_chatgpt": {
+    "message": "Klikněte na ikonu reproduktoru vedle každé odpovědi pro její přečtení nahlas"
+  },
+  "languages_heading": {
+    "message": "Možnosti jazyka"
+  },
+  "languages_back_button": {
+    "message": "Zpět na možnosti"
+  },
+  "playback_status_detected_language": {
+    "message": "Rozpoznaný jazyk: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Jazyk čtení: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Hlas: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Zpracování: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Offline"
+  },
+  "playback_status_cloud": {
+    "message": "Cloud"
+  },
+  "playback_status_preparing_voice": {
+    "message": "Příprava hlasu…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Méně než 1 min"
+  },
+  "playback_status_minutes_left": {
+    "message": "Zbývá ~ $value$ min",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "Načítání…"
+  },
+  "playback_status_loading_engine": {
+    "message": "Načítání $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Pozastaveno"
+  },
+  "playback_status_unavailable": {
+    "message": "Nedostupné"
+  },
+  "playback_status_reading_controls": {
+    "message": "Ovládání čtení"
+  },
+  "playback_status_report_issue": {
+    "message": "Nahlásit problém"
+  },
+  "playback_status_smaller_text": {
+    "message": "Zmenšit text"
+  },
+  "playback_status_larger_text": {
+    "message": "Zvětšit text"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Zmenšit vyskakovací okno"
+  },
+  "playback_status_larger_popup": {
+    "message": "Zvětšit vyskakovací okno"
+  },
+  "options_voice_information": {
+    "message": "Informace o hlasu"
+  },
+  "options_rate_information": {
+    "message": "Informace o rychlosti"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Přepnout tmavý režim"
+  }
+}

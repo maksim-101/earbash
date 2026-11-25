@@ -1,0 +1,47 @@
+html, body { background: var(--bg); }
+body {
+  margin: 0;
+  padding: 32px 24px;
+  font: 14px/1.5 -apple-system, system-ui, sans-serif;
+  color: var(--text-2);
+}
+.intro { max-width: 560px; margin: 0 auto; color: var(--muted); }
+.link { color: var(--link); cursor: pointer; text-decoration: underline; }
+
+.backdrop, .modal { display: none; position: fixed; inset: 0; }
+.backdrop { background: rgb(0 0 0 / 0.35); }
+.card {
+  max-width: 340px;
+  margin: 18vh auto 0;
+  padding: 20px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+}
+.card h1 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.card p { margin: 0 0 16px; font-size: 13px; color: var(--muted); white-space: pre-wrap; }
+.actions { display: flex; gap: 8px; }
+.btn {
+  flex: 1;
+  padding: 8px;
+  font: 600 13px -apple-system, system-ui, sans-serif;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-primary { background: #4f46e5; color: #fff; }
+.btn-secondary { background: var(--hover); color: var(--text); }
+
+/* The frame in a page shows only its Start sound button while Safari waits for a click. */
+#start-sound { display: none; }
+html.blocked, html.blocked body { background: transparent; padding: 0; overflow: hidden; }
+html.blocked body > :not(#start-sound) { display: none; }
+html.blocked #start-sound {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  border: 0; border-radius: 999px; background: #4f46e5; color: #fff;
+  font: 600 14px -apple-system, system-ui, sans-serif; cursor: pointer;
+}
+html.blocked #start-sound:hover { background: #4338ca; }
+html.blocked #start-sound svg { width: 18px; height: 18px; fill: currentColor; }

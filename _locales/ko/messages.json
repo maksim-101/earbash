@@ -1,0 +1,323 @@
+{
+  "extension_name": {
+    "message": "Earbash: 웹 기사를 위한 자연스러운 음성"
+  },
+  "extension_short_name": {
+    "message": "Earbash"
+  },
+  "extension_description": {
+    "message": "Earbash: 웹 기사를 위한 자연스러운 음성"
+  },
+  "options_heading": {
+    "message": "옵션"
+  },
+  "options_voice_label": {
+    "message": "음성"
+  },
+  "options_voicegroup_offline": {
+    "message": "오프라인 음성"
+  },
+  "options_voicegroup_experimental": {
+    "message": "실험적 AI 음성"
+  },
+  "options_voicegroup_standard": {
+    "message": "표준 음성"
+  },
+  "options_voicegroup_premium": {
+    "message": "프리미엄 음성"
+  },
+  "options_voicegroup_additional": {
+    "message": "추가 음성"
+  },
+  "options_add_more_languages": {
+    "message": "더 많은 언어 추가..."
+  },
+  "options_enable_custom_voices": {
+    "message": "사용자 지정 음성 활성화..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Pocket TTS 음성 설치..."
+  },
+  "options_rate_label": {
+    "message": "속도"
+  },
+  "options_rate_warning": {
+    "message": "참고: 일부 음성은 빠른 속도에서 작동하지 않을 수 있습니다."
+  },
+  "options_pitch_label": {
+    "message": "음높이"
+  },
+  "options_volume_label": {
+    "message": "음량"
+  },
+  "options_show_highlighting": {
+    "message": "텍스트 강조"
+  },
+  "options_highlighting_off": {
+    "message": "끄기"
+  },
+  "options_highlighting_popup": {
+    "message": "팝업에 표시"
+  },
+  "options_highlighting_window": {
+    "message": "별도 창에 표시"
+  },
+  "options_highlighting_reader": {
+    "message": "읽기 모드로 표시"
+  },
+  "reader_play": {
+    "message": "재생"
+  },
+  "reader_pause": {
+    "message": "일시정지"
+  },
+  "reader_stop": {
+    "message": "정지"
+  },
+  "reader_forward": {
+    "message": "앞으로"
+  },
+  "reader_rewind": {
+    "message": "뒤로"
+  },
+  "reader_settings": {
+    "message": "설정"
+  },
+  "reader_display_settings": {
+    "message": "표시 설정"
+  },
+  "reader_expand": {
+    "message": "펼치기"
+  },
+  "reader_close": {
+    "message": "닫기"
+  },
+  "reader_text_size": {
+    "message": "글자 크기"
+  },
+  "reader_size_small": {
+    "message": "작게"
+  },
+  "reader_size_medium": {
+    "message": "보통"
+  },
+  "reader_size_large": {
+    "message": "크게"
+  },
+  "reader_typography": {
+    "message": "글꼴"
+  },
+  "reader_serif": {
+    "message": "세리프"
+  },
+  "reader_sans": {
+    "message": "산세리프"
+  },
+  "reader_theme": {
+    "message": "테마"
+  },
+  "reader_theme_light": {
+    "message": "밝게"
+  },
+  "reader_theme_dark": {
+    "message": "어둡게"
+  },
+  "reader_by": {
+    "message": "$author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "options_audio_playback": {
+    "message": "오디오 재생"
+  },
+  "options_audio_playback_standalone": {
+    "message": "별도 탭 사용"
+  },
+  "options_audio_playback_embedded": {
+    "message": "페이지 내"
+  },
+  "options_hotkeys_link": {
+    "message": "단축키 편집"
+  },
+  "options_test_button": {
+    "message": "테스트"
+  },
+  "options_reset_button": {
+    "message": "초기화"
+  },
+  "options_stop_button": {
+    "message": "중지"
+  },
+  "options_logged_in_as": {
+    "message": "로그인 계정"
+  },
+  "options_account_button": {
+    "message": "계정"
+  },
+  "options_logout_button": {
+    "message": "로그아웃"
+  },
+  "player_tab_explanation": {
+    "message": "Earbash는 이 탭을 오디오 재생에 사용합니다. 이 탭은 5분간 활동이 없으면 자동으로 닫힙니다."
+  },
+  "player_hidethistab_link": {
+    "message": "이 탭 숨기기"
+  },
+  "player_hidethistab_dialog_title": {
+    "message": "이 탭을 숨기시겠습니까?"
+  },
+  "player_hidethistab_dialog_body": {
+    "message": "이 탭을 숨기면 Earbash가 현재 웹페이지 내에서 오디오를 재생합니다. 이는 페이지를 벗어나면 음성이 중지됨을 의미합니다.\n\n(이 설정은 확장 프로그램 옵션 페이지에서 되돌릴 수 있습니다)"
+  },
+  "player_hidethistab_dialog_ok_button": {
+    "message": "숨기기"
+  },
+  "player_hidethistab_dialog_cancel_button": {
+    "message": "취소"
+  },
+  "player_permission_dialog_title": {
+    "message": "권한 요청"
+  },
+  "player_permission_dialog_body": {
+    "message": "Earbash가 오디오를 재생하도록 허용하시겠습니까?"
+  },
+  "player_permission_dialog_ok_button": {
+    "message": "허용"
+  },
+  "context_read_selection": {
+    "message": "선택한 텍스트 소리 내어 읽기"
+  },
+  "error_no_text": {
+    "message": "읽을 텍스트를 찾을 수 없습니다. 먼저 읽고 싶은 텍스트를 선택해 보세요"
+  },
+  "error_no_voice": {
+    "message": "'{lang}'에 설정된 자연스러운 음성이 없습니다. Earbash 아이콘을 클릭한 다음 Setup을 누르세요."
+  },
+  "error_page_unreadable": {
+    "message": "이 웹사이트를 소리 내어 읽을 수 없습니다"
+  },
+  "error_file_access": {
+    "message": "확장 프로그램 [설정](open-extension-settings)에서 Earbash에 파일 URL 액세스 권한을 부여해야 합니다"
+  },
+  "error_add_permissions": {
+    "message": "이 웹사이트에 대해 Earbash에 추가 [권한](request-permissions)을 부여해야 합니다"
+  },
+  "error_login_required": {
+    "message": "프리미엄 음성을 사용하려면 [로그인](sign-in)하세요"
+  },
+  "error_voice_unavailable": {
+    "message": "음성을 사용할 수 없습니다. 다른 음성을 선택하세요"
+  },
+  "error_payment_required": {
+    "message": "크레딧 소진"
+  },
+  "error_chatgpt": {
+    "message": "각 답변 옆의 스피커 아이콘을 클릭하여 소리 내어 읽기"
+  },
+  "languages_heading": {
+    "message": "언어 옵션"
+  },
+  "languages_back_button": {
+    "message": "옵션으로 돌아가기"
+  },
+  "playback_status_detected_language": {
+    "message": "감지된 언어: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "읽기 언어: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "음성: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "처리: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "오프라인"
+  },
+  "playback_status_cloud": {
+    "message": "클라우드"
+  },
+  "playback_status_preparing_voice": {
+    "message": "음성 준비 중…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "1분 미만 남음"
+  },
+  "playback_status_minutes_left": {
+    "message": "약 $value$분 남음",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "로딩 중…"
+  },
+  "playback_status_loading_engine": {
+    "message": "$value$ 로딩 중…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "일시 정지됨"
+  },
+  "playback_status_unavailable": {
+    "message": "사용할 수 없음"
+  },
+  "playback_status_reading_controls": {
+    "message": "읽기 설정"
+  },
+  "playback_status_report_issue": {
+    "message": "문제 신고"
+  },
+  "playback_status_smaller_text": {
+    "message": "글자 크기 줄이기"
+  },
+  "playback_status_larger_text": {
+    "message": "글자 크기 늘리기"
+  },
+  "playback_status_smaller_popup": {
+    "message": "팝업 크기 줄이기"
+  },
+  "playback_status_larger_popup": {
+    "message": "팝업 크기 늘리기"
+  },
+  "options_voice_information": {
+    "message": "음성 정보"
+  },
+  "options_rate_information": {
+    "message": "속도 정보"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "다크 모드 전환"
+  }
+}
