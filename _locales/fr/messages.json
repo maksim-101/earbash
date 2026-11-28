@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash utilise cet onglet pour la lecture audio. Cet onglet se fermera automatiquement après 5 minutes d'inactivité."
   },
-  "player_hidethistab_link": {
-    "message": "Masquer cet onglet"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Masquer cet onglet ?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Si vous masquez cet onglet, Earbash lira l'audio dans la page web actuelle. Cela signifie que quitter la page arrêtera la lecture.\n\n(Ce paramètre peut être annulé depuis la page Options de l'extension)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Masquer"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annuler"
-  },
   "player_permission_dialog_title": {
     "message": "Permission demandée"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Impossible de lire ce site web à haute voix"
-  },
-  "error_file_access": {
-    "message": "Vous devez accorder à Earbash l'accès aux URL de fichiers dans les [paramètres](open-extension-settings) de l'extension"
   },
   "error_add_permissions": {
     "message": "Vous devez accorder à Earbash des [permissions](request-permissions) supplémentaires pour ce site web"

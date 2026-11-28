@@ -170,21 +170,6 @@
   "player_tab_explanation_session": {
     "message": "Earbash spielt den Ton über diesen Tab ab, solange Seiten es nicht können. Er bleibt für diese Safari-Sitzung offen."
   },
-  "player_hidethistab_link": {
-    "message": "Diesen Tab ausblenden"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Diesen Tab ausblenden?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Wenn Sie diesen Tab ausblenden, wird Earbash Audio innerhalb der aktuellen Webseite abspielen. Das bedeutet, dass das Verlassen der Seite die Sprachwiedergabe stoppt.\n\n(Diese Einstellung kann auf der Optionen-Seite der Erweiterung rückgängig gemacht werden)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ausblenden"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Abbrechen"
-  },
   "player_permission_dialog_title": {
     "message": "Ton erlauben?"
   },
@@ -225,7 +210,10 @@
     "message": "Earbash darf Safari nicht nach lokalen Dateien fragen. Um es zu erlauben, öffne Systemeinstellungen › Datenschutz & Sicherheit › Automation › Earbash, schalte Safari ein und drücke dann noch einmal Play."
   },
   "error_file_access": {
-    "message": "Sie müssen Earbash Zugriff auf Datei-URLs in den [Einstellungen](open-extension-settings) der Erweiterung gewähren"
+    "message": "Der Browser lässt Earbash noch keine lokalen Dateien lesen. Öffne im Browser die Seite «Erweiterungen», wähle bei Earbash «Details», schalte «Zugriff auf Datei-URLs zulassen» ein, lade die Datei neu und drücke dann noch einmal Play."
+  },
+  "error_page_access_chromium": {
+    "message": "Der Browser lässt Earbash diese Seite nicht lesen. Seine eigenen Seiten und sein Erweiterungs-Store bleiben für Erweiterungen geschlossen. Auf einer Website drücke Play über die Earbash-Taste in der Symbolleiste, oder stelle unter Erweiterungen › Earbash › Details den Websitezugriff auf «Auf allen Websites»."
   },
   "error_add_permissions": {
     "message": "Sie müssen Earbash zusätzliche [Berechtigungen](request-permissions) für diese Webseite gewähren"

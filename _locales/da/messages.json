@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash bruger denne fane til lydafspilning. Denne fane lukkes automatisk efter 5 minutters inaktivitet."
   },
-  "player_hidethistab_link": {
-    "message": "Skjul denne fane"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Skjul denne fane?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Hvis du skjuler denne fane, vil Earbash afspille lyd inde på den aktuelle webside. Det betyder, at navigation væk fra siden vil stoppe talen.\n\n(Denne indstilling kan fortrydes fra udvidelsens indstillingsside)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Skjul"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annuller"
-  },
   "player_permission_dialog_title": {
     "message": "Tilladelse anmodet"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Kan ikke læse denne webside højt"
-  },
-  "error_file_access": {
-    "message": "Du skal give Earbash adgang til fil-URL'er i udvidelsens [indstillinger](open-extension-settings)"
   },
   "error_add_permissions": {
     "message": "Du skal give Earbash yderligere [tilladelser](request-permissions) til denne webside"

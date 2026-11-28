@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash використовує цю вкладку для відтворення аудіо. Ця вкладка автоматично закриється через 5 хвилин бездіяльності."
   },
-  "player_hidethistab_link": {
-    "message": "Сховати цю вкладку"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Сховати цю вкладку?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Якщо ви сховаєте цю вкладку, Earbash відтворюватиме аудіо на поточній веб-сторінці. Це означає, що перехід зі сторінки зупинить мовлення.\n\n(Цей параметр можна скасувати на сторінці параметрів розширення)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Сховати"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Скасувати"
-  },
   "player_permission_dialog_title": {
     "message": "Запит дозволу"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Неможливо прочитати вголос цей веб-сайт"
-  },
-  "error_file_access": {
-    "message": "Вам потрібно надати Earbash доступ до URL-адрес файлів у [налаштуваннях](open-extension-settings) розширення"
   },
   "error_add_permissions": {
     "message": "Вам потрібно надати Earbash додаткові [дозволи](request-permissions) для цього веб-сайту"

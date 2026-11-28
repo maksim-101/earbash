@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Барномаи «Earbash» барои пахши аудиоӣ аз ин варақа истифода мебарад. Ҳангоми бефаъолиятӣ ин варақа пас аз 5 дақиқа ба таври худкор пӯшида мешавад."
   },
-  "player_hidethistab_link": {
-    "message": "Пинҳон кардани ин варақа"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ин варақаро пинҳон мекунед?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Агар шумо ин варақаро пинҳон кунед, барномаи «Earbash» аудиоро дар ҳудуди саҳифаи ҷорӣ пахш мекунад. Ин маънои онро дорад, ки агар шумо аз ин саҳифа ба саҳифаи дигар гузаред, хониши матн қатъ карда мешавад.\n\n(Ин танзим тавассути саҳифаи «Имконот» дар дохили васеъшавӣ бекор карда мешавад)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Пинҳон кардан"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Бекор кардан"
-  },
   "player_permission_dialog_title": {
     "message": "Иҷозат лозим аст"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Матни ин сомона бо овози баланд хонда намешавад"
-  },
-  "error_file_access": {
-    "message": "Шумо бояд иҷозат диҳед, то барномаи «Earbash» тавонад ба нишониҳои «URL»-и файлҳо дар [танзимоти](open-extension-settings) васеъшавӣ дастрасӣ пайдо намояд"
   },
   "error_add_permissions": {
     "message": "Барои ин сомона шумо бояд ба барномаи «Earbash» [иҷозатҳои](request-permissions) иловагиро татбиқ намоед"

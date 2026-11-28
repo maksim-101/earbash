@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash utiliza esta pestaña para la reproducción de audio. Esta pestaña se cerrará automáticamente después de 5 minutos sin actividad."
   },
-  "player_hidethistab_link": {
-    "message": "Ocultar esta pestaña"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "¿Ocultar esta pestaña?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Si oculta esta pestaña, Earbash reproducirá audio dentro de la página web actual. Esto significa que navegar fuera de la página hará que el discurso se detenga. (Esta configuración se puede revertir desde la página Opciones de extensión)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Esconder"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Cancelar"
-  },
   "player_permission_dialog_title": {
     "message": "Permiso solicitado"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "No puedo leer en voz alta este sitio web"
-  },
-  "error_file_access": {
-    "message": "Debe otorgar acceso de Earbash a las URL de los archivos en la extensión [configuración](open-extension-settings)"
   },
   "error_add_permissions": {
     "message": "Debe conceder [permisos](request-permissions) adicionales para Earbash en este sitio web"

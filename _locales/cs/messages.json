@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash používá tuto kartu pro přehrávání zvuku. Tato karta se automaticky zavře po 5 minutách nečinnosti."
   },
-  "player_hidethistab_link": {
-    "message": "Skrýt tuto kartu"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Skrýt tuto kartu?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Pokud skryjete tuto kartu, Earbash bude přehrávat zvuk uvnitř aktuální webové stránky. To znamená, že opuštění stránky způsobí zastavení řeči.\n\n(Toto nastavení lze vrátit zpět ze stránky možností rozšíření)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Skrýt"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Zrušit"
-  },
   "player_permission_dialog_title": {
     "message": "Vyžadováno oprávnění"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Nelze číst nahlas tuto webovou stránku"
-  },
-  "error_file_access": {
-    "message": "Musíte udělit Earbash přístup k URL souborů v [nastavení](open-extension-settings) rozšíření"
   },
   "error_add_permissions": {
     "message": "Musíte udělit Earbash dodatečná [oprávnění](request-permissions) pro tuto webovou stránku"

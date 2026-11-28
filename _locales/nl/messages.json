@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash gebruikt dit tabblad voor audio afspelen. Dit tabblad wordt automatisch gesloten na 5 minuten inactiviteit."
   },
-  "player_hidethistab_link": {
-    "message": "Dit tabblad verbergen"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Dit tabblad verbergen?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Als u dit tabblad verbergt, speelt Earbash audio af binnen de huidige webpagina. Dit betekent dat het verlaten van de pagina de spraak stopt.\n\n(Deze instelling kan worden teruggedraaid via de Opties-pagina van de extensie)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Verbergen"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annuleren"
-  },
   "player_permission_dialog_title": {
     "message": "Toestemming gevraagd"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Kan deze website niet hardop voorlezen"
-  },
-  "error_file_access": {
-    "message": "U moet Earbash toegang geven tot bestands-URL's in de extensie [instellingen](open-extension-settings)"
   },
   "error_add_permissions": {
     "message": "U moet Earbash extra [machtigingen](request-permissions) geven voor deze website"

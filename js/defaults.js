@@ -114,7 +114,7 @@ const settingsChange$ = rxjs.fromEventPattern(
 
 function getSettings(names) {
   return new Promise(function(fulfill) {
-    brapi.storage.local.get(names || ["voiceName", "rate", "pitch", "volume", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "preferredVoices", "useEmbeddedPlayer", "fixBtSilenceGap", "wordReplacements", "darkMode"], fulfill);
+    brapi.storage.local.get(names || ["voiceName", "rate", "pitch", "volume", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "preferredVoices", "fixBtSilenceGap", "wordReplacements", "darkMode"], fulfill);
   });
 }
 
@@ -126,7 +126,7 @@ function updateSettings(items) {
 
 function clearSettings(names) {
   return new Promise(function(fulfill) {
-    brapi.storage.local.remove(names || ["voiceName", "rate", "pitch", "volume", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "preferredVoices", "useEmbeddedPlayer", "fixBtSilenceGap", "wordReplacements", "darkMode"], fulfill);
+    brapi.storage.local.remove(names || ["voiceName", "rate", "pitch", "volume", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "preferredVoices", "fixBtSilenceGap", "wordReplacements", "darkMode"], fulfill);
   });
 }
 
@@ -140,6 +140,7 @@ var requestLogQueue = Promise.resolve()
 var requestLogPruned = false
 function logRequest(entry) {
   const t = Date.now()
+  if (!brapi.storage) return bgPageInvoke("logRequest", [{t, ...entry}]).catch(console.error)
   requestLogQueue = requestLogQueue.then(async () => {
     const {debugRequestLog, requestLogCap, [requestLogKey]: kept = []} =
       await brapi.storage.local.get(["debugRequestLog", "requestLogCap", requestLogKey])
@@ -284,7 +285,7 @@ function isMistral(voice) {
 }
 
 //only natural cloud voices play, never a system voice; each language lists its defaults in order of preference
-const defaultCloudVoices = {de: ["OpenRouter Algenib", "Qwen Lenn", "AssemblyAI aai-michael"], en: ["AssemblyAI aai-charles"]}
+const defaultCloudVoices = {de: ["OpenRouter Algenib", "Qwen Lenn", "AssemblyAI aai-michael"], en: ["OpenRouter Algenib", "AssemblyAI aai-charles"]}
 
 function isCloudVoice(voice) {
   return isQwen(voice) || isAssemblyai(voice) || isMistral(voice) || isOpenrouter(voice)
@@ -863,12 +864,6 @@ function playAudioHere(urlPromise, options, playbackState$) {
     }),
     rxjs.takeWhile(event => event.type != "end", true)
   )
-}
-
-function canUseEmbeddedPlayer() {
-  return brapi.tts && brapi.offscreen ? true : false
-  //without chrome.tts, using WebSpeech inside tab requires initial page interaction
-  //without offscreen, playing audio inside tab requires initial page interaction
 }
 
 function makeSilenceTrack() {

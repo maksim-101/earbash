@@ -69,22 +69,6 @@ async function initialize() {
   if (!queryString.has("autoclose")) $(".intro [data-i18n=player_tab_explanation]").attr("data-i18n", "player_tab_explanation_session")
   setI18nText()
   $("#start-sound").click(startSoundClicked)
-
-  $("#hidethistab-link")
-    .toggle(canUseEmbeddedPlayer() && !(await getSettings()).useEmbeddedPlayer)
-    .click(function() {
-      $("#dialog-backdrop, #hidethistab-dialog").show()
-    })
-
-  $("#hidethistab-dialog .btn, #hidethistab-dialog .close")
-    .click(function(event) {
-      $("#dialog-backdrop, #hidethistab-dialog").hide()
-      if ($(event.target).is(".btn-ok")) {
-        updateSettings({useEmbeddedPlayer: true})
-          .then(() => window.close())
-          .catch(console.error)
-      }
-    })
 }
 
 function playText(text, opts, resume) {

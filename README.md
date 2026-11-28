@@ -4,14 +4,14 @@
 
 # Earbash
 
-A Safari extension for macOS that reads web articles aloud in natural cloud voices. It opens the article as a clean reading view over the page, reads its title, its date when the page states one, and then its prose, and highlights the passage being read. Menus, banners, captions, tables, code and comment sections are skipped.
+A Safari extension for macOS that reads web articles aloud in natural cloud voices. It opens the article as a clean reading view over the page, reads its title, its date when the page states one, and then its prose, and highlights the passage being read. Menus, banners, captions, tables, code and comment sections are skipped. The same extension also runs in Vivaldi and Brave on a Mac; the releases page has a package for those browsers next to the Safari app.
 
 The extension uses your own API keys and sends page text only to the voice provider you choose. It never falls back to the computer's built-in system voices.
 
 ## Requirements
 
-- A Mac with Apple silicon (M1 or later).
-- macOS 26 or later. Earbash is tested on macOS 27.
+- For Safari: a Mac with Apple silicon (M1 or later) and macOS 26 or later. Earbash is tested on macOS 27.
+- For Vivaldi or Brave: a Mac with a current version of the browser (one built on Chromium 116 or later). Earbash is tested with Vivaldi 8.3 and Brave 1.100.
 - An API key from at least one of the voice providers below.
 
 ## Install
@@ -26,6 +26,32 @@ The extension uses your own API keys and sends page text only to the voice provi
 
 Earbash does not update itself. Download the new disk image from the releases page, quit Safari, and drag the new Earbash onto Applications, replacing the old one. Then open Earbash once from Applications: until then the extension is missing in Safari, and macOS asks again whether to open an app downloaded from the internet. Keys, voices and site access stay. Reload any page that was open before.
 
+## Vivaldi and Brave
+
+These browsers do not install Earbash from a store. You load it as an unpacked extension, which means the browser runs it straight from a folder on your Mac, and that folder must stay where it is for as long as you use Earbash. Keys and voices are kept per browser, so a browser that is new to Earbash needs its keys entered once, even if Safari already has them.
+
+### Install
+
+1. Download `Earbash-chromium-<version>.zip` from the [releases page](https://github.com/maksim-101/earbash/releases/latest). Brave may ask where to save it.
+2. Open the zip in Finder. It unzips to a folder named Earbash. If Finder names it "Earbash 2", an older Earbash folder is still in the same place; delete that one first and unzip again.
+3. Move the Earbash folder to a place where it can stay, for example the Applications folder in your home folder. Do not leave it in Downloads, and do not rename it.
+4. Open `vivaldi://extensions` or `brave://extensions` in the address bar and turn on Developer mode at the top right.
+5. Click Load unpacked and choose the Earbash folder. Earbash then appears in the list.
+6. Pin Earbash to the toolbar if it is not there yet: open the extensions menu (the puzzle-piece button) and click the pin next to Earbash. Brave pins new extensions by itself.
+7. Earbash reads a page only when you start it on that page, so there is nothing to set for websites. Site access in its Details on the extensions page lists only the four voice providers it sends text to.
+8. "Allow access to file URLs" in the same Details lets Earbash read local HTML files. Both browsers turn it on by themselves; if you do not read local files, you can turn it off.
+9. Click the Earbash button in the toolbar, open Setup (the gear icon), and enter the key of at least one provider.
+
+If the browser asks for the microphone at the first sound, decline. Earbash does not use the microphone, and the reading starts once the question is answered.
+
+### Update
+
+Earbash does not update itself in these browsers either. Download the new zip and unzip it, then replace the old Earbash folder with the new one, at the same place and with the same name. On the extensions page, press Reload on Earbash's card. The version number on the card changes, and keys and voices stay, because the browser recognises Earbash by the folder's place. Press Reload even after restarting the browser: Vivaldi has been seen running the old code after a restart until Reload was pressed.
+
+### Removing and moving
+
+Remove on the extensions page deletes Earbash together with its keys and voices. Moving the Earbash folder to another place has the same effect: Earbash loaded from the new place starts without keys.
+
 ## Voices and keys
 
 Earbash works with an API key from any of these providers:
@@ -35,7 +61,7 @@ Earbash works with an API key from any of these providers:
 - Alibaba Cloud Model Studio (international)
 - Mistral
 
-Enter each key once in the popup's Setup view, then pick one voice per language. Keys stay in Safari's extension storage on your Mac and go only to their own provider. The provider bills the reading to your account. Speed is one setting for all voices.
+Enter each key once in the popup's Setup view, then pick one voice per language. Keys stay in the browser's extension storage on your Mac and go only to their own provider. The provider bills the reading to your account. Speed is one setting for all voices.
 
 ## Use
 
@@ -60,6 +86,8 @@ xcodebuild -project safari/Earbash/Earbash.xcodeproj -scheme Earbash -configurat
 ```
 
 The app is then `build/Build/Products/Release/Earbash.app`. Open it once. Safari lists an extension signed this way only after Develop › Developer Settings › Allow unsigned extensions is turned on, which Safari resets when it quits. While it is on, Safari accepts any unsigned extension; the released disk image does not need it.
+
+For Vivaldi and Brave, no build step is needed, only a copy of the extension's files with a changed manifest. Copy the folders _locales, css, img, js and sound and the files background.js, popup.html, player.html, offscreen.html, local.html, manifest.json, LICENSE and THIRD-PARTY-LICENSES.txt into a folder named Earbash. In that copy's manifest, make three changes: add offscreen to the permissions, remove nativeMessaging from them (it connects to the Safari app, which these browsers do not have), and raise minimum_chrome_version from 99 to 116, the first version with the browser function Earbash uses to find its sound document (the offscreen document that plays the audio). Then load the folder as described under Vivaldi and Brave.
 
 ## Credit and licences
 

@@ -257,21 +257,6 @@
   "player_tab_explanation_session": {
     "message": "Earbash plays its audio from this tab while pages cannot. It stays open for this Safari session."
   },
-  "player_hidethistab_link": {
-    "message": "Hide this tab"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Hide this tab?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "If you hide this tab, Earbash will play audio inside the current webpage. This means navigating away from the page will cause the speech to stop.\n\n(This setting can be reverted from the extension Options page)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Hide"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Cancel"
-  },
   "player_permission_dialog_title": {
     "message": "Allow sound?"
   },
@@ -299,6 +284,9 @@
   "error_page_access": {
     "message": "Safari doesn't let Earbash read this page. On a website, allow Earbash under Safari Settings > Websites > Earbash, then press Play again."
   },
+  "error_page_access_chromium": {
+    "message": "The browser doesn't let Earbash read this page. Its own pages and its extension store stay closed to extensions. On a website, press Play from the Earbash button in the toolbar, or set Site access to \"On all sites\" under Extensions › Earbash › Details."
+  },
   "error_page_unreadable": {
     "message": "Cannot read aloud this website"
   },
@@ -315,7 +303,7 @@
     "message": "Earbash may not ask Safari for local files. To allow it, open System Settings › Privacy & Security › Automation › Earbash and turn on Safari, then press Play again."
   },
   "error_file_access": {
-    "message": "You need to grant Earbash access to file URLs in extension [settings](open-extension-settings)"
+    "message": "The browser doesn't let Earbash read local files yet. Open the browser's Extensions page, choose Details under Earbash, turn on \"Allow access to file URLs\", then reload the file and press Play again."
   },
   "error_add_permissions": {
     "message": "You need to grant Earbash additional [permissions](request-permissions) for this website"

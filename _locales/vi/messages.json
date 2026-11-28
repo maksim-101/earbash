@@ -167,21 +167,6 @@
   "player_tab_explanation": {
     "message": "Earbash sử dụng tab này để phát lại âm thanh. Tab này sẽ tự động đóng sau 5 phút không hoạt động."
   },
-  "player_hidethistab_link": {
-    "message": "Ẩn tab này"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ẩn tab này?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Nếu bạn ẩn tab này, Earbash sẽ phát âm thanh bên trong trang web hiện tại. Điều này có nghĩa là điều hướng khỏi trang sẽ khiến bài phát biểu dừng lại. (Cài đặt này có thể được hoàn nguyên từ trang Tùy chọn tiện ích mở rộng)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ẩn tab"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Hủy bỏ"
-  },
   "player_permission_dialog_title": {
     "message": "Yêu cầu quyền"
   },
@@ -202,9 +187,6 @@
   },
   "error_page_unreadable": {
     "message": "Không thể đọc to trang web này"
-  },
-  "error_file_access": {
-    "message": "Bạn cần cấp quyền Earbash cho các URL của tệp trong phần mở rộng [cài đặt](open-extension-settings)"
   },
   "error_add_permissions": {
     "message": "Bạn cần cấp thêm [quyền](request-permissions) Earbash cho trang web này"

@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash, ses çalmak için bu sekmeyi kullanır. Bu sekme, 5 dakika boyunca herhangi bir işlem yapılmadığında otomatik olarak kapanacaktır."
   },
-  "player_hidethistab_link": {
-    "message": "Bu sekmeyi gizle"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Bu sekme gizlensin mi?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Bu sekmeyi gizlerseniz, Earbash mevcut web sayfasında ses çalar. Bu, sayfadan ayrılmanın konuşmanın durmasına neden olacağı anlamına gelir. (Bu ayar, uzantı Seçenekleri sayfasından geri alınabilir)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Saklamak"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "İptal"
-  },
   "player_permission_dialog_title": {
     "message": "İzin İstendi"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Bu web sitesi sesli okunamıyor"
-  },
-  "error_file_access": {
-    "message": "[ayarlar](open-extension-settings) uzantısındaki dosya URL'lerine Earbash erişimi vermeniz gerekir"
   },
   "error_add_permissions": {
     "message": "Bu web sitesi için Earbash ek [izinleri](request-permissions) vermeniz gerekiyor"

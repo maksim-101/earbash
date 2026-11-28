@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash używa tej karty do odtwarzania dźwięku. Ta karta zostanie automatycznie zamknięta po 5 minutach braku aktywności."
   },
-  "player_hidethistab_link": {
-    "message": "Ukryj tę kartę"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ukryć tę kartę?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Jeśli ukryjesz tę kartę, Earbash będzie odtwarzać dźwięk wewnątrz bieżącej strony internetowej. Oznacza to, że opuszczenie strony spowoduje zatrzymanie mowy.\n\n(To ustawienie można cofnąć na stronie opcji rozszerzenia)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ukryj"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Anuluj"
-  },
   "player_permission_dialog_title": {
     "message": "Wymagane uprawnienie"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Nie można przeczytać na głos tej strony internetowej"
-  },
-  "error_file_access": {
-    "message": "Musisz przyznać Earbash dostęp do adresów URL plików w [ustawieniach](open-extension-settings) rozszerzenia"
   },
   "error_add_permissions": {
     "message": "Musisz przyznać Earbash dodatkowe [uprawnienia](request-permissions) dla tej strony internetowej"

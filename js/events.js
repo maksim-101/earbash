@@ -32,6 +32,8 @@ var handlers = {
   playRefused,
   // Static: a background Safari restarted must still accept the check-in of a player it placed before.
   playerCheckIn,
+  // The offscreen document has no storage, so its log entries are written here.
+  logRequest,
 }
 
 registerMessageListener("serviceWorker", handlers)
@@ -377,20 +379,30 @@ async function contentScriptAlreadyInjected(tab, frameId) {
     func: function() {
       return typeof brapi != "undefined"
     }
-  }).catch(err => {
-    logRequest({engine: "play", text: "page access refused: " + err.message})
-    throw pageAccessError()
+  }).catch(async err => {
+    logRequest({engine: "play", text: "page access refused" + (tab && tab.url ? "" : " (address hidden)") + ": " + err.message})
+    throw await pageAccessError(tab, err)
   })
   // The first touch of the page. Where Safari keeps the extension out (its own pages), the call returns no answer instead of failing.
   if (!items || !items[0] || typeof items[0].result != "boolean") {
     logRequest({engine: "play", text: "page access refused: " + JSON.stringify(items)})
-    throw pageAccessError()
+    throw await pageAccessError(tab)
   }
   return items[0].result
 }
 
-function pageAccessError() {
-  return new Error(JSON.stringify({code: "error_page_access"}))
+// The message names the setting that lets the extension in: Safari's website access, or in Chromium (which has an
+// offscreen document) the extension's site access, or its file-URL switch for a local file. With that switch off,
+// Chromium hides a file tab's address, so a hidden address refused for missing host access counts as a file.
+async function pageAccessError(tab, err) {
+  let code = "error_page_access"
+  if (brapi.offscreen) {
+    const fileAccess = brapi.extension && brapi.extension.isAllowedFileSchemeAccess
+    const url = tab && tab.url || ""
+    const maybeFile = /^file:/.test(url) || !url && /request permission/.test(err && err.message || "")
+    code = maybeFile && fileAccess && !await fileAccess() ? "error_file_access" : "error_page_access_chromium"
+  }
+  return new Error(JSON.stringify({code}))
 }
 
 async function injectContentScript(tab, frameId, extraScripts) {
@@ -412,7 +424,7 @@ async function injectContentScript(tab, frameId, extraScripts) {
   if (files && files.error) throw new Error(files.error.message)
   if (!files) {
     logRequest({engine: "play", text: "page access refused: no answer from the page script"})
-    throw pageAccessError()
+    throw await pageAccessError(tab)
   }
   await brapi.scripting.executeScript({
     target: {
@@ -542,10 +554,10 @@ function withinOrElse(promise, fallback, ms = 2000) {
 }
 
 async function createPlayer(tab) {
-  const settings = await getSettings(["useEmbeddedPlayer"])
   let sender
-  // Without an offscreen document (Safari) the player runs in the page: a tab would need its own click to play.
-  if (tab && (settings.useEmbeddedPlayer || !brapi.offscreen)) {
+  // The player runs in the page wherever there is one: in Safari a tab would need its own click to play, and where an
+  // offscreen document plays the audio, the frame needs no tab at all.
+  if (tab) {
     try {
       if (tab.incognito) {
         //https://developer.chrome.com/docs/extensions/mv3/manifest/incognito/
@@ -672,7 +684,8 @@ async function playRefused(id, restart) {
 }
 
 // Accepts the player this background placed, once: its id, its tab, and (for a frame) no second player frame in that tab.
-// Commands then go to the token the player sent, so a copy of the frame made from its URL answers none of them.
+// Commands then go to the token the player sent, so a copy of the frame made from its URL after the check-in answers
+// none of them. A copy that checks in first, hidden from the frame count, is still this extension's own player page.
 async function playerCheckIn(id, token) {
   const sender = this.sender
   const pending = pendingPlayer

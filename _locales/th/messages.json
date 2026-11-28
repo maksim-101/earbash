@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash ใช้แท็บนี้สำหรับการเล่นเสียง แท็บนี้จะปิดอัตโนมัติหลังจากไม่มีกิจกรรม 5 นาที"
   },
-  "player_hidethistab_link": {
-    "message": "ซ่อนแท็บนี้"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "ซ่อนแท็บนี้?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "หากคุณซ่อนแท็บนี้ Earbash จะเล่นเสียงภายในหน้าเว็บปัจจุบัน ซึ่งหมายความว่าการนำทางออกจากหน้าจะทำให้การพูดหยุด\n\n(การตั้งค่านี้สามารถย้อนกลับได้จากหน้าตัวเลือกส่วนขยาย)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "ซ่อน"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "ยกเลิก"
-  },
   "player_permission_dialog_title": {
     "message": "ขอสิทธิ์"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "ไม่สามารถอ่านออกเสียงเว็บไซต์นี้"
-  },
-  "error_file_access": {
-    "message": "คุณต้องให้สิทธิ์ Earbash เข้าถึง URL ไฟล์ใน[การตั้งค่า](open-extension-settings)ส่วนขยาย"
   },
   "error_add_permissions": {
     "message": "คุณต้องให้[สิทธิ์](request-permissions)เพิ่มเติมแก่ Earbash สำหรับเว็บไซต์นี้"

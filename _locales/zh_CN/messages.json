@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash 使用此选项卡进行音频播放。此选项卡将在 5 分钟无活动后自动关闭。"
   },
-  "player_hidethistab_link": {
-    "message": "隐藏此选项卡"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "隐藏此选项卡？"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "如果隐藏此选项卡，Earbash 将在当前网页内播放音频。这意味着离开页面将导致语音停止。 （此设置可以从扩展选项页面恢复）"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "隐藏"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "取消"
-  },
   "player_permission_dialog_title": {
     "message": "请求许可"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "不能大声朗读这个网站"
-  },
-  "error_file_access": {
-    "message": "您需要在扩展 [设置](open-extension-settings) 中授予对文件 URL 的 Earbash 访问权限"
   },
   "error_add_permissions": {
     "message": "您需要授予 Earbash 此网站的额外[权限](request-permissions)"

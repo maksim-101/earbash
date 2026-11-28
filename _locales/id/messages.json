@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash menggunakan tab ini untuk pemutaran audio. Tab ini akan ditutup secara otomatis setelah 5 menit tidak ada aktivitas."
   },
-  "player_hidethistab_link": {
-    "message": "Sembunyikan tab ini"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Sembunyikan tab ini?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Jika Anda menyembunyikan tab ini, Earbash akan memutar audio di dalam halaman web saat ini. Ini berarti meninggalkan halaman akan menyebabkan ucapan berhenti.\n\n(Pengaturan ini dapat dikembalikan dari halaman Opsi ekstensi)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Sembunyikan"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Batal"
-  },
   "player_permission_dialog_title": {
     "message": "Izin Diminta"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "Tidak dapat membaca keras situs web ini"
-  },
-  "error_file_access": {
-    "message": "Anda perlu memberikan akses Earbash ke URL file di [pengaturan](open-extension-settings) ekstensi"
   },
   "error_add_permissions": {
     "message": "Anda perlu memberikan Earbash [izin](request-permissions) tambahan untuk situs web ini"

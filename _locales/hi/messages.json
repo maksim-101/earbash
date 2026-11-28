@@ -164,21 +164,6 @@
   "player_tab_explanation": {
     "message": "Earbash इस टैब का उपयोग ऑडियो प्लेबैक के लिए करता है। यह टैब 5 मिनट की निष्क्रियता के बाद स्वचालित रूप से बंद हो जाएगा।"
   },
-  "player_hidethistab_link": {
-    "message": "इस टैब को छुपाएं"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "इस टैब को छुपाएं?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "यदि आप इस टैब को छुपाते हैं, तो Earbash वर्तमान वेबपेज के अंदर ऑडियो चलाएगा। इसका मतलब है कि पेज से दूर जाने पर स्पीच रुक जाएगी।\n\n(इस सेटिंग को एक्सटेंशन विकल्प पेज से वापस किया जा सकता है)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "छुपाएं"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "रद्द करें"
-  },
   "player_permission_dialog_title": {
     "message": "अनुमति का अनुरोध"
   },
@@ -199,9 +184,6 @@
   },
   "error_page_unreadable": {
     "message": "इस वेबसाइट को जोर से नहीं पढ़ सकते"
-  },
-  "error_file_access": {
-    "message": "आपको एक्सटेंशन [सेटिंग्स](open-extension-settings) में फ़ाइल URL तक Earbash की पहुंच प्रदान करनी होगी"
   },
   "error_add_permissions": {
     "message": "आपको इस वेबसाइट के लिए Earbash को अतिरिक्त [अनुमतियां](request-permissions) प्रदान करनी होंगी"
