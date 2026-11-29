@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.5.3
+
+An article that repeats its date under the title is now read with its date once, also in narrow windows, where some sites show an extra date line.
+
+Blogger posts read better. Earbash starts with the post's own title, not the blog's name, and reads the post's date once. It reads the author's section headings, also when they are bold lines in plain text, and the opening greeting. It leaves out image captions, shop and affiliate links, bracketed advertising notes, the labels line, comments, "linking up to …" notes and the related-post lists at the end of a post. A list that closes a post under a line ending in a colon is left out too.
+
+The Guardian's sign-in box ("This is not a paywall …") is no longer read as part of the article.
+
+A one-line bold summary under a headline is now read after the title.
+
+For Safari, download `Earbash-4.5.3.dmg`, quit Safari and drag Earbash onto Applications, replacing the old one, then open it once. For Vivaldi and Brave, replace the Earbash folder with the one from `Earbash-chromium-4.5.3.zip` and press Reload on the browser's extensions page. Keys, voices and site access stay.
+
 ## 4.5.2
 
 Earbash now also comes for Vivaldi and Brave on a Mac. Next to the Safari app, this release has `Earbash-chromium-4.5.2.zip`: unzip it, keep the Earbash folder in one place, and load it on the browser's extensions page with Developer mode on and Load unpacked. The README's section "Vivaldi and Brave" walks through it, including how to update by replacing the folder and pressing Reload. In these browsers a read starts at Play without an extra click and without a player tab.

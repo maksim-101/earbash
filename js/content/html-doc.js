@@ -8,6 +8,19 @@ var readAloudArticleDate = {
         if (!date) try { date = readAloudArticleDate.fromJsonLd(JSON.parse(script.textContent)) } catch (err) {}
       })
     }
+    // Microdata on an element that is not a <meta> (Blogger: <abbr itemprop=datePublished title=…> in the post footer),
+    // taken from the title's own item, else after the title, so a list of other posts above it does not lend its date.
+    if (!date) {
+      var marks = Array.prototype.slice.call(doc.querySelectorAll("[itemprop='datePublished']"))
+      var item = title && title.closest && title.closest("[itemscope]")
+      // A property belongs to the nearest item above it, so a post card inside a page-wide item keeps its own date.
+      var itemOf = function(el) {return (el.hasAttribute("itemscope") ? el.parentElement : el).closest("[itemscope]")}
+      if (item) marks = marks.filter(function(el) {return itemOf(el) == item})
+      else if (title && title.compareDocumentPosition) marks = marks.filter(function(el) {return title.compareDocumentPosition(el) & 4})
+      marks.forEach(function(el) {
+        ;["content", "datetime", "title"].forEach(function(name) {date = date || readAloudArticleDate.parse(el.getAttribute(name))})
+      })
+    }
     if (!date && title) date = this.afterTitle(doc, title)
     return date
   },
@@ -72,8 +85,24 @@ var readAloudArticleDate = {
     if (!found) text.replace(monthFirst, function(all, name, day, year) { found = found || self.named(year, name, day) })
     return found
   },
+  // A text that is the given date alone ("Saturday, May 25, 2019", "Posted 31st December 2024"): the page's own date line,
+  // which the reader replaces with the date it reads after the title. A sentence that starts with the date is prose.
+  isDateLine: function(text, date) {
+    if (text.length > 60 || this.fromText(text) != date) return false
+    var rest = text.toLowerCase().replace(/\b\d{1,2}[:.]\d{2}\b/g, " ").replace(/\d+(?:st|nd|rd|th)?/g, " ").replace(/[\p{L}]+/gu, function(word) {
+      return readAloudArticleDate.monthOf(word) || readAloudArticleDate.dateWords.indexOf(word) >= 0 ? " " : word
+    })
+    return !/[\p{L}\p{N}]/u.test(rest)
+  },
+  dateWords: ["posted", "published", "veröffentlicht", "am", "on", "of", "at", "um", "uhr", "pm",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "mon", "tue", "wed", "thu", "fri", "sat", "sun",
+    "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"],
+  // Own keys only: a word such as "constructor" is not a month.
+  monthOf: function(word) {
+    return Object.prototype.hasOwnProperty.call(this.months, word) ? this.months[word] : null
+  },
   named: function(year, name, day) {
-    var month = this.months[name.toLowerCase()]
+    var month = this.monthOf(name.toLowerCase())
     return month ? this.format(year, month, day) : null
   },
   // The page's language with its region; og:locale fills a missing region, and bare English reads day first.
@@ -101,6 +130,9 @@ var readAloudPrune = {
   // class, id, aria-label and data-* tokens that mark a block as page furniture; stems match by prefix, exact words by whole token.
   stems: ["byline", "author", "share", "social", "related", "recommend", "newsletter", "subscri", "promo", "teaser", "card", "comment", "caption", "gallery", "credit", "kicker", "label", "meta", "sponsor", "reference", "reflist", "bibliograph", "footnote", "infobox", "navbox", "breadcrumb", "consent", "cookie"],
   exact: ["bio", "tag", "tags", "ad", "ads", "button", "btn"],
+  // A sign-in or registration gate set between an article's paragraphs (id="sign-in-gate"); "gate" alone can name
+  // a metered body wrapper that holds the article itself.
+  gateWords: ["sign", "signin", "register", "registration", "login"],
   // Inline elements (links, spans, sup) are pruned only by these stems, never by the block stems.
   inlineStems: ["reference", "footnote", "editsection"],
   inlineExact: ["ref"],
@@ -119,6 +151,7 @@ var readAloudPrune = {
   },
   blockHit: function(tokens) {
     var self = this
+    if (tokens.indexOf("gate") >= 0 && tokens.some(function(token) {return self.gateWords.indexOf(token) >= 0})) return true
     return tokens.some(function(token) {return self.exact.indexOf(token) >= 0 || self.stems.some(function(stem) {return token.indexOf(stem) == 0})})
   },
   inlineHit: function(tokens) {
@@ -214,7 +247,7 @@ var readAloudDoc = new function() {
       document.querySelectorAll("*").forEach(function(el) {
         var hit = el.matches(BLOCK)
         if (!hit && /^(DIV|SECTION|ARTICLE|MAIN)$/.test(el.tagName))
-          hit = Array.prototype.some.call(el.childNodes, function(node) {return node.nodeType == 3 && node.nodeValue.trim().length >= 3}) || inlineOnly(el)
+          hit = Array.prototype.some.call(el.childNodes, function(node) {return node.nodeType == 3 && node.nodeValue.trim().length >= 3}) || inlineOnly(el) || inlineLines(el) || emphasisLine(el)
         if (!hit) hit = readAloudPrune.isParagraph(el)
         if (hit) {
           el.setAttribute("data-ra-id", String(live.length))
@@ -232,11 +265,13 @@ var readAloudDoc = new function() {
       findExtraPruned(live)
       markClosingNotes(kept)
       var refSkip = referenceSections(live)
-      var titleEl = findTitle(kept[0], normalize(article.title || ""))
+      var titleEl = findTitle(kept, normalize(article.title || ""))
       var title = titleEl ? normalize(titleEl.textContent) : normalize(article.title || "")
       var blocks = []
       kept.forEach(function(el) {
-        if (el == titleEl || refSkip.has(el) || isPruned(el) || setAside(el) || !el.getClientRects().length) return
+        if (el == titleEl || refSkip.has(el) || isPruned(el) || setAside(el) || isBracketNote(el) || !el.getClientRects().length) return
+        // A bold or italic line above the headline is its label ("Opinion"), not a heading of the article.
+        if (titleEl && emphasisLine(el) && el.compareDocumentPosition(titleEl) & Node.DOCUMENT_POSITION_FOLLOWING) return
         var level = /^H[1-6]$/.test(el.tagName) ? Number(el.tagName[1]) : 0
         blocks.push({level: level, texts: blockTexts(el, live, keptAll)})
       })
@@ -315,7 +350,9 @@ var readAloudDoc = new function() {
       if (/^(\u00a9|\(c\)|copyright\b)/i.test(normalize(el.textContent))) extraPruned.add(el)
     })
     var last = kept.filter(function(el) {return !extraPruned.has(el)}).slice(-1)[0]
-    if (last && readAloudPrune.isParagraph(last) && normalize(last.textContent).length <= 200) {
+    // A bold or italic line of its own at the very end heads nothing: a sign-off.
+    if (last && emphasisLine(last)) extraPruned.add(last)
+    else if (last && readAloudPrune.isParagraph(last) && normalize(last.textContent).length <= 200) {
       var italic = Array.prototype.filter.call(last.children, function(child) {return /^(EM|I)$/.test(child.tagName)})
       var italicChars = italic.reduce(function(sum, child) {return sum + normalize(child.textContent).length}, 0)
       if (italicChars >= 0.9 * normalize(last.textContent).length) extraPruned.add(last)
@@ -331,6 +368,29 @@ var readAloudDoc = new function() {
     return true
   }
 
+  // A short line of its own in bold or italic (a blog's section heading or greeting written as a <div>).
+  function emphasisLine(el) {
+    var text = normalize(el.textContent)
+    if (text.length < 3 || text.length > 200 || !el.children.length) return false
+    for (var i = 0; i < el.children.length; i++) if (!isInline(el.children[i])) return false
+    if (textWithin(el, function(node) {return /^(B|STRONG|I|EM)$/.test(node.tagName)}) != text) return false
+    // A line that leads into links to other pages ("If you liked this post, you might also like:") is not a heading.
+    var next = el.nextElementSibling
+    while (next && !normalize(next.textContent)) next = next.nextElementSibling
+    return !next || textWithin(next, function(node) {return node.tagName == "A" && isOtherPage(node)}) != normalize(next.textContent)
+  }
+
+  // A body whose lines are inline elements split by <br> (each line in its own <span>), with images between them.
+  function inlineLines(el) {
+    var hasBreak = false, text = 0
+    for (var i = 0; i < el.children.length; i++) {
+      var child = el.children[i]
+      if (child.tagName == "BR") hasBreak = true
+      else if (isInline(child)) text += normalize(child.textContent).length
+    }
+    return hasBreak && text >= MIN_INLINE_PARAGRAPH
+  }
+
   function hasParagraph(root) {
     return Array.prototype.some.call(root.querySelectorAll("*"), readAloudPrune.isParagraph)
   }
@@ -340,7 +400,8 @@ var readAloudDoc = new function() {
   }
 
   // The first visible h1/h2 inside the article's region, preferring the one the locator named; else the page's first h1.
-  function findTitle(first, locatorTitle) {
+  function findTitle(kept, locatorTitle) {
+    var first = kept[0]
     var scope = first.closest("article, main, [role=main]") || document.body
     var usable = function(h) {
       var length = normalize(h.textContent).length
@@ -348,10 +409,18 @@ var readAloudDoc = new function() {
     }
     var headings = Array.prototype.filter.call(scope.querySelectorAll("h1, h2"), usable)
     var h1s = Array.prototype.slice.call(document.querySelectorAll("h1"))
-    var all = headings.concat(h1s)
-    for (var i = 0; i < all.length; i++) if (normalize(all[i].textContent) == locatorTitle) return all[i]
     // A headline outside the article element still outranks the article's section headings; a site logo (an h1 linking home) does not.
     var headline = function(h) {return usable(h) && !Array.prototype.some.call(h.querySelectorAll("a[href]"), linksHome)}
+    // A blog's own name can be its only h1, with each post's title in an h3: such an h3 counts when it is the title
+    // Readability found and no prose stands above it; a section heading further down does not.
+    var h3s = Array.prototype.filter.call(scope.querySelectorAll("h3"), function(h) {
+      return usable(h) && !kept.some(function(block) {
+        return !block.contains(h) && block.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING && normalize(block.textContent).length >= 80
+          && !isPruned(block) && block.getClientRects().length
+      })
+    })
+    var all = headings.concat(h1s, h3s)
+    for (var i = 0; i < all.length; i++) if (normalize(all[i].textContent) == locatorTitle) return all[i]
     return headings.filter(function(h) {return h.tagName == "H1"})[0] || h1s.filter(headline)[0] || headings[0] || h1s[0] || null
   }
 
@@ -373,6 +442,17 @@ var readAloudDoc = new function() {
 
   function isFootnoteMark(sup) {
     return !!sup.querySelector("a[href^='#']") || /^\s*(\[.*\]|\(.*\)|[*\u2020\u2021]+)\s*$/.test(sup.textContent)
+  }
+
+  // A note wholly in square brackets and in smaller type than the text around it ("[This post may contain advertising …]").
+  function isBracketNote(el) {
+    var text = normalize(el.textContent)
+    if (!/^\[[^\[\]]+\]$/.test(text) || text.length > 400 || !el.parentElement) return false
+    var parentSize = parseFloat(getComputedStyle(el.parentElement).fontSize)
+    var ownText = Array.prototype.some.call(el.childNodes, function(node) {return node.nodeType == 3 && node.nodeValue.trim()})
+    return !ownText && Array.prototype.every.call(el.children, function(child) {
+      return !normalize(child.textContent) || parseFloat(getComputedStyle(child).fontSize) < 0.95 * parentSize
+    })
   }
 
   // A kept block is skipped when it, or a wrapper inside the article, is a pull quote or overlay.
@@ -518,20 +598,181 @@ var readAloudDoc = new function() {
     return style.display == "none" || style.visibility == "hidden"
   }
 
+  // A short block right after an image, in smaller type or centred: a caption written without <figcaption>.
+  function isCaptionAfterImage(el, style) {
+    var text = normalize(el.textContent)
+    if (!text || text.length > 200 || /^H[1-6]$/.test(el.tagName)) return false
+    var before = el.previousSibling
+    while (before && ((before.nodeType == 3 && !before.nodeValue.trim()) || before.tagName == "BR")) before = before.previousSibling
+    if (!before || before.nodeType != 1 || !before.querySelector("img, picture") || normalize(before.textContent)) return false
+    var parentStyle = getComputedStyle(el.parentElement)
+    var parentSize = parseFloat(parentStyle.fontSize)
+    // All of its text in smaller type: none of it in the block's own text nodes or a child at the body's size.
+    var ownText = Array.prototype.some.call(el.childNodes, function(node) {return node.nodeType == 3 && node.nodeValue.trim()})
+    var smaller = !ownText && el.children.length > 0 && Array.prototype.every.call(el.children, function(child) {
+      return !normalize(child.textContent) || parseFloat(getComputedStyle(child).fontSize) < 0.95 * parentSize
+    })
+    // Centred on its own: a body centred as a whole centres its prose too.
+    return smaller || (style.textAlign == "center" && parentStyle.textAlign != "center")
+  }
+
+  // The lines after a post's last prose, in a body whose lines are split by <br> (no <p>): links to other pages standing
+  // alone (a shop link, related posts), an italic note (an affiliate disclosure) and a bold line that only leads into such links.
+  function tailNodes(root) {
+    var skip = new Set()
+    var containers = [root].concat(Array.prototype.slice.call(root.querySelectorAll("*"))).filter(function(el) {
+      return Array.prototype.some.call(el.children, function(child) {return child.tagName == "BR"})
+    })
+    containers.forEach(function(container) {
+      var lines = [[]]
+      container.childNodes.forEach(function(node) {
+        if (node.tagName == "BR") lines.push([])
+        else if (node.nodeType == 1 && !normalize(node.textContent)) return
+        else if (node.nodeType == 1 && !isInline(node)) lines.push([node], [])
+        else if (node.nodeType == 1 || node.nodeValue.trim()) lines[lines.length - 1].push(node)
+      })
+      // A blank line before a line sets it apart as its own paragraph (a sign-off), not a heading of the links under it.
+      lines.forEach(function(line, i) {line.gapBefore = i > 0 && !lines[i - 1].length})
+      lines = lines.filter(function(line) {return line.length})
+      if (lines.length < 3) return
+      // A list of links to other pages under a bold lead-in ("Links to previous posts:"), wherever it stands in the post.
+      lines.forEach(function(line, i) {
+        if (!isLinkList(line)) return
+        line.forEach(function(node) {skip.add(node)})
+        // Only a line that leads into the list: a bold paragraph or a section heading above a list stays read.
+        var lead = i > 0 && lines[i - 1]
+        if (lead && lineKind(lead) == "bold" && lineText(lead).length <= 100 && /:$/.test(lineText(lead))) lead.forEach(function(node) {skip.add(node)})
+      })
+      // A list closing the post under a line that ends in a colon ("check out my websites:"), with at most one short note
+      // (a date) between them: pointers away from the post, though the list may be written in sentences.
+      var end = lines.length - 1
+      if (isList(lines[end]) && !isLinkList(lines[end]) && endsPost(container, root)) {
+        var leadAt = end - 1
+        if (!/:$/.test(lineText(lines[leadAt])) && lineText(lines[leadAt]).length <= 30) leadAt--
+        if (leadAt > 0 && /:$/.test(lineText(lines[leadAt])) && lineText(lines[leadAt]).length <= 150) {
+          // The lines above stay with the post: the disclosure and link rules below look only at a post's last lines.
+          lines.slice(leadAt).forEach(function(line) {line.forEach(function(node) {skip.add(node)})})
+          return
+        }
+      }
+      var onlyLinksAfter = true, italicSeen = false, tail = []
+      for (var i = lines.length - 1; i >= 0; i--) {
+        var kind = lineKind(lines[i])
+        if (kind == "link") tail.push(lines[i])
+        // One short italic note (a disclosure); a longer italic passage is the author's prose.
+        else if (kind == "italic" && !italicSeen && normalize(lines[i].map(function(node) {return node.textContent}).join(" ")).length <= 250) {
+          tail.push(lines[i]); onlyLinksAfter = false; italicSeen = true
+        }
+        else if (kind == "bold" && onlyLinksAfter && tail.length && !SENTENCE_END.test(lineText(lines[i]))) { tail.push(lines[i]); onlyLinksAfter = false }
+        // A short plain heading over links to the site's own posts ("You might also like"); a sign-off above other sites' links stays.
+        else if (!kind && onlyLinksAfter && tail.length && isHeadingLine(lines[i]) && !tail[tail.length - 1].gapBefore && tail.every(linksOwnSite)) {
+          tail.push(lines[i]); onlyLinksAfter = false
+        }
+        // A link-up note over the links ("I am linking up to Mosaic Monday, …"); it ends the tail.
+        else if (!kind && tail.some(function(line) {return lineKind(line) == "link"}) && /\b(link(ing)? up|link party|linky|verlinkt|verlinke)\b/i.test(lineText(lines[i]))) { tail.push(lines[i]); break }
+        else break
+      }
+      if (i < 0) return
+      tail.forEach(function(line) {line.forEach(function(node) {skip.add(node)})})
+    })
+    return skip
+  }
+
+  // Nothing with text follows the container inside the root: its last line is the post's last line.
+  function endsPost(container, root) {
+    for (var el = container; el && el != root; el = el.parentElement) {
+      for (var next = el.nextSibling; next; next = next.nextSibling) {
+        if (next.nodeType == 1 ? normalize(next.textContent) : next.nodeType == 3 && next.nodeValue.trim()) return false
+      }
+    }
+    return true
+  }
+
+  function lineText(line) {
+    return normalize(line.map(function(node) {return node.textContent}).join(" "))
+  }
+
+  // A list, or a block that holds nothing but lists.
+  function isList(line) {
+    return line.length == 1 && line[0].nodeType == 1 &&
+      textWithin(line[0], function(el) {return /^(UL|OL)$/.test(el.tagName)}) == normalize(line[0].textContent)
+  }
+
+  // A list whose every item is a link to another page, with at most a date or a few words beside it.
+  function isLinkList(line) {
+    if (line.length != 1 || !/^(UL|OL)$/.test(line[0].tagName)) return false
+    var items = Array.prototype.slice.call(line[0].children)
+    return items.length >= 2 && items.every(function(item) {
+      var links = Array.prototype.filter.call(item.querySelectorAll("a"), isOtherPage)
+      var linked = links.map(function(link) {return normalize(link.textContent)}).join("").length
+      return item.tagName == "LI" && linked && normalize(item.textContent).length - linked <= 20
+    })
+  }
+
+  var SENTENCE_END = /[.!?]["'”’)\]]*$/
+
+  // A few words with no sentence ending: a heading, not a sign-off.
+  function isHeadingLine(line) {
+    var text = lineText(line)
+    return text.split(" ").length <= 5 && !/[,;]/.test(text) && !SENTENCE_END.test(text)
+  }
+
+  // Every link of the line goes to the same site as the page.
+  function linksOwnSite(line) {
+    // The whole host, "www." aside and a country ending after com, co, org or net aside (a blog's own posts under its .com.au address).
+    var site = function(host) {return host.replace(/^www\./, "").replace(/\.(com|co|org|net)\.[a-z]{2}$/, ".$1")}
+    var links = []
+    line.forEach(function(node) {if (node.nodeType == 1) links = links.concat(node.tagName == "A" ? [node] : Array.prototype.slice.call(node.querySelectorAll("a")))})
+    return links.length > 0 && links.every(function(link) {
+      try { return site(new URL(link.getAttribute("href"), document.baseURI).hostname) == site(location.hostname) }
+      catch (err) { return false }
+    })
+  }
+
+  function linkedText(line) {
+    return normalize(line.map(function(node) {
+      return node.nodeType == 1 ? textWithin(node, function(el) {return el.tagName == "A" && isOtherPage(el)}) : ""
+    }).join(" "))
+  }
+
+  function lineKind(line) {
+    if (isLinkList(line)) return "link"
+    var elements = line.filter(function(node) {return node.nodeType == 1})
+    if (elements.length < line.length || !elements.length) return null
+    var all = function(test) {return elements.every(function(el) {return textWithin(el, test) == normalize(el.textContent)})}
+    // A link with at most a few words beside it ("Wednesday Around the World at Communal Global").
+    // A sentence that opens with a link ("Fortescue Falls is simply stunning.") is prose.
+    var linked = linkedText(line), text = lineText(line)
+    if (linked && text.length - linked.length <= 20 && (!SENTENCE_END.test(text) || SENTENCE_END.test(linked))) return "link"
+    if (all(function(node) {return /^(I|EM)$/.test(node.tagName)})) return "italic"
+    if (all(function(node) {return /^(B|STRONG)$/.test(node.tagName)})) return "bold"
+    return null
+  }
+
+  // The text of an element that sits inside it or its descendants matching the test.
+  function textWithin(el, test) {
+    if (test(el)) return normalize(el.textContent)
+    var parts = []
+    el.childNodes.forEach(function(child) {if (child.nodeType == 1) parts.push(textWithin(child, test))})
+    return normalize(parts.join(" "))
+  }
+
   // One text per paragraph of the block, leaving out pruned and hidden parts and blocks the locator dropped.
   function blockTexts(root, live, kept) {
     var liveSet = new Set(live), keptSet = new Set(kept)
+    var tail = tailNodes(root)
     var text = ""
     var walk = function(node) {
       if (node.nodeType == 3) {
-        text += node.nodeValue.replace(/\s+/g, " ")
+        if (!tail.has(node)) text += node.nodeValue.replace(/\s+/g, " ")
         return
       }
       if (node.nodeType != 1) return
       if (node != root) {
         var style = getComputedStyle(node)
-        if (prunedSelf(node, style) || isHidden(node, style)) return
+        if (prunedSelf(node, style) || isHidden(node, style) || tail.has(node)) return
         if (liveSet.has(node) && !keptSet.has(node)) return
+        if (!isInline(node, style) && isCaptionAfterImage(node, style)) return
       }
       if (node.tagName == "BR") {
         text += "\n"
@@ -594,8 +835,16 @@ var readAloudDoc = new function() {
   function withDate(texts, titleEl, titleAt) {
     if (self.skipDate || !titleEl || titleAt < 0) return texts
     var date = readAloudArticleDate.find(document, titleEl)
-    if (date) texts.splice(titleAt + 1, 0, readAloudArticleDate.spoken(date, readAloudArticleDate.locale(document)))
-    return texts
+    if (!date) return texts
+    // The page's own date line near the title (some sites show one only in narrow windows) would read the date twice.
+    var out = [], at = -1
+    texts.forEach(function(text, i) {
+      if (i == titleAt) at = out.length
+      else if (Math.abs(i - titleAt) <= 5 && readAloudArticleDate.isDateLine(text, date)) return
+      out.push(text)
+    })
+    out.splice(at + 1, 0, readAloudArticleDate.spoken(date, readAloudArticleDate.locale(document)))
+    return out
   }
 
   function findTextBlocks(threshold) {
