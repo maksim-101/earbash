@@ -1,3 +1,27 @@
+// The import may only change what a person chooses in the popup and the reader, plus the log switches here.
+// API keys, the background's own state and the one-hour test switch never come in from the clipboard.
+const IMPORTABLE_SETTINGS = ["rate", "preferredVoices", "mistralExpressiveness", "readerTextSize", "readerTypography",
+  "readerTheme", "googleSlidesAutoFlip", "debugRequestLog", "requestLogCap"]
+
+function importRefusals(items) {
+  if (!items || typeof items != "object" || Array.isArray(items)) return ["not a plain object"]
+  return Object.keys(items).filter(name => !IMPORTABLE_SETTINGS.includes(name))
+}
+
+function cleanLogCap(value) {
+  return Math.max(1, Math.floor(Number(value)) || 500)
+}
+
+async function importSettings(items, status) {
+  const refused = importRefusals(items)
+  if (refused.length) status.textContent = "import refused: " + refused.join(", ")
+  else {
+    if ("requestLogCap" in items) items = {...items, requestLogCap: cleanLogCap(items.requestLogCap)}
+    await brapi.storage.local.set(items)
+    status.textContent = "imported: " + Object.keys(items).join(", ")
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const $ = id => document.getElementById(id)
 
@@ -22,9 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("import").onclick = async () => {
     try {
-      const items = JSON.parse(await navigator.clipboard.readText())
-      await brapi.storage.local.set(items)
-      $("import-status").textContent = "imported: " + Object.keys(items).join(", ")
+      await importSettings(JSON.parse(await navigator.clipboard.readText()), $("import-status"))
     }
     catch (err) {
       $("import-status").textContent = "import failed: " + err.message
@@ -38,6 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   $("log-clear").onclick = () => clearRequestLog().then(render)
   $("skip-unlock").onchange = e => brapi.storage.local.set({debugSkipPageUnlock: e.target.checked ? Date.now() + 60 * 60 * 1000 : false}).then(render)
-  $("log-cap").onchange = e => brapi.storage.local.set({requestLogCap: Math.max(1, Math.floor(Number(e.target.value)) || 500)}).then(render)
+  $("log-cap").onchange = e => brapi.storage.local.set({requestLogCap: cleanLogCap(e.target.value)}).then(render)
   render()
 })

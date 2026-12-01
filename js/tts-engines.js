@@ -225,6 +225,55 @@ async function fetchWithRetry(url, options, log) {
 }
 
 
+// The request with the key runs in the background, in Safari's extension process. The player is a frame in the
+// article page's process, so it gets only the audio, as base64 in the answer to its message.
+function audioEngineNamed(name) {
+  return {openrouter: () => openrouterTtsEngine, assemblyai: () => assemblyaiTtsEngine, qwen: () => qwenTtsEngine, mistral: () => mistralTtsEngine}[name]()
+}
+
+async function fetchAudio(engine, args) {
+  if (typeof earbashBackground != "undefined" && earbashBackground === true) return audioEngineNamed(engine).fetchAudio(args)
+  // No answer at all means Safari ended the background during the request: ask once more.
+  for (let attempt = 1; ; attempt++) {
+    const answer = await bgPageInvoke("fetchAudio", [engine, args])
+    if (!answer) {
+      logRequest({engine: "audio-step", text: "fetchAudio: no answer from the background (attempt " + attempt + ")"})
+      if (attempt == 1) continue
+      throw new Error("Earbash's background did not answer")
+    }
+    if (answer.failure) throw Object.assign(new Error(answer.failure.message), {status: answer.failure.status, keepCached: answer.failure.keepCached})
+    const bytes = base64ToBytes(answer.data)
+    logRequest({engine: "audio-step", text: "fetchAudio hop " + (Date.now() - answer.sentAt) + " ms, " + answer.data.length + " chars"})
+    return {type: answer.type, bytes}
+  }
+}
+
+// The background's answer to fetchAudio: errors travel as values, since a thrown error loses its status on the way,
+// under `failure`, since bgPageInvoke rejects an answer with `error` as a plain object.
+async function answerFetchAudio(engine, args) {
+  try {
+    const {type, bytes} = await audioEngineNamed(engine).fetchAudio(args)
+    return {type, data: audioToBase64(bytes), sentAt: Date.now()}
+  }
+  catch (err) {
+    return {failure: {message: err.message, status: err.status, keepCached: err.keepCached}}
+  }
+}
+
+function audioToBase64(bytes) {
+  let text = ""
+  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000))
+  return btoa(text)
+}
+
+function base64ToBytes(data) {
+  const text = atob(data)
+  const bytes = new Uint8Array(text.length)
+  for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i)
+  return bytes
+}
+
+
 function AssemblyaiTtsEngine() {
   const endpoint = "https://tts.eu.assemblyai.com/v1/openai"
   const voices = ["alba", "anna", "charles", "eve", "george", "jane", "jean", "mary", "michael", "paul", "vera"].map(x => "aai-" + x)
@@ -262,20 +311,25 @@ function AssemblyaiTtsEngine() {
     return cache.fetchCached(
       JSON.stringify(["assemblyai", text, voiceId, model]),
       async () => {
-        const {assemblyaiCreds} = await getSettings(["assemblyaiCreds"])
-        const url = endpoint + "/audio/speech"
-        const res = await fetchWithRetry(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + assemblyaiCreds.apiKey
-          },
-          body: JSON.stringify({model, voice: voiceId, input: text, response_format: "mp3"})
-        }, {engine: "assemblyai", method: "POST", voice: voiceId, text})
-        return URL.createObjectURL(await res.blob())
+        const {type, bytes} = await fetchAudio("assemblyai", {text, voiceId, model})
+        return URL.createObjectURL(new Blob([bytes], {type}))
       },
       blobUrl => URL.revokeObjectURL(blobUrl)
     )
+  }
+  this.fetchAudio = async function({text, voiceId, model}) {
+    const {assemblyaiCreds} = await getSettings(["assemblyaiCreds"])
+    if (!assemblyaiCreds) throw new Error("No AssemblyAI key is saved.")
+    const res = await fetchWithRetry(endpoint + "/audio/speech", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + assemblyaiCreds.apiKey
+      },
+      body: JSON.stringify({model, voice: voiceId, input: text, response_format: "mp3"})
+    }, {engine: "assemblyai", method: "POST", voice: voiceId, text})
+    const blob = await res.blob()
+    return {type: blob.type || "audio/mpeg", bytes: new Uint8Array(await blob.arrayBuffer())}
   }
 }
 
@@ -327,21 +381,26 @@ function QwenTtsEngine() {
     return cache.fetchCached(
       JSON.stringify(["qwen", text, voiceId, languageType]),
       async () => {
-        const {qwenCreds} = await getSettings(["qwenCreds"])
-        for (let attempt = 1; ; attempt++) {
-          const res = await fetchWithRetry(audioVoices[voiceId] ? audioEndpoint : endpoint, request(qwenCreds.apiKey, text, voiceId, languageType, true), {engine: "qwen", method: "POST", voice: voiceId, text})
-          try {
-            const wav = await readWav(res)
-            logRequest({engine: "audio-step", text: "qwen stream read: " + text.slice(0, 40)})
-            return URL.createObjectURL(new Blob([wav], {type: "audio/wav"}))
-          }
-          catch (err) {
-            if (!err.midStream || attempt > 1) throw err
-          }
-        }
+        const {type, bytes} = await fetchAudio("qwen", {text, voiceId, languageType})
+        return URL.createObjectURL(new Blob([bytes], {type}))
       },
       blobUrl => URL.revokeObjectURL(blobUrl)
     )
+  }
+  this.fetchAudio = async function({text, voiceId, languageType}) {
+    const {qwenCreds} = await getSettings(["qwenCreds"])
+    if (!qwenCreds) throw new Error("No Qwen key is saved.")
+    for (let attempt = 1; ; attempt++) {
+      const res = await fetchWithRetry(audioVoices[voiceId] ? audioEndpoint : endpoint, request(qwenCreds.apiKey, text, voiceId, languageType, true), {engine: "qwen", method: "POST", voice: voiceId, text})
+      try {
+        const wav = await readWav(res)
+        logRequest({engine: "audio-step", text: "qwen stream read: " + text.slice(0, 40)})
+        return {type: "audio/wav", bytes: wav}
+      }
+      catch (err) {
+        if (!err.midStream || attempt > 1) throw err
+      }
+    }
   }
   // The first event's audio starts with a WAV header whose sizes are placeholders; later events are raw PCM.
   async function readWav(res) {
@@ -437,20 +496,28 @@ function OpenRouterTtsEngine() {
     return cache.fetchCached(
       key,
       async () => {
-        const {openrouterCreds} = await getSettings(["openrouterCreds"])
-        const res = await fetchWithRetry(endpoint, request(openrouterCreds.apiKey, text, voiceId), {engine: "openrouter", method: "POST", voice: voiceId, text})
-          .catch(err => { throw explained(err) })
-        if (!/^audio\//.test(res.headers.get("content-type") || "")) throw new Error("OpenRouter's answer was not audio")
-        const pcm = new Uint8Array(await res.arrayBuffer())
-        if (!pcm.length) throw new Error("OpenRouter returned no audio")
-        // Billed by audio length, so audio far beyond the text's playing time (0.059 s per character, js/speech.js) stops the read.
-        const seconds = pcm.length / 48000
-        // keepCached: a fetch-ahead and the later speak of this piece get this rejection instead of a new billed request.
-        if (seconds > 3 * 0.059 * text.length + 10) throw Object.assign(new Error(`OpenRouter returned ${Math.round(seconds)} s of audio for ${text.length} characters; the read stops to keep the cost down`), {keepCached: true})
-        return URL.createObjectURL(new Blob([wavHeader(pcm.length, 24000), pcm], {type: "audio/wav"}))
+        const {type, bytes} = await fetchAudio("openrouter", {text, voiceId})
+        return URL.createObjectURL(new Blob([bytes], {type}))
       },
       blobUrl => URL.revokeObjectURL(blobUrl)
     )
+  }
+  this.fetchAudio = async function({text, voiceId}) {
+    const {openrouterCreds} = await getSettings(["openrouterCreds"])
+    if (!openrouterCreds) throw new Error("No OpenRouter key is saved.")
+    const res = await fetchWithRetry(endpoint, request(openrouterCreds.apiKey, text, voiceId), {engine: "openrouter", method: "POST", voice: voiceId, text})
+      .catch(err => { throw explained(err) })
+    if (!/^audio\//.test(res.headers.get("content-type") || "")) throw new Error("OpenRouter's answer was not audio")
+    const pcm = new Uint8Array(await res.arrayBuffer())
+    if (!pcm.length) throw new Error("OpenRouter returned no audio")
+    // Billed by audio length, so audio far beyond the text's playing time (0.059 s per character, js/speech.js) stops the read.
+    const seconds = pcm.length / 48000
+    // keepCached: a fetch-ahead and the later speak of this piece get this rejection instead of a new billed request.
+    if (seconds > 3 * 0.059 * text.length + 10) throw Object.assign(new Error(`OpenRouter returned ${Math.round(seconds)} s of audio for ${text.length} characters; the read stops to keep the cost down`), {keepCached: true})
+    const wav = new Uint8Array(44 + pcm.length)
+    wav.set(new Uint8Array(wavHeader(pcm.length, 24000)), 0)
+    wav.set(pcm, 44)
+    return {type: "audio/wav", bytes: wav}
   }
   function wavHeader(dataSize, sampleRate) {
     const view = new DataView(new ArrayBuffer(44))
@@ -534,14 +601,18 @@ function MistralTtsEngine() {
     return cache.fetchCached(
       JSON.stringify(["mistral", text, voice.voiceName, expressiveness]),
       async () => {
-        const {mistralCreds} = await getSettings(["mistralCreds"])
-        const voiceId = voice.voiceId || await resolveVoiceId(voice.voiceName)
-        const res = await fetchWithRetry(endpoint + "/audio/speech", request(mistralCreds.apiKey, text, voiceId, expressiveness), {engine: "mistral", method: "POST", voice: voiceId, text, expressiveness})
-        const bytes = Uint8Array.from(atob((await res.json()).audio_data), c => c.charCodeAt(0))
-        return URL.createObjectURL(new Blob([bytes], {type: "audio/mpeg"}))
+        const {type, bytes} = await fetchAudio("mistral", {text, voiceName: voice.voiceName, voiceId: voice.voiceId, expressiveness})
+        return URL.createObjectURL(new Blob([bytes], {type}))
       },
       blobUrl => URL.revokeObjectURL(blobUrl)
     )
+  }
+  this.fetchAudio = async function({text, voiceName, voiceId, expressiveness}) {
+    const {mistralCreds} = await getSettings(["mistralCreds"])
+    if (!mistralCreds) throw new Error("No Mistral key is saved.")
+    if (!voiceId) voiceId = await resolveVoiceId(voiceName)
+    const res = await fetchWithRetry(endpoint + "/audio/speech", request(mistralCreds.apiKey, text, voiceId, expressiveness), {engine: "mistral", method: "POST", voice: voiceId, text, expressiveness})
+    return {type: "audio/mpeg", bytes: Uint8Array.from(atob((await res.json()).audio_data), c => c.charCodeAt(0))}
   }
 }
 

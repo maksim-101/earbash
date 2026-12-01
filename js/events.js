@@ -32,11 +32,25 @@ var handlers = {
   playRefused,
   // Static: a background Safari restarted must still accept the check-in of a player it placed before.
   playerCheckIn,
-  // The offscreen document has no storage, so its log entries are written here.
-  logRequest,
+  // Every other context's log entries are written here, marked with the context that sent them.
+  logRequest: answerLogRequest,
+  getSpeechVoice: async (voiceName, lang) => ({voice: await getSpeechVoice(voiceName, lang)}),
+  fetchAudio: answerFetchAudio,
 }
 
 registerMessageListener("serviceWorker", handlers)
+
+function answerLogRequest(entry) {
+  return writeRequestLog({...entry, t: Number.isFinite(entry.t) ? entry.t : Date.now(), context: senderContext(this.sender)})
+}
+
+// A sender outside Earbash's own pages is a script on a web page, whatever its entry claims.
+function senderContext(sender) {
+  const url = (sender && sender.url) || ""
+  if (!url.startsWith(brapi.runtime.getURL(""))) return "content"
+  const pages = {"/player.html": "player", "/popup.html": "popup", "/js/debug.html": "debug", "/local.html": "local", "/offscreen.html": "offscreen"}
+  return pages[new URL(url).pathname] || "extension"
+}
 
 
 /**

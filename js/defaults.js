@@ -130,17 +130,28 @@ function clearSettings(names) {
   });
 }
 
+// Only the background reads keys, voice lists and storage: the player frame runs in the article page's process.
+function isBackground() {
+  // === true: a page element with this id would otherwise make the name truthy in the content scripts.
+  return typeof earbashBackground != "undefined" && earbashBackground === true
+}
+
 // Opt-in debug log for verification evidence: utterance text, never headers or keys.
-// Every context (background, player frame, extension pages) appends to its own storage key, chained
-// through its own queue, so concurrent writers cannot overwrite each other's entries.
-// Each Safari background wake makes a new writer, so a writer's first entry drops keys whose newest entry is a day old.
+// Only the background writes it; every other context sends its entries there, and the background records which
+// context sent each one from the sender's address. Each Safari background wake appends to its own storage key,
+// chained through its own queue; its first entry drops keys whose newest entry is a day old.
 const requestLogKey = "requestLog:" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
 const REQUEST_LOG_KEY_MAX_AGE_MS = 24 * 3600 * 1000
 var requestLogQueue = Promise.resolve()
 var requestLogPruned = false
 function logRequest(entry) {
   const t = Date.now()
-  if (!brapi.storage) return bgPageInvoke("logRequest", [{t, ...entry}]).catch(console.error)
+  if (!isBackground()) return bgPageInvoke("logRequest", [{t, ...entry}]).catch(console.error)
+  return writeRequestLog({t, ...entry, context: "background"})
+}
+
+function writeRequestLog(entry) {
+  const t = entry.t
   requestLogQueue = requestLogQueue.then(async () => {
     const {debugRequestLog, requestLogCap, [requestLogKey]: kept = []} =
       await brapi.storage.local.get(["debugRequestLog", "requestLogCap", requestLogKey])
@@ -152,8 +163,12 @@ function logRequest(entry) {
         && !(Array.isArray(items[name]) && items[name].some(e => e && t - e.t < REQUEST_LOG_KEY_MAX_AGE_MS)))
       if (stale.length) await brapi.storage.local.remove(stale)
     }
-    kept.push({t, ...entry})
-    await brapi.storage.local.set({[requestLogKey]: kept.slice(-(requestLogCap > 0 ? requestLogCap : 500))})
+    kept.push(entry)
+    const cap = requestLogCap > 0 ? requestLogCap : 500
+    const rest = kept.slice(-Math.max(cap - 1, 1))
+    // A reader of the log must be able to tell that the cap dropped entries.
+    const stored = kept.length > cap ? [{t: rest.length ? rest[0].t : t, engine: "log", text: "earlier entries dropped at the cap"}, ...rest] : kept
+    await brapi.storage.local.set({[requestLogKey]: stored})
   }).catch(console.error)
   return requestLogQueue
 }
@@ -303,11 +318,24 @@ function pickCloudVoice(voices, lang, preferredName) {
 }
 
 async function getSpeechVoice(voiceName, lang) {
-  const voices = await rxjs.firstValueFrom(voices$)
+  if (!isBackground()) {
+    // No answer at all means Safari ended the background meanwhile: ask once more.
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const answer = await bgPageInvoke("getSpeechVoice", [voiceName, lang])
+      if (answer) return answer.voice
+    }
+    throw new Error("Earbash's background did not answer")
+  }
+  let voices = await rxjs.firstValueFrom(voices$)
+  // A Mistral voice list that failed once stays empty in voices$, so a wanted Mistral voice missing from it is looked up again.
+  const withMistral = async name => name && isMistral({voiceName: name}) && !findVoiceByName(voices, name)
+    ? voices.concat(await mistralTtsEngine.getVoices()) : voices
+  voices = await withMistral(voiceName)
   const named = voiceName && findVoiceByName(voices.filter(isCloudVoice), voiceName)
   if (named || !lang) return named
-  const preferredVoiceByLang = (await getSetting("preferredVoices")) || {}
-  return pickCloudVoice(voices, lang, preferredVoiceByLang[parseLang(lang).lang])
+  const preferredName = ((await getSetting("preferredVoices")) || {})[parseLang(lang).lang]
+  voices = await withMistral(preferredName)
+  return pickCloudVoice(voices, lang, preferredName)
 }
 
 function findVoiceByName(voices, name) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.5.5
+
+The popup's setup view no longer shows a Debug link. The debug page behind it was a tool for finding out why a read stalls, and it is now left out of the app and the Vivaldi and Brave folder. Reading, voices and keys work as before.
+
+This release also brings the change from 4.5.4, which was not published on its own: your API keys no longer reach the web page you are reading. Earbash sends every request to a voice provider from its own background part and hands only the finished audio to the page, so the keys stay out of the browser process that runs the article's own scripts.
+
+For Safari, download `Earbash-4.5.5.dmg`, quit Safari and drag Earbash onto Applications, replacing the old one, then open it once. For Vivaldi and Brave, replace the Earbash folder with the one from `Earbash-chromium-4.5.5.zip` and press Reload on the browser's extensions page. Keys, voices and site access stay.
+
+## 4.5.4
+
+Your API keys no longer reach the web page you are reading. Earbash now sends every request to a voice provider from its own background part and hands only the finished audio to the page, so the keys stay out of the browser process that runs the article's own scripts. Reading, voices and the popup's key test work as before, and a read starts as fast as before.
+
+For Safari, download `Earbash-4.5.4.dmg`, quit Safari and drag Earbash onto Applications, replacing the old one, then open it once. For Vivaldi and Brave, replace the Earbash folder with the one from `Earbash-chromium-4.5.4.zip` and press Reload on the browser's extensions page. Keys, voices and site access stay.
+
 ## 4.5.3
 
 An article that repeats its date under the title is now read with its date once, also in narrow windows, where some sites show an extra date line.

@@ -42,7 +42,9 @@ var readAloudReader = readAloudReader || immediate(() => {
   async function show(opts) {
     tabId = opts.tabId
     if (opts.favIconUrl) favIconUrl = opts.favIconUrl
+    // No storage-change listener here: it would receive a saved key in the page's process. Settings are read on each show.
     if (!host) await create()
+    else await applyDisplaySettings()
     if (!host.isConnected) document.documentElement.appendChild(host)
     showHost()
     setMode("expanded")
@@ -190,9 +192,6 @@ var readAloudReader = readAloudReader || immediate(() => {
 
     buildMenu()
     await applyDisplaySettings()
-    settingsChange$.subscribe(changes => {
-      if (changes.readerTheme || changes.readerTextSize || changes.readerTypography || changes.darkMode) applyDisplaySettings()
-    })
   }
 
   function button(action, labelKey, className) {
@@ -476,7 +475,7 @@ var readAloudReader = readAloudReader || immediate(() => {
     ).join("")
     els.menu.addEventListener("click", event => {
       const btn = event.target.closest("button")
-      if (btn) updateSettings({[btn.dataset.setting]: btn.dataset.value})
+      if (btn) updateSettings({[btn.dataset.setting]: btn.dataset.value}).then(applyDisplaySettings)
     })
   }
 

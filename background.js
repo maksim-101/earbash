@@ -1,8 +1,11 @@
+// js/tts-engines.js sends its keyed requests from here and asks the background for them everywhere else.
+var earbashBackground = true
 try {
   importScripts(
     "js/rxjs.umd.min.js",
     "js/defaults.js",
     "js/messaging.js",
+    "js/tts-engines.js",
     "js/content-handlers.js",
     "js/offscreen-manager.js",
     "js/reader-manager.js",
