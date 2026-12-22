@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.6.0
+
+German articles read with a Google Gemini voice now start in German. A title made of names or foreign words, such as "Epiktet", was sometimes read in English, because it was sent to the voice on its own. The title, the date and the first sentences now go out together, and a short heading goes with its paragraph. The first sound therefore comes a few seconds later than before, after about five to six seconds. A paragraph that starts with English names can still get an English accent now and then.
+
+For English, the popup offers each Gemini voice in two models: Lite, which costs about a third less, and Standard, which stays preselected. German is always read on Standard. If you use the voice of another provider, nothing changes.
+
+Articles on 20 Minuten read better. Earbash leaves out the picture counters of a photo gallery ("1 / 6"), polls, boxes with related articles and calls to install the site's app.
+
+For Safari, download `Earbash-4.6.0.dmg`, quit Safari and drag Earbash onto Applications, replacing the old one, then open it once. For Vivaldi and Brave, replace the Earbash folder with the one from `Earbash-chromium-4.6.0.zip` and press Reload on the browser's extensions page. Keys, voices and site access stay.
+
 ## 4.5.5
 
 The popup's setup view no longer shows a Debug link. The debug page behind it was a tool for finding out why a read stalls, and it is now left out of the app and the Vivaldi and Brave folder. Reading, voices and keys work as before.

@@ -70,8 +70,11 @@ function Speech(texts, options) {
     // A paragraph per request keeps the voice's manner from jumping between sentences; the reader then highlights the paragraph.
     // Qwen-Audio-3.1 picks its language per request: a short block alone (title, date, price) came out in Chinese or English,
     // joined to its neighbour in German, so no block with fewer than 60 letters goes out alone.
-    // OpenRouter returns a piece only once it is whole (about 1 s + 1.35 s per 100 characters), so the read opens with short pieces.
-    if (isOpenrouter(options.voice)) return rampChunks(new CharBreaker(800, punctuator, 1).breakText(text), punctuator, 800);
+    // OpenRouter returns a piece only once it is whole (about 1 s + 1.35 s per 100 characters), so an English read opens with short pieces.
+    if (isOpenrouter(options.voice)) {
+      const blocks = new CharBreaker(800, punctuator, 1).breakText(text)
+      return isGerman(options.lang) ? germanChunks(blocks, punctuator, 800) : rampChunks(blocks, punctuator, 800)
+    }
     if (isParagraphVoice(options.voice)) return joinShortChunks(new CharBreaker(800, punctuator, 1).breakText(text), 60, 800);
     // Our cloud voices read one sentence per request so the reader highlights sentence by sentence.
     if (isAssemblyai(options.voice) || isQwen(options.voice) || isMistral(options.voice)) {
@@ -339,19 +342,31 @@ function Speech(texts, options) {
     // A whole-piece voice reaching a chunk with no audio made or on its way (a start mid-article, a seek, a rewind past the
     // cache) plans growing pieces from it on, as at the article's head, instead of waiting about 12 s for a whole paragraph.
     if (isOpenrouter(options.voice)) {
-      if (!rampPlan.has(index) && !engine.hasAudio(text, options)) rampPlan = planRamp(index)
+      const isJump = !rampPlan.has(index) && !engine.hasAudio(text, options)
+      if (isJump) rampPlan = planRamp(index)
       const pieces = rampPlan.get(index)
       if (pieces && pieces.length > 1) return playPieces(pieces)
+      // A short paragraph would end before the long one after it is made, if that were requested only when the sound starts.
+      if (isJump && isGerman(options.lang)) {
+        const playing$ = engine.speak(text, options, playbackState$)
+        return rxjs.defer(() => { prefetchByPlayingTime(index); return playing$ })
+      }
     }
     if (engine.stop != null) return makePlaybackLegacy(text)
     else return engine.speak(text, options, playbackState$)
   }
 
-  // Each chunk from index on is cut into pieces of at most three times the text planned before it, inside its own chunk so
+  // In German the chunk is cut once, after 200 to 300 characters.
+  // Otherwise each chunk from index on is cut into pieces of at most three times the text planned before it, inside its own chunk so
   // the reader's highlighting and navigation keep their chunks, until a whole paragraph fits. A piece with nothing to speak
   // (the paragraph break after a title) stays with the piece before it.
   function planRamp(index) {
     const punctuator = createPunctuator(options.lang), plan = new Map()
+    if (isGerman(options.lang)) {
+      const rest = [texts[index]], head = takeGermanOpening(rest, punctuator)
+      const isCut = texts[index].trimEnd().length > GERMAN_OPENING_MAX && /[\p{L}\p{N}]/u.test(rest[0])
+      return plan.set(index, isCut ? [head, ...rest] : [texts[index]])
+    }
     let before = 0
     for (let i = index; i < texts.length && Math.max(80, 3 * before) < 800; i++) {
       plan.set(i, rampChunks([texts[i]], punctuator, 800, before).reduce((kept, piece) => {
@@ -514,6 +529,61 @@ function rampChunks(chunks, punctuator, limit, before = 0) {
     }
   }
   return opening
+}
+
+// Gemini reads a short German piece that starts with English-looking words ("Epiktet.", "Anthropics …") in English now and
+// then, so a German piece holds at least this many characters. The upper bound keeps the first sound within about 6 s.
+const GERMAN_PIECE_MIN = 200, GERMAN_OPENING_MAX = 300
+
+function isGerman(lang) {
+  return /^de(-|$)/i.test(lang || "")
+}
+
+// Takes a piece of 200 to 300 characters (title, date and the first sentences) off the text.
+// The blocks stand in reverse order, the next one last: taking from the front of a very long array is slow in Chromium.
+function takeGermanOpening(blocks, punctuator) {
+  let head = ""
+  const isShort = () => head.trim().length < GERMAN_PIECE_MIN && head.length < GERMAN_OPENING_MAX
+  while (blocks.length && isShort()) {
+    let block = blocks.pop()
+    for (const sentence of punctuator.getSentences(block)) {
+      if (!isShort()) break
+      const room = GERMAN_OPENING_MAX - head.length
+      const taken = sentence.trimEnd().length > room ? cutSentence(sentence, Math.max(1, GERMAN_PIECE_MIN - head.length), room) : sentence
+      head += taken
+      block = block.slice(taken.length)
+      if (taken != sentence) break
+    }
+    if (block) blocks.push(block)
+  }
+  return head
+}
+
+// After the opening each paragraph is a piece. A short one goes with the next, or with the next one's first sentences when the
+// whole of it has no room; a short end goes with the piece before it.
+function germanChunks(blocks, punctuator, limit) {
+  blocks = Array.from(blocks).reverse()
+  const chunks = [takeGermanOpening(blocks, punctuator)]
+  const isShort = text => text.trim().length < GERMAN_PIECE_MIN
+  while (blocks.length) {
+    let chunk = blocks.pop()
+    while (isShort(chunk) && blocks.length && chunk.length + blocks[blocks.length - 1].length <= limit) chunk += blocks.pop()
+    if (isShort(chunk) && blocks.length) {
+      blocks.push(chunk)
+      chunk = takeGermanOpening(blocks, punctuator)
+    }
+    const max = chunks.length == 1 ? GERMAN_OPENING_MAX : limit
+    if (isShort(chunk) && chunks[chunks.length - 1].length + chunk.length <= max) chunks[chunks.length - 1] += chunk
+    else chunks.push(chunk)
+  }
+  return chunks
+}
+
+// The start of a sentence: up to the last comma, semicolon, colon or dash between min and max characters, else to the last space.
+function cutSentence(sentence, min, max) {
+  const cuts = [...sentence.slice(0, max + 1).matchAll(/(?:[,;:\u2013\u2014]|(?<=\s)-)(?=\s)/g)].map(match => match.index + 1).filter(at => at >= min && at <= max)
+  const space = sentence.slice(0, max + 1).search(/\s\S*$/)
+  return sentence.slice(0, cuts.pop() || (space >= min ? space : max))
 }
 
 // Gemini 3.8 Flash TTS through OpenRouter, measured 2026-11-14: a piece takes about 1 s + 1.35 s per 100 characters to make

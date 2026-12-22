@@ -1,6 +1,6 @@
 // The import may only change what a person chooses in the popup and the reader, plus the log switches here.
 // API keys, the background's own state and the one-hour test switch never come in from the clipboard.
-const IMPORTABLE_SETTINGS = ["rate", "preferredVoices", "mistralExpressiveness", "readerTextSize", "readerTypography",
+const IMPORTABLE_SETTINGS = ["rate", "preferredVoices", "mistralExpressiveness", "geminiModels", "readerTextSize", "readerTypography",
   "readerTheme", "googleSlidesAutoFlip", "debugRequestLog", "requestLogCap"]
 
 function importRefusals(items) {

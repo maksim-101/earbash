@@ -450,12 +450,13 @@ function QwenTtsEngine() {
 // Gemini 3.8 Flash TTS through OpenRouter: whole pieces only (no streaming), raw 16-bit PCM at 24 kHz mono (mp3 is refused).
 function OpenRouterTtsEngine() {
   const endpoint = "https://openrouter.ai/api/v1/audio/speech"
-  const model = "google/gemini-3.8-flash-tts"
+  // The background alone turns a model name into an ID, so a page can only pick one of these two.
+  const models = {lite: "google/gemini-3.8-flash-lite-tts", standard: "google/gemini-3.8-flash-tts"}
   const voices = ["Zephyr", "Puck", "Charon", "Kore", "Fenrir", "Leda", "Orus", "Aoede", "Callirrhoe", "Autonoe", "Enceladus", "Iapetus", "Umbriel", "Algieba", "Despina", "Erinome", "Algenib", "Rasalgethi", "Laomedeia", "Achernar", "Alnilam", "Schedar", "Gacrux", "Pulcherrima", "Achird", "Zubenelgenubi", "Vindemiatrix", "Sadachbia", "Sadaltager", "Sulafat"]
   const langs = ["en-US", "en-GB", "de-DE", "de-CH", "de-AT"]
   const refusals = {401: "OpenRouter refused the API key.", 402: "The OpenRouter credit is used up.", 429: "OpenRouter is busy, try again in a moment."}
   this.test = async function(apiKey) {
-    const res = await fetch(endpoint, request(apiKey, "Hallo.", "Algenib"))
+    const res = await fetch(endpoint, request(apiKey, "Hallo.", "Algenib", models.standard))
     if (!res.ok) throw explained(await providerErrorFrom(res))
   }
   this.speak = function(utterance, options, playbackState$) {
@@ -474,11 +475,11 @@ function OpenRouterTtsEngine() {
   this.getAudioUrl = getAudioUrl
   // Audio made or on its way for this text: a read that starts on a piece without it opens with short pieces (js/speech.js).
   this.hasAudio = (text, options) => cache.entries.has(cacheKey(text, options))
-  function cacheKey(text, {voice, lang}) {
+  function cacheKey(text, {voice, lang, model = "standard"}) {
     if ((lang || "").toLowerCase().startsWith("de")) text = spokenGermanDates(text)
-    return JSON.stringify(["openrouter", text, voice.voiceName.slice(11)])
+    return JSON.stringify(["openrouter", text, voice.voiceName.slice(11), model])
   }
-  function request(apiKey, text, voice) {
+  function request(apiKey, text, voice, model) {
     return {
       method: "POST",
       headers: {"Content-Type": "application/json", "Authorization": "Bearer " + apiKey},
@@ -488,24 +489,25 @@ function OpenRouterTtsEngine() {
   function explained(err) {
     return refusals[err.status] ? Object.assign(new Error(refusals[err.status] + " (" + err.message + ")"), {status: err.status}) : err
   }
-  function getAudioUrl(text, {voice, lang}) {
+  function getAudioUrl(text, {voice, lang, model = "standard"}) {
     assert(text && voice)
-    const key = cacheKey(text, {voice, lang})
+    const key = cacheKey(text, {voice, lang, model})
     if ((lang || "").toLowerCase().startsWith("de")) text = spokenGermanDates(text)
     const voiceId = voice.voiceName.slice(11)
     return cache.fetchCached(
       key,
       async () => {
-        const {type, bytes} = await fetchAudio("openrouter", {text, voiceId})
+        const {type, bytes} = await fetchAudio("openrouter", {text, voiceId, model})
         return URL.createObjectURL(new Blob([bytes], {type}))
       },
       blobUrl => URL.revokeObjectURL(blobUrl)
     )
   }
-  this.fetchAudio = async function({text, voiceId}) {
+  this.fetchAudio = async function({text, voiceId, model}) {
+    if (!Object.hasOwn(models, model)) throw new Error("Unknown Gemini model: " + model)
     const {openrouterCreds} = await getSettings(["openrouterCreds"])
     if (!openrouterCreds) throw new Error("No OpenRouter key is saved.")
-    const res = await fetchWithRetry(endpoint, request(openrouterCreds.apiKey, text, voiceId), {engine: "openrouter", method: "POST", voice: voiceId, text})
+    const res = await fetchWithRetry(endpoint, request(openrouterCreds.apiKey, text, voiceId, models[model]), {engine: "openrouter", method: "POST", voice: voiceId, text, model})
       .catch(err => { throw explained(err) })
     if (!/^audio\//.test(res.headers.get("content-type") || "")) throw new Error("OpenRouter's answer was not audio")
     const pcm = new Uint8Array(await res.arrayBuffer())

@@ -126,7 +126,7 @@ var readAloudArticleDate = {
 // Rules for what an article's prose is not. Shared by the locator path in readAloudDoc.
 var readAloudPrune = {
   // Subtrees that are never read.
-  selector: "figure:not(:has(blockquote)), figcaption, picture, table, pre, aside, nav, footer, dialog, form, button, select, textarea, noscript, script, style, svg, [role=dialog], [aria-modal=true], [aria-hidden=true], [hidden], [role=navigation], [role=complementary], [role=contentinfo]",
+  selector: "figure:not(:has(blockquote)), figcaption, picture, table, pre, aside, nav, footer, dialog, form, button, select, textarea, noscript, script, style, svg, [role=dialog], [aria-modal=true], [aria-hidden=true], [hidden], [role=navigation], [role=complementary], [role=contentinfo], [type=poll], [type=relatedArticleTeaser]",
   // class, id, aria-label and data-* tokens that mark a block as page furniture; stems match by prefix, exact words by whole token.
   stems: ["byline", "author", "share", "social", "related", "recommend", "newsletter", "subscri", "promo", "teaser", "card", "comment", "caption", "gallery", "credit", "kicker", "label", "meta", "sponsor", "reference", "reflist", "bibliograph", "footnote", "infobox", "navbox", "breadcrumb", "consent", "cookie"],
   exact: ["bio", "tag", "tags", "ad", "ads", "button", "btn"],
@@ -158,10 +158,11 @@ var readAloudPrune = {
     var self = this
     return tokens.some(function(token) {return self.inlineExact.indexOf(token) >= 0 || self.inlineStems.some(function(stem) {return token.indexOf(stem) == 0})})
   },
-  // "106 Likes", "35 Kommentare", "229 Personen gefällt dieser Artikel": engagement counters, not prose.
+  // "106 Likes", "35 Kommentare", "229 Personen gefällt dieser Artikel": engagement counters, not prose; "1 / 6": a photo's place in a gallery.
   isCountLine: function(text) {
+    if (/^\d{1,3}\s*\/\s*\d{1,3}\.?$/.test(text)) return true
     var count = "\\d[\\d.,'\u2019\\s]*(?:[kKmM]|Tsd\\.?|Mio\\.?)?"
-    return new RegExp("^" + count + "\\s*(?:likes?|kommentare?|comments?|views?|aufrufe|shares?|reactions?|reaktionen|mal geteilt)\\.?$", "i").test(text)
+    return new RegExp("^" + count + "\\s*(?:likes?|kommentare?|comments?|abstimmungen|votes?|views?|aufrufe|shares?|reactions?|reaktionen|mal geteilt)\\.?$", "i").test(text)
       || new RegExp("^" + count + "\\s+(?:personen|leute|people|users|readers|leser|nutzer)\\b.{0,40}\\b(?:gef\u00e4llt|gef\u00e4llen|likes?|liked|found this)\\b", "i").test(text)
   },
   // "(ju)", "(dpa)", "(dpa/afp)": an editor's initials or an agency credit.
@@ -566,6 +567,10 @@ var readAloudDoc = new function() {
       if (!holder || inlineTextAround(holder, link) >= 3) return
       var box = largestAncestor(link, 300)
       if (box != link && !box.querySelector("h1")) extraPruned.add(box)
+    })
+    // An info box that calls on the reader to switch on, subscribe to or install something of the site's own.
+    document.querySelectorAll("[type=infobox]").forEach(function(box) {
+      if (/^(?:aktivier|abonnier|installier|folg)/i.test(normalize(box.textContent))) extraPruned.add(box)
     })
     // An embedded player and the small box around it: a video's title and channel shown over its thumbnail.
     document.querySelectorAll("iframe, video, embed, object").forEach(function(player) {

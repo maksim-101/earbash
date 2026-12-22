@@ -63,6 +63,8 @@ Earbash works with an API key from any of these providers:
 
 Enter each key once in the popup's Setup view, then pick one voice per language. Keys stay in the browser's extension storage on your Mac and go only to their own provider. The provider bills the reading to your account. Speed is one setting for all voices.
 
+The Google Gemini voices, which come through OpenRouter, are offered in two models for English: Lite, which costs about a third less, and Standard, which is preselected. The choice sits under the English voice in the popup. German is always read on Standard, because Lite reads some German with an English accent. A German read with a Gemini voice starts after about five to six seconds: the title, the date and the first sentences are made as one piece, so that the title is read in German.
+
 ## Use
 
 Open an article, click the toolbar button, and press Play. The reading view appears over the page with a control bar at the bottom: pause, stop, skip forward or back by a passage, change the text size, or close the view. When Safari holds back sound on a page, the bar shows a Start sound button instead of Play; one click starts the reading, and the rest of the article plays without another click.

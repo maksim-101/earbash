@@ -39,6 +39,13 @@
           <select id="voice-en" data-lang="en" aria-label="English voice"></select>
           <button class="icon preview" type="button" data-lang="en" title="Preview" aria-label="Preview English voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
         </span>
+        <div class="model" data-lang="en" hidden>
+          <div class="seg" role="radiogroup" aria-label="English model">
+            <label><input type="radio" name="model-en" value="lite">Lite · cheaper</label>
+            <label><input type="radio" name="model-en" value="standard">Standard</label>
+          </div>
+          <div class="model-note">Lite costs about a third less.</div>
+        </div>
       </div>
       <label class="row">
         <span>Speed</span>

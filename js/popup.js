@@ -55,6 +55,7 @@ async function init() {
   rate.oninput = () => document.getElementById("rate-value").textContent = Number(rate.value).toFixed(1) + "×"
   rate.onchange = () => updateSettings({rate: Number(rate.value)})
   for (const select of document.querySelectorAll("#voices select")) select.onchange = onVoiceChange
+  for (const radio of document.querySelectorAll(".model input")) radio.onchange = onModelChange
   for (const button of document.querySelectorAll(".preview")) button.onclick = onPreview
   for (const card of document.querySelectorAll(".card")) initCard(card)
 
@@ -82,6 +83,7 @@ async function refreshMain() {
     //the same choice getSpeechVoice makes, so the menu shows what plays
     const chosen = pickCloudVoice(voices, lang, preferredVoices[lang])
     if (chosen) select.value = chosen.voiceName
+    await refreshModel(lang)
   }
   document.getElementById("no-keys").hidden = anyVoice
   document.getElementById("voices").hidden = !anyVoice
@@ -95,6 +97,21 @@ async function onVoiceChange(event) {
   const preferredVoices = (await getSetting("preferredVoices")) || {}
   preferredVoices[event.target.dataset.lang] = event.target.value
   await updateSettings({preferredVoices})
+  await refreshModel(event.target.dataset.lang)
+}
+
+// Only Gemini voices come in two models, so the switch shows under them alone; German has none.
+async function refreshModel(lang) {
+  const box = document.querySelector(`.model[data-lang="${lang}"]`)
+  if (!box) return
+  box.hidden = !isOpenrouter({voiceName: document.getElementById("voice-" + lang).value})
+  if (!box.hidden) box.querySelector(`input[value="${await getGeminiModel(lang)}"]`).checked = true
+}
+
+async function onModelChange(event) {
+  const geminiModels = (await getSetting("geminiModels")) || {}
+  geminiModels[event.target.closest(".model").dataset.lang] = event.target.value
+  await updateSettings({geminiModels})
 }
 
 async function onPreview(event) {
@@ -107,7 +124,8 @@ async function onPreview(event) {
   try {
     const engine = isOpenrouter(voice) ? openrouterTtsEngine : isQwen(voice) ? qwenTtsEngine : isMistral(voice) ? mistralTtsEngine : assemblyaiTtsEngine
     const expressiveness = await getSetting("mistralExpressiveness")
-    previewAudio.src = await engine.getAudioUrl(previewSamples[lang], {voice, lang, expressiveness})
+    const model = await getGeminiModel(lang)
+    previewAudio.src = await engine.getAudioUrl(previewSamples[lang], {voice, lang, expressiveness, model})
     previewAudio.playbackRate = Number(document.getElementById("rate").value)
     await previewAudio.play()
     showStatus("#main-status", "")

@@ -464,6 +464,13 @@ function wait(observable, value) {
   return rxjs.firstValueFrom(observable.pipe(rxjs.filter(x => x == value)))
 }
 
+// The cheaper Gemini Flash-Lite is offered for English only: it reads some German with an English accent.
+async function getGeminiModel(lang) {
+  if (parseLang(lang).lang != "en") return "standard"
+  const stored = (await getSetting("geminiModels")) || {}
+  return stored.en === "lite" ? "lite" : "standard"
+}
+
 function parseLang(lang) {
   var tokens = lang.toLowerCase().replace(/_/g, '-').split(/-/, 2);
   return {

@@ -172,9 +172,9 @@ function Doc(source, onEnd, resume) {
   async function play() {
     if (activeSpeech) {
       const options = await getSpeechOptions()
-      const {voice, rate, expressiveness} = activeSpeech.options
-      if (options.voice.voiceName == voice.voiceName && options.rate == rate && options.expressiveness == expressiveness) return activeSpeech.play()
-      //voice, speed or Mistral expressiveness changed while paused: go on from the same chunk with the new choice
+      const {voice, rate, expressiveness, model} = activeSpeech.options
+      if (options.voice.voiceName == voice.voiceName && options.rate == rate && options.expressiveness == expressiveness && options.model == model) return activeSpeech.play()
+      //voice, speed, Mistral expressiveness or Gemini model changed while paused: go on from the same chunk with the new choice
       const {index} = activeSpeech.getInfo().position
       activeSpeech.stop()
       activeSpeech = null
@@ -323,6 +323,7 @@ function Doc(source, onEnd, resume) {
     if (!voice) throw new Error(JSON.stringify({code: "error_no_voice", lang: options.lang}));
     options.voice = voice;
     if (isMistral(voice)) options.expressiveness = await getSetting("mistralExpressiveness");
+    if (isOpenrouter(voice)) options.model = await getGeminiModel(options.lang);
     return options;
   }
 
