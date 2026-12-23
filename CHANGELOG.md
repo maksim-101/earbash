@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.7.0
+
+Earbash now reads in Search, a browser for the Mac built on WebKit. Until now a read there opened the article, asked the voice provider for the first pieces and then played nothing. The README's section "Search" explains how to install and update it there. Search lets no extension read local files, and Earbash now says so when you try.
+
+Some pages remove the part of Earbash that plays the sound, and the read then goes on from a tab of its own. In Safari such a read could not be resumed after a pause of more than about 20 seconds, and a second read from that tab failed with "NotAllowedError". Both work now: the tab comes to the front for a moment and gives the article back.
+
+For Safari, download `Earbash-4.7.0.dmg`, quit Safari and drag Earbash onto Applications, replacing the old one, then open it once. For Vivaldi, Brave and Search, replace the Earbash folder with the one from `Earbash-chromium-4.7.0.zip` and press Reload on the browser's extensions page; in Search, then quit the browser and open it again. Keys, voices and site access stay.
+
 ## 4.6.0
 
 German articles read with a Google Gemini voice now start in German. A title made of names or foreign words, such as "Epiktet", was sometimes read in English, because it was sent to the voice on its own. The title, the date and the first sentences now go out together, and a short heading goes with its paragraph. The first sound therefore comes a few seconds later than before, after about five to six seconds. A paragraph that starts with English names can still get an English accent now and then.

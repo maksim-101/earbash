@@ -92,7 +92,7 @@ async function showReader(tab) {
 
 async function sendToReader(tabId, message) {
   message.dest = "readerOverlay"
-  const result = await brapi.tabs.sendMessage(tabId, message, {frameId: 0})
+  const result = await sendToPage(tabId, message, 0)
   if (result && result.error) throw result.error
   return result
 }

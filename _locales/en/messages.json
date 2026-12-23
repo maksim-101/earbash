@@ -255,13 +255,13 @@
     "message": "Earbash plays its audio from this tab. It closes by itself after 5 minutes without reading."
   },
   "player_tab_explanation_session": {
-    "message": "Earbash plays its audio from this tab while pages cannot. It stays open for this Safari session."
+    "message": "Earbash plays its audio from this tab while pages cannot. It stays open for this browser session."
   },
   "player_permission_dialog_title": {
     "message": "Allow sound?"
   },
   "player_permission_dialog_body": {
-    "message": "Safari needs one click on this tab before Earbash can play audio. You go back to your page right after."
+    "message": "Your browser needs one click on this tab before Earbash can play audio. You go back to your page right after."
   },
   "player_permission_dialog_ok_button": {
     "message": "Allow sound"
@@ -301,6 +301,9 @@
   },
   "error_automation_denied": {
     "message": "Earbash may not ask Safari for local files. To allow it, open System Settings › Privacy & Security › Automation › Earbash and turn on Safari, then press Play again."
+  },
+  "error_page_access_search": {
+    "message": "Search doesn't let Earbash read this page. It keeps its own pages and files on your Mac closed to extensions. On a website, press Play from the Earbash button."
   },
   "error_file_access": {
     "message": "The browser doesn't let Earbash read local files yet. Open the browser's Extensions page, choose Details under Earbash, turn on \"Allow access to file URLs\", then reload the file and press Play again."

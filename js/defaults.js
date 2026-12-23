@@ -1,5 +1,10 @@
 var brapi = (typeof chrome != 'undefined') ? chrome : (typeof browser != 'undefined' ? browser : {});
 
+// The Search browser runs the Chromium build (which has an offscreen document) on WebKit, whose errors carry no "Error" line on
+// their stack. Three things differ there: a page that was never visible loads no sound, sound needs the page unlocked as in
+// Safari, and answers to messages can be lost.
+var inSearchBrowser = !!brapi.offscreen && !/^Error/.test(new Error("x").stack || "Error")
+
 polyfills();
 
 var config = {
@@ -825,6 +830,7 @@ var audioPlayedHere = false
 function playAudioHere(urlPromise, options, playbackState$) {
   const audio = getSingletonAudio()
   const silenceTrack = getSilenceTrack()
+  let playing = false
   return rxjs.from(urlPromise).pipe(
     rxjs.exhaustMap(url =>
       new rxjs.Observable(observer => {
@@ -865,9 +871,14 @@ function playAudioHere(urlPromise, options, playbackState$) {
             rxjs.iif(
               () => state == "resumed",
               rxjs.defer(async () => {
+                playing = true
                 try {
                   logRequest({engine: "audio-step", text: "play called"})
-                  await audio.play()
+                  await audio.play().catch(err => {
+                    if (err.name != "NotAllowedError" || !options.playInFront) throw err
+                    return options.playInFront(() => playing && audio.play())
+                  })
+                  if (!playing) return
                   logRequest({engine: "audio-step", text: "play resolved"})
                   audioPlayedHere = true
                   if (!pitchLogged) {
@@ -883,6 +894,7 @@ function playAudioHere(urlPromise, options, playbackState$) {
               }).pipe(
                 rxjs.exhaustMap(() => rxjs.NEVER),
                 rxjs.finalize(() => {
+                  playing = false
                   audio.pause()
                   silenceTrack.stop()
                 })

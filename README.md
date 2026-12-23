@@ -4,7 +4,7 @@
 
 # Earbash
 
-A Safari extension for macOS that reads web articles aloud in natural cloud voices. It opens the article as a clean reading view over the page, reads its title, its date when the page states one, and then its prose, and highlights the passage being read. Menus, banners, captions, tables, code and comment sections are skipped. The same extension also runs in Vivaldi and Brave on a Mac; the releases page has a package for those browsers next to the Safari app.
+A Safari extension for macOS that reads web articles aloud in natural cloud voices. It opens the article as a clean reading view over the page, reads its title, its date when the page states one, and then its prose, and highlights the passage being read. Menus, banners, captions, tables, code and comment sections are skipped. The same extension also runs in Vivaldi, Brave and Search on a Mac; the releases page has a package for those browsers next to the Safari app.
 
 The extension uses your own API keys and sends page text only to the voice provider you choose. It never falls back to the computer's built-in system voices.
 
@@ -12,6 +12,7 @@ The extension uses your own API keys and sends page text only to the voice provi
 
 - For Safari: a Mac with Apple silicon (M1 or later) and macOS 26 or later. Earbash is tested on macOS 27.
 - For Vivaldi or Brave: a Mac with a current version of the browser (one built on Chromium 116 or later). Earbash is tested with Vivaldi 8.3 and Brave 1.100.
+- For [Search](https://github.com/driceroland/Search): Earbash is tested with Search 1.0.30 on macOS 27.
 - An API key from at least one of the voice providers below.
 
 ## Install
@@ -52,6 +53,28 @@ Earbash does not update itself in these browsers either. Download the new zip an
 
 Remove on the extensions page deletes Earbash together with its keys and voices. Moving the Earbash folder to another place has the same effect: Earbash loaded from the new place starts without keys.
 
+## Search
+
+Search is a browser for the Mac built on WebKit, the engine of Safari. It uses the same package as Vivaldi and Brave.
+
+### Install
+
+1. Download `Earbash-chromium-<version>.zip`, unzip it, and put the Earbash folder in a place where it can stay, as in steps 1 to 3 for Vivaldi and Brave.
+2. In Search, open Settings › Extensions. Next to "Load an unpacked extension", click Choose, select the Earbash folder and click Load Extension.
+3. Search asks whether to add Earbash. Click Add Extension.
+4. To keep the button in view, click the puzzle-piece button, right-click Earbash and choose Pin to Toolbar.
+5. Click the Earbash button, open Setup (the gear icon), and enter the key of at least one provider.
+
+Search holds back sound on a page until one click, as Safari does, so the bar can show Start sound after Play.
+
+### Update
+
+Replace the old Earbash folder with the new one, at the same place and with the same name. In Settings › Extensions, open the menu with the three dots next to Earbash and choose Reload. Then quit Search and open it again: until then it can go on running the old version, or Earbash may not answer at all. Keys and voices stay. Reload any page that was open before.
+
+### Local files
+
+Search keeps local files closed to every extension, so Earbash cannot read an HTML file from your Mac there. Open the file in Safari, Vivaldi or Brave to have it read.
+
 ## Voices and keys
 
 Earbash works with an API key from any of these providers:
@@ -67,7 +90,7 @@ The Google Gemini voices, which come through OpenRouter, are offered in two mode
 
 ## Use
 
-Open an article, click the toolbar button, and press Play. The reading view appears over the page with a control bar at the bottom: pause, stop, skip forward or back by a passage, change the text size, or close the view. When Safari holds back sound on a page, the bar shows a Start sound button instead of Play; one click starts the reading, and the rest of the article plays without another click.
+Open an article, click the toolbar button, and press Play. The reading view appears over the page with a control bar at the bottom: pause, stop, skip forward or back by a passage, change the text size, or close the view. When Safari or Search holds back sound on a page, the bar shows a Start sound button instead of Play; one click starts the reading, and the rest of the article plays without another click.
 
 PDF files cannot be read yet.
 
@@ -89,7 +112,7 @@ xcodebuild -project safari/Earbash/Earbash.xcodeproj -scheme Earbash -configurat
 
 The app is then `build/Build/Products/Release/Earbash.app`. Open it once. Safari lists an extension signed this way only after Develop › Developer Settings › Allow unsigned extensions is turned on, which Safari resets when it quits. While it is on, Safari accepts any unsigned extension; the released disk image does not need it.
 
-For Vivaldi and Brave, no build step is needed, only a copy of the extension's files with a changed manifest. Copy the folders _locales, css, img, js and sound and the files background.js, popup.html, player.html, offscreen.html, local.html, manifest.json, LICENSE and THIRD-PARTY-LICENSES.txt into a folder named Earbash. In that copy's manifest, make three changes: add offscreen to the permissions, remove nativeMessaging from them (it connects to the Safari app, which these browsers do not have), and raise minimum_chrome_version from 99 to 116, the first version with the browser function Earbash uses to find its sound document (the offscreen document that plays the audio). Then load the folder as described under Vivaldi and Brave.
+For Vivaldi, Brave and Search, no build step is needed, only a copy of the extension's files with a changed manifest. Copy the folders _locales, css, img, js and sound and the files background.js, popup.html, player.html, offscreen.html, local.html, manifest.json, LICENSE and THIRD-PARTY-LICENSES.txt into a folder named Earbash. In that copy's manifest, make three changes: add offscreen to the permissions, remove nativeMessaging from them (it connects to the Safari app, which these browsers do not have), and raise minimum_chrome_version from 99 to 116, the first version with the browser function Earbash uses to find its sound document (the offscreen document that plays the audio). Then load the folder as described under Vivaldi and Brave or under Search.
 
 ## Credit and licences
 

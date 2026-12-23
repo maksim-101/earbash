@@ -292,7 +292,9 @@ function Doc(source, onEnd, resume) {
       if (result && !(text.length < 100 && result.isReliable === false)) {
           var list = result.languages.filter(function(item) {return item.language != "und"});
           list.sort(function(a,b) {return b.percentage-a.percentage});
-          return list[0] && list[0].language;
+          //the Search browser's percentage is how sure Apple's recognizer is, not a share of the text as in Chromium: an unsure
+          //guess (foreign names in the opening) does not overrule the language the page declares
+          return list[0] && (!inSearchBrowser || list[0].percentage >= 80 || !info.lang) ? list[0].language : null;
       }
       else {
         return null;

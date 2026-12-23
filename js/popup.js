@@ -226,8 +226,9 @@ async function onPause() {
 
 // Safari hides a local file tab's address from extensions; Earbash's native code asks Safari for it. Where there is no
 // native code (Chromium), an address is also missing when the popup runs as a window, and the ordinary route applies.
+// The Search browser offers native messaging to the Chromium build, known by its offscreen document, and refuses the call.
 async function addressHidden(tabId) {
-  if (typeof brapi.runtime.sendNativeMessage != "function") return false
+  if (brapi.offscreen || typeof brapi.runtime.sendNativeMessage != "function") return false
   const tab = await brapi.tabs.get(tabId)
   return !!tab && !tab.url
 }

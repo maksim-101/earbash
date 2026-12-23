@@ -61,6 +61,9 @@ if (queryString.has("opener")) {
     .catch(console.error)
 }
 
+// The Search browser keeps a page that was left for the Back button, with this frame in it; the read would go on there.
+if (isEmbedded && inSearchBrowser) window.addEventListener("pagehide", stop)
+
 document.addEventListener("DOMContentLoaded", initialize)
 
 
@@ -258,7 +261,7 @@ function reportError(err) {
 }
 
 function playAudio(urlPromise, options, playbackState$) {
-  if (brapi.offscreen) {
+  if (brapi.offscreen && !inSearchBrowser) {
     return playAudioOffscreen(urlPromise, options, playbackState$)
   }
   else if (isEmbedded) {
@@ -266,7 +269,7 @@ function playAudio(urlPromise, options, playbackState$) {
     return playAudioHere(urlPromise, {...options, loadTimeout: true}, playbackState$)
   }
   else {
-    return playAudioHere(requestAudioPlaybackPermission().then(() => urlPromise), options, playbackState$)
+    return playAudioHere(requestAudioPlaybackPermission().then(() => urlPromise), {...options, playInFront}, playbackState$)
   }
 }
 
@@ -292,6 +295,31 @@ async function showPlayerTab() {
   const prevTab = await brapi.tabs.query({windowId: thisTab.windowId, active: true}).then(tabs => tabs[0])
   await brapi.tabs.update(thisTab.id, {active: true})
   return {thisTab, prevTab}
+}
+
+// WebKit refuses sound to a hidden tab that has been silent for some 20 seconds, as after a pause, and allows it again
+// without a click while the tab is in front.
+async function playInFront(play) {
+  logRequest({engine: "audio-step", text: "play refused in the hidden tab, tried in front"})
+  const {thisTab, prevTab} = await showPlayerTab()
+  try {
+    if (document.hidden) {
+      await Promise.race([
+        new Promise(resolve => document.addEventListener("visibilitychange", resolve, {once: true})),
+        new Promise(resolve => setTimeout(resolve, 2000)),
+      ])
+    }
+    await play()
+  }
+  catch (err) {
+    // The next Play asks for the click again.
+    if (err.name == "NotAllowedError") audioPlaybackPermission = null
+    throw err
+  }
+  finally {
+    // The user may have gone to another tab meanwhile, or closed the previous one.
+    if (prevTab.id != thisTab.id && (await brapi.tabs.get(thisTab.id)).active) await brapi.tabs.update(prevTab.id, {active: true}).catch(() => {})
+  }
 }
 
 async function askAudioPlaybackPermission() {

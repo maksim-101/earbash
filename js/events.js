@@ -125,6 +125,8 @@ brapi.commands.onCommand.addListener(function(command) {
   if (command == "play" || command == "pause") {
     getPlaybackState()
       .then(function(stateInfo) {
+        // A read paused for long behind another tab may give no answer; the page in front is not to be read in its place.
+        if (stateInfo.noAnswer) return logRequest({engine: "player", text: "shortcut " + command + " ignored, the player gave no answer"})
         switch (stateInfo.state) {
           case "PLAYING": return command == "pause" ? pause() : stop()
           case "PAUSED": return resume()
@@ -323,7 +325,7 @@ function stop() {
   currentTask.cancel()
   frameRead = null
   return sendToPlayer({method: "stop"}).then(
-    result => { logRequest({engine: "player", text: "stop delivered"}); return result },
+    result => { logRequest({engine: "player", text: result === undefined ? "stop got no answer" : "stop delivered"}); return result },
     err => { logRequest({engine: "player", text: "stop failed: " + err.message}); throw err })
 }
 
@@ -348,11 +350,16 @@ async function getPlaybackState() {
   catch (err) {
     // An error the player reports is not a lost frame.
     if (!err.unreachable) return {state: "STOPPED"}
+    state = null
   }
   if (state) {
     if (frameRead === read) noteFrameRead(player, state)
+    if (state.state == "STOPPED") markReading(player, false)
     return state
   }
+  // In the Search browser a lost player was reported above, so this one is there and silent. A stop during the wait
+  // must not free the shortcut that asked, so the player as it was at the question counts too.
+  if (inSearchBrowser && state === undefined) return {state: "STOPPED", noAnswer: [player, activePlayer].some(p => p && p.reading)}
   try {
     if (await handOverLostFrame(player)) return {state: "LOADING"}
   }
@@ -410,7 +417,9 @@ async function contentScriptAlreadyInjected(tab, frameId) {
 // Chromium hides a file tab's address, so a hidden address refused for missing host access counts as a file.
 async function pageAccessError(tab, err) {
   let code = "error_page_access"
-  if (brapi.offscreen) {
+  // The Search browser has neither setting: it keeps its own pages and local files from every extension.
+  if (inSearchBrowser) code = "error_page_access_search"
+  else if (brapi.offscreen) {
     const fileAccess = brapi.extension && brapi.extension.isAllowedFileSchemeAccess
     const url = tab && tab.url || ""
     const maybeFile = /^file:/.test(url) || !url && /request permission/.test(err && err.message || "")
@@ -434,7 +443,7 @@ async function injectContentScript(tab, frameId, extraScripts) {
     ]
   })
   // Without a frameId, Safari may take the answer of another frame (a consent iframe) as undefined.
-  const files = extraScripts || await brapi.tabs.sendMessage(tab.id, {dest: "contentScript", method: "getRequireJs"}, {frameId: frameId || 0})
+  const files = extraScripts || await sendToPage(tab.id, {dest: "contentScript", method: "getRequireJs"}, frameId || 0)
   if (files && files.error) throw new Error(files.error.message)
   if (!files) {
     logRequest({engine: "play", text: "page access refused: no answer from the page script"})
@@ -458,13 +467,13 @@ async function relayToContentScript(tabId, message, frameId, token) {
     || tabId !== player.tabId || message.dest != "contentScript") {
     throw new Error("Only the player relays to a content script")
   }
-  return {result: await brapi.tabs.sendMessage(tabId, message, {frameId})}
+  return {result: await sendToPage(tabId, message, frameId)}
 }
 
 // Safari lets the player frame play only in a page that has played sound since the click on Play.
 // The audio stays in the extension's script world, out of the page's DOM.
 async function unlockPageAudio(tab) {
-  if (brapi.offscreen || !tab) return
+  if (brapi.offscreen && !inSearchBrowser || !tab) return
   // A test switch on the Debug page, which every build has: it forces Safari's refusal for tests and holds until the
   // time it stores, an hour after it was ticked, so it cannot stay on by accident.
   const {debugSkipPageUnlock} = await brapi.storage.local.get(["debugSkipPageUnlock"])
@@ -501,6 +510,12 @@ async function getActivePlayer() {
 function setActivePlayer(player) {
   activePlayer = player
   return brapi.storage.local.set({activePlayer: player})
+}
+
+// Whether a read is open in the player, for the time it gives no answer. Stored with it, since the background may be
+// unloaded during a pause. An answer asked for before a new start holds an older object and changes nothing.
+function markReading(player, reading) {
+  if (inSearchBrowser && player && activePlayer === player && !!player.reading != reading) setActivePlayer({...player, reading})
 }
 
 // The player tab that takes over where the frame cannot read. It stays for the session, apart from the active player.
@@ -558,11 +573,11 @@ async function preparePlayer(tab, task) {
   }
 }
 
-// An old player gets 2 s to answer; then the start goes on as if it were gone.
-function withinOrElse(promise, fallback, ms = 2000) {
+// A player gets 2 s to answer; then the caller goes on without it.
+function withinOrElse(promise, fallback, ms = 2000, logged = true) {
   let timer
   return Promise.race([promise, new Promise(resolve => timer = setTimeout(() => {
-    logRequest({engine: "player", text: "old player gave no answer within " + ms + " ms"})
+    if (logged) logRequest({engine: "player", text: "player gave no answer within " + ms + " ms"})
     resolve(fallback)
   }, ms))]).finally(() => clearTimeout(timer))
 }
@@ -654,7 +669,9 @@ async function placeTabPlayer(fallback) {
 // The tab that was opened for an earlier fallback serves again while it answers; otherwise a new one is opened.
 async function placeFallbackPlayer() {
   const known = await getFallbackPlayer()
-  if (known && await brapi.runtime.sendMessage({dest: "player", playerId: known.id, method: "getPlaybackState"}).then(res => !!res && !res.error, () => false)) {
+  const answer = known && brapi.runtime.sendMessage({dest: "player", playerId: known.id, method: "getPlaybackState"}).then(res => !!res && !res.error, () => false)
+  // The Search browser never answers a message to a tab that was closed.
+  if (known && await (inSearchBrowser ? withinOrElse(answer, false) : answer)) {
     logRequest({engine: "player", text: "fallback tab " + known.tabId + " reused"})
     await setActivePlayer({id: known.id, tabId: known.tabId, frame: false, fallback: true})
     return null
@@ -667,7 +684,7 @@ async function placePlayerTab(pending) {
   let known
   pending.tabReady = new Promise(f => known = f)
   // Where the player cannot be an offscreen document, its tab is the player for the session: no autoclose.
-  const tab = await createPlayerTab(pending.id, !!pending.fallback && !brapi.offscreen)
+  const tab = await createPlayerTab(pending.id, !!pending.fallback && (!brapi.offscreen || inSearchBrowser))
   known(tab.id)
 }
 
@@ -720,7 +737,7 @@ async function playerCheckIn(id, token) {
   if (pendingPlayer !== pending || acceptedPlayerIds.has(id)) return refuse("id already accepted")
   acceptedPlayerIds.add(id)
   pendingPlayer = null
-  await setActivePlayer({id: token, tabId, frame: pending.frame, ...(pending.fallback && {fallback: true})})
+  await setActivePlayer({id: token, tabId, frame: pending.frame, ...(pending.frame && {frameId: sender.frameId, placedAs: id}), ...(pending.fallback && {fallback: true})})
   if (pending.fallback) await setFallbackPlayer({id: token, tabId})
   pending.resolve(sender)
 }
@@ -739,6 +756,20 @@ async function playerFrameCount(tabId) {
 function countPlayerFrames(playerUrl) {
   return (location.href.startsWith(playerUrl) ? 1 : 0)
     + Array.from(document.querySelectorAll("iframe")).filter(frame => frame.src.startsWith(playerUrl)).length
+}
+
+// Whether the player is still where it was placed: false when it is gone, undefined when the page gives no answer.
+// Only the main frame is asked, for the mark the frame got in the extension's own script world, which the page cannot see.
+async function playerIsThere(player) {
+  if (!player.frame) {
+    return brapi.tabs.get(player.tabId).then(tab => !!tab.url && tab.url.startsWith(brapi.runtime.getURL("player.html")), () => false)
+  }
+  return withinOrElse(brapi.scripting.executeScript({target: {tabId: player.tabId}, func: holdsPlayerFrame, args: [player.placedAs]})
+    .then(results => !!(results && results[0] && results[0].result === true), () => false), undefined)
+}
+
+function holdsPlayerFrame(id) {
+  return Array.isArray(window.readAloudPlayerFrames) && window.readAloudPlayerFrames.some(frame => frame.readAloudId === id && frame.isConnected)
 }
 
 async function removePlayerFrames(tabId) {
@@ -780,6 +811,7 @@ function createPlayerFrame(id) {
   const brapi = (typeof chrome != 'undefined') ? chrome : (typeof browser != 'undefined' ? browser : {})
   const frame = document.createElement("iframe")
   frame.src = brapi.runtime.getURL("player.html") + "?id=" + id
+  frame.readAloudId = id
   const hidden = "position:absolute;width:0;height:0;border-width:0"
   frame.style.cssText = hidden
   // While Safari waits for a click, the frame shows its Start sound button over the reader's slot for it, or as a pill
@@ -837,9 +869,15 @@ async function sendToPlayer(message) {
     Promise.resolve(player.tabId).then(id => brapi.tabs.get(id)).then(tab => { read.url = tab && tab.url }, () => {})
   }
   else if (message.method == "stop" && frameRead && frameRead.playerId == player.id) frameRead = null
+  // The Search browser reports no lost player: a message to a frame whose page was left, or to a closed tab, waits for
+  // ever. Sent to all of the extension, a message can also get another page's empty answer before the frame's.
+  if (["playTab", "playText"].includes(message.method)) markReading(player, true)
+  else if (message.method == "stop") markReading(player, false)
   let result
   try {
-    result = await brapi.runtime.sendMessage(message)
+    if (inSearchBrowser && await playerIsThere(player) === false) throw new Error("The player is gone")
+    const sent = inSearchBrowser && player.frame ? brapi.tabs.sendMessage(player.tabId, message, {frameId: player.frameId}) : brapi.runtime.sendMessage(message)
+    result = await (inSearchBrowser && ["getPlaybackState", "stop"].includes(message.method) ? withinOrElse(sent, undefined, 2000, false) : sent)
   }
   catch (err) {
     logRequest({engine: "player", text: (player.frame ? "frame" : "tab") + " player unreachable on " + message.method + ": " + err.message})
@@ -848,7 +886,7 @@ async function sendToPlayer(message) {
     err.unreachable = true
     throw err
   }
-  if (result === undefined && player.frame && ["getPlaybackState", "stop"].includes(message.method)) logRequest({engine: "player", text: "frame player gave no answer to " + message.method})
+  if (result === undefined && (player.frame || inSearchBrowser) && ["getPlaybackState", "stop"].includes(message.method)) logRequest({engine: "player", text: (player.frame ? "frame" : "tab") + " player gave no answer to " + message.method})
   if (result && result.error) throw result.error
   else return result
 }

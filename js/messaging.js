@@ -81,7 +81,9 @@ function registerMessageListener(name, handlers, accepts) {
     function(request, sender, sendResponse) {
       if (request.dest == name && (!accepts || accepts(request))) {
         handle(request, sender)
-          .then(sendResponse, err => sendResponse({error: errorToJson(err)}))
+          // The Search browser holds back an answer of nothing, null included, until every page of the extension has answered,
+          // and a page kept in memory for the Back button never does.
+          .then(res => sendResponse(res == null && inSearchBrowser ? false : res), err => sendResponse({error: errorToJson(err)}))
         return true
       }
     }
@@ -91,6 +93,21 @@ function registerMessageListener(name, handlers, accepts) {
     if (!handler) throw new Error("Bad method " + request.method)
     return handler.apply({sender}, request.args)
   }
+  // For sendToPage, in the extension's own script world, which the page cannot see. A page script cannot tell the Search
+  // browser, since it sees no offscreen API, so every listener is entered.
+  ;(globalThis.readAloudPageHandlers = globalThis.readAloudPageHandlers || {})[name] = request => handle(request, {}).catch(err => ({error: errorToJson(err)}))
+}
+
+// A question to a page's scripts. The Search browser loses their answers to messages once a page was reloaded, but not the
+// result of a script run in the page.
+async function sendToPage(tabId, message, frameId) {
+  if (!inSearchBrowser) return brapi.tabs.sendMessage(tabId, message, {frameId})
+  const [answer] = await brapi.scripting.executeScript({
+    target: {tabId, frameIds: frameId ? [frameId] : undefined},
+    func: request => globalThis.readAloudPageHandlers && readAloudPageHandlers[request.dest] && readAloudPageHandlers[request.dest](request),
+    args: [message],
+  })
+  return answer ? answer.result : undefined
 }
 
 function errorToJson(err) {
