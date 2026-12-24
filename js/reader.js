@@ -269,6 +269,8 @@ var readAloudReader = readAloudReader || immediate(() => {
   async function close() {
     if (isActive() || isBlocked()) await bgPageInvoke("stop")
     setMode("closed")
+    // Earbash's tab for a local file holds nothing but a copy of it once the reader is gone.
+    if (window.readAloudLocalTab == tabId) await brapi.tabs.remove(tabId)
   }
 
 

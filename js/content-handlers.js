@@ -212,3 +212,19 @@ var contentHandlers = [
     }
   }
 ]
+
+// The addresses Play reads with the general article reader, Wikipedia's included. Told from the address alone, so that
+// measuring runs nothing in any other page: a host that gets a reader of its own in content.js belongs here too.
+function isOrdinaryArticle(url) {
+  const {protocol, hostname, port, pathname} = new URL(url)
+  const ownReader = ["docs.google.com", "drive.google.com", "onedrive.live.com", "digital.wwnorton.com",
+    "plus.pearson.com", "www.ixl.com", "www.webnovel.com", "archiveofourown.org"]
+  return (protocol == "http:" || protocol == "https:")
+    && !/\.pdf$/i.test(pathname)
+    && !ownReader.includes(hostname)
+    && !hostname.endsWith(".khanacademy.org")
+    && !hostname.endsWith("acrobatiq.com")
+    && !(port == "1122" && /^\d+\.\d+\.\d+\.\d+$/.test(hostname))
+    // Every rule but the last, which is the general reader itself.
+    && !contentHandlers.slice(0, -1).some(handler => handler.match(url, ""))
+}

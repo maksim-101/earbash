@@ -4,6 +4,7 @@ try {
   importScripts(
     "js/rxjs.umd.min.js",
     "js/defaults.js",
+    "js/cost.js",
     "js/messaging.js",
     "js/tts-engines.js",
     "js/content-handlers.js",

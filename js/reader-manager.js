@@ -77,7 +77,7 @@ async function activateReader(tabId) {
 async function showReader(tab) {
   const [{result: injected}] = await brapi.scripting.executeScript({
     target: {tabId: tab.id},
-    func: () => typeof readAloudReader != "undefined" ? 2 : typeof brapi != "undefined" ? 1 : 0
+    func: () => typeof readAloudReader != "undefined" ? 2 : typeof registerMessageListener == "function" ? 1 : 0
   })
   const files = [
     ...(injected < 1 ? ["js/rxjs.umd.min.js", "js/defaults.js", "js/messaging.js"] : []),

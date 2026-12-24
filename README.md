@@ -39,7 +39,7 @@ These browsers do not install Earbash from a store. You load it as an unpacked e
 4. Open `vivaldi://extensions` or `brave://extensions` in the address bar and turn on Developer mode at the top right.
 5. Click Load unpacked and choose the Earbash folder. Earbash then appears in the list.
 6. Pin Earbash to the toolbar if it is not there yet: open the extensions menu (the puzzle-piece button) and click the pin next to Earbash. Brave pins new extensions by itself.
-7. Earbash reads a page only when you start it on that page, so there is nothing to set for websites. Site access in its Details on the extensions page lists only the four voice providers it sends text to.
+7. Earbash works on a page only when you use it there, with its button, its shortcut or its entry in the right-click menu, so there is nothing to set for websites. Opening the popup measures the length of the text on your Mac; reading aloud starts only when you ask for it. Site access in its Details on the extensions page lists only the four voice providers it sends text to.
 8. "Allow access to file URLs" in the same Details lets Earbash read local HTML files. Both browsers turn it on by themselves; if you do not read local files, you can turn it off.
 9. Click the Earbash button in the toolbar, open Setup (the gear icon), and enter the key of at least one provider.
 
@@ -88,6 +88,14 @@ Enter each key once in the popup's Setup view, then pick one voice per language.
 
 The Google Gemini voices, which come through OpenRouter, are offered in two models for English: Lite, which costs about a third less, and Standard, which is preselected. The choice sits under the English voice in the popup. German is always read on Standard, because Lite reads some German with an English accent. A German read with a Gemini voice starts after about five to six seconds: the title, the date and the first sentences are made as one piece, so that the title is read in German.
 
+## What a read costs
+
+When you open the popup on a web article, the Play button shows about what reading it will cost with the voice chosen for its language, for example "Play · about $0.68". If you have selected text, the price is for the selection. To know the length, Earbash loads its reader into the page at that moment. Opening the popup sends no page text to anyone and costs nothing; it may ask OpenRouter for its public price list. The button says only "Play" where Earbash cannot tell the price beforehand: for local files, very long pages (more than 5,000 paragraphs and list items), sites that need a reader of their own (Google Docs, for example), articles in a language other than German or English, and the Qwen voice Xu Nanchuan.
+
+The line below the button shows what Earbash has spent in this browser this month, in US dollars. It counts reads, passages fetched ahead, voice previews and key tests. In the first month of counting the line shows the date on which the count began. It starts again at zero on the first of each month. It is Earbash's own count: other programs, browsers and computers that use the same key are not in it, and neither is a request whose answer never arrived, even if the provider charged for it. The provider's own statement is what you pay.
+
+For the Google Gemini voices, which are billed by the length of the audio, Earbash takes the current prices from OpenRouter's public price list. It asks for that list without your key, and only when an OpenRouter key is saved. The prices of AssemblyAI, Mistral and Qwen are written into each version of Earbash.
+
 ## Use
 
 Open an article, click the toolbar button, and press Play. The reading view appears over the page with a control bar at the bottom: pause, stop, skip forward or back by a passage, change the text size, or close the view. When Safari or Search holds back sound on a page, the bar shows a Start sound button instead of Play; one click starts the reading, and the rest of the article plays without another click.
@@ -96,7 +104,7 @@ PDF files cannot be read yet.
 
 ## Reading local HTML files
 
-Earbash also reads a local HTML file opened in Safari (`.html`, `.htm` or `.xhtml`). Press Play in the popup while the file is the front tab: Earbash opens its reader in its own tab, shows a cleaned copy of the file there (no scripts, nothing loaded from outside) and reads it with the same rules as a web page. Safari holds back sound in that tab until one click, so the bar shows Start sound about two seconds after Play.
+Earbash also reads a local HTML file opened in Safari (`.html`, `.htm` or `.xhtml`). Press Play in the popup while the file is the front tab: Earbash opens its reader in its own tab, shows a cleaned copy of the file there (no scripts, nothing loaded from outside) and reads it with the same rules as a web page. Safari holds back sound in that tab until one click, so the bar shows Start sound about two seconds after Play. Closing the reader with X closes that tab too; Stop leaves it open, so you can play the file again.
 
 The first time, the popup explains why it asks, and macOS asks once whether Earbash may control Safari; Earbash uses this only to ask Safari for the front tab's address and source. To withdraw or allow it again, open System Settings › Privacy & Security › Automation › Earbash and switch Safari off or on. Without it, a local file is not read. PDFs and other files that are not HTML are not read.
 

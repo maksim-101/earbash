@@ -239,67 +239,29 @@ function Doc(source, onEnd, resume) {
     return activeSpeech.play();
   }
 
-  function preprocess(text) {
-    text = truncateRepeatedChars(text, 3)
-    return text.replace(/https?:\/\/\S+/g, "HTTP URL.")
-  }
-
   function detectLanguage(texts) {
-    var minChars = 240;
     var maxPages = 10;
     var output = combineTexts("", texts);
-    if (output.length < minChars) {
+    if (output.length < LANGUAGE_SAMPLE_CHARS) {
       return accumulateMore(output, currentIndex+1)
-        .then(detectLanguageOf)
+        .then(output => detectLanguageOf(output, info.lang))
         .then(extraAction(function() {
           //for sources that couldn't flip page silently, flip back to the current page
           return source.getTexts(currentIndex, true);
         }))
     }
     else {
-      return detectLanguageOf(output);
+      return detectLanguageOf(output, info.lang);
     }
 
-    function combineTexts(output, texts) {
-      for (var i=0; i<texts.length && output.length<minChars; i++) output += (texts[i] + " ");
-      return output;
-    }
     function accumulateMore(output, index) {
       return source.getTexts(index, true)
         .then(function(texts) {
           if (!texts) return output;
           output = combineTexts(output, texts);
-          return output.length<minChars && index-currentIndex<maxPages ? accumulateMore(output, index+1) : output;
+          return output.length<LANGUAGE_SAMPLE_CHARS && index-currentIndex<maxPages ? accumulateMore(output, index+1) : output;
         })
     }
-  }
-
-  function detectLanguageOf(text) {
-    return browserDetectLanguage(text)
-      .then(function(lang) {
-        //exclude commonly misdetected languages in short text
-        return text.length < 100 && ["cy", "eo"].includes(lang) ? null : lang
-      })
-  }
-
-  function browserDetectLanguage(text) {
-    if (!brapi.i18n.detectLanguage) return Promise.resolve(null);
-    return new Promise(function(fulfill) {
-      brapi.i18n.detectLanguage(text, fulfill);
-    })
-    .then(function(result) {
-      //a short text with an unreliable guess keeps the language the page declares
-      if (result && !(text.length < 100 && result.isReliable === false)) {
-          var list = result.languages.filter(function(item) {return item.language != "und"});
-          list.sort(function(a,b) {return b.percentage-a.percentage});
-          //the Search browser's percentage is how sure Apple's recognizer is, not a share of the text as in Chromium: an unsure
-          //guess (foreign names in the opening) does not overrule the language the page declares
-          return list[0] && (!inSearchBrowser || list[0].percentage >= 80 || !info.lang) ? list[0].language : null;
-      }
-      else {
-        return null;
-      }
-    })
   }
 
   async function getSpeech(texts, startIndex, capFirst) {
@@ -312,14 +274,13 @@ function Doc(source, onEnd, resume) {
   async function getSpeechOptions() {
     const settings = await getSettings()
     settings.rate = await getSetting("rate" + (settings.voiceName || ""))
-    var lang = (!info.detectedLang || info.lang && info.lang.startsWith(info.detectedLang)) ? info.lang : info.detectedLang;
-    console.log("Declared", info.lang, "- Detected", info.detectedLang, "- Chosen", lang)
+    const lang = chooseLanguage(info.lang, info.detectedLang)
     var options = {
       rate: settings.rate || defaults.rate,
       pitch: settings.pitch || defaults.pitch,
       volume: settings.volume || defaults.volume,
       wordReplacements: settings.wordReplacements,
-      lang: config.langMap[lang] || lang || 'en-US',
+      lang,
     }
     const voice = await getSpeechVoice(settings.voiceName, options.lang)
     if (!voice) throw new Error(JSON.stringify({code: "error_no_voice", lang: options.lang}));

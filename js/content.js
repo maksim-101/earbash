@@ -7,7 +7,8 @@
     getRequireJs: getRequireJs,
     getDocumentInfo: getInfo,
     getCurrentIndex: getCurrentIndex,
-    getTexts: getTexts
+    getTexts: getTexts,
+    measure: measure
   }
   registerMessageListener("contentScript", handlers, local && (request => request.localTab == local.readAloudLocalTab))
   // The player frame inside that page shares its origin and calls these directly; Safari does not pass runtime
@@ -87,6 +88,17 @@
           return texts;
         })
     }
+  }
+
+  // What a read would send, and the text it would tell the language from. Quiet, so the page's text is not printed.
+  async function measure() {
+    // On a very long page, finding the article would block the page for seconds.
+    const isParagraph = el => el.localName != "div" || Array.from(el.childNodes).some(node => node.nodeType == 3 && node.data.trim())
+    if (Array.from(document.querySelectorAll("p, li, div")).filter(isParagraph).length > 5000 && !await getSelectedText()) return null
+    const texts = await getTexts(await getCurrentIndex(), true)
+    const spoken = (texts || []).map(preprocess)
+    const characters = spoken.reduce((sum, text) => sum + text.length, 0)
+    return characters ? {characters, lang: getInfo().lang, sample: combineTexts("", spoken)} : null
   }
 
   function getSelectedText() {

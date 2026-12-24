@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.8.1
+
+The popup now shows what a read costs. When you open it on a web article, the Play button carries the estimated price for the voice that will read it, for example "Play · about $0.68", and the price changes with the voice or the model you pick. With text selected, it is the price of the selection. The line below the button shows what Earbash has spent in this browser this month, starting from the day you install this version.
+
+Both figures cover all four providers. For the Google Gemini voices Earbash reads the current prices from OpenRouter's public price list, so the figures follow when a price changes. The prices of AssemblyAI, Qwen and Mistral are written into each version. The button shows whole cents, so for short articles the figure is rough. The README's section "What a read costs" says what is counted and where the button stays without a price.
+
+To know the length, Earbash measures an article when you open the popup. Nothing from the page is sent to anyone before you start a read.
+
+For a local HTML file, Safari shows the reader in a tab of its own beside the file. Closing the reader now closes that tab too, where before a copy of the file stayed open in it.
+
+For Safari, download `Earbash-4.8.1.dmg`, quit Safari and drag Earbash onto Applications, replacing the old one, then open it once. For Vivaldi, Brave and Search, replace the Earbash folder with the one from `Earbash-chromium-4.8.1.zip` and press Reload on the browser's extensions page; in Search, then quit the browser and open it again. Keys, voices and site access stay.
+
 ## 4.7.0
 
 Earbash now reads in Search, a browser for the Mac built on WebKit. Until now a read there opened the article, asked the voice provider for the first pieces and then played nothing. The README's section "Search" explains how to install and update it there. Search lets no extension read local files, and Earbash now says so when you try.

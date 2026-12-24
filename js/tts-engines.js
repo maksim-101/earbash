@@ -287,6 +287,11 @@ function AssemblyaiTtsEngine() {
       body: JSON.stringify({model: "assemblyai-tts-en", voice: "aai-charles", input: "Hi.", response_format: "mp3"})
     })
     if (!res.ok) throw await providerErrorFrom(res)
+    return {characters: billedCharacters(res, "Hi.")}
+  }
+  function billedCharacters(res, text) {
+    const billed = Number(res.headers.get("X-TTS-Billed-Characters"))
+    return Number.isFinite(billed) && billed > 0 ? billed : text.length
   }
   this.speak = function(utterance, options, playbackState$) {
     const urlPromise = getAudioUrl(utterance, options)
@@ -328,6 +333,8 @@ function AssemblyaiTtsEngine() {
       },
       body: JSON.stringify({model, voice: voiceId, input: text, response_format: "mp3"})
     }, {engine: "assemblyai", method: "POST", voice: voiceId, text})
+    // Counted before the body is read: an answer that breaks off is billed too.
+    await countCost(listCost("assemblyai-tts", {characters: billedCharacters(res, text)}))
     const blob = await res.blob()
     return {type: blob.type || "audio/mpeg", bytes: new Uint8Array(await blob.arrayBuffer())}
   }
@@ -345,6 +352,23 @@ function QwenTtsEngine() {
   this.test = async function(apiKey) {
     const res = await fetch(endpoint, request(apiKey, "Hallo.", "Lenn", "German"))
     if (!res.ok) throw await providerErrorFrom(res)
+    // The key has passed by now, so an answer that hangs is not waited for.
+    const answer = await promiseTimeout(5000, "The answer did not end", res.json()).catch(() => null)
+    return {characters: billedCharacters("Hallo.", answer?.usage)}
+  }
+  // Without a usage count: the characters sent, a Chinese character counting double.
+  function billedCharacters(text, usage) {
+    if (Number.isFinite(usage?.characters) && usage.characters > 0) return usage.characters
+    return [...text].length + (text.match(/\p{Script=Han}/gu) || []).length
+  }
+  function cost(voiceId, text, {usage, finished}) {
+    const {input_tokens, output_tokens} = usage || {}
+    const inTokens = audioVoices[voiceId] && Number.isFinite(input_tokens) && Number.isFinite(output_tokens) && input_tokens + output_tokens > 0
+    // Qwen-Audio has no known price per character, so without its token counts the Qwen3-TTS-Flash price stands in.
+    const reported = inTokens ? listCost("qwen-audio-3.1-tts-flash", {input_tokens, output_tokens})
+      : listCost("qwen3-tts-flash", {characters: billedCharacters(text, usage)})
+    // An answer that broke off may have reported only what was spoken so far.
+    return finished ? reported : Math.max(reported, listCost("qwen3-tts-flash", {characters: billedCharacters(text)}))
   }
   this.speak = function(utterance, options, playbackState$) {
     const urlPromise = getAudioUrl(utterance, options)
@@ -392,18 +416,23 @@ function QwenTtsEngine() {
     if (!qwenCreds) throw new Error("No Qwen key is saved.")
     for (let attempt = 1; ; attempt++) {
       const res = await fetchWithRetry(audioVoices[voiceId] ? audioEndpoint : endpoint, request(qwenCreds.apiKey, text, voiceId, languageType, true), {engine: "qwen", method: "POST", voice: voiceId, text})
+      const answer = {}
       try {
-        const wav = await readWav(res)
+        const wav = await readWav(res, answer)
         logRequest({engine: "audio-step", text: "qwen stream read: " + text.slice(0, 40)})
         return {type: "audio/wav", bytes: wav}
       }
       catch (err) {
         if (!err.midStream || attempt > 1) throw err
       }
+      finally {
+        // Each request that got a 200 answer is billed, also one that broke off and is asked again.
+        if (!answer.refused) await countCost(cost(voiceId, text, answer))
+      }
     }
   }
   // The first event's audio starts with a WAV header whose sizes are placeholders; later events are raw PCM.
-  async function readWav(res) {
+  async function readWav(res, answer) {
     const reader = res.body.getReader()
     const decoder = new TextDecoder()
     const parts = []
@@ -411,7 +440,12 @@ function QwenTtsEngine() {
     const handle = line => {
       if (!line.startsWith("data:")) return
       const event = JSON.parse(line.slice(5))
-      if (event.code || event.status_code >= 400) throw new Error(event.message || event.code || "Server returned " + event.status_code)
+      if (event.usage) answer.usage = event.usage
+      if (event.code || event.status_code >= 400) {
+        // An error ahead of any audio is a refusal, which is not billed.
+        answer.refused = !parts.length
+        throw new Error(event.message || event.code || "Server returned " + event.status_code)
+      }
       const data = event.output && event.output.audio && event.output.audio.data
       if (data) parts.push(Uint8Array.from(atob(data), c => c.charCodeAt(0)))
     }
@@ -425,6 +459,7 @@ function QwenTtsEngine() {
         for (const line of lines) handle(line.trimEnd())
       }
       handle(buffer.trim())
+      answer.finished = true
     }
     finally {
       reader.cancel().catch(() => {})
@@ -454,10 +489,16 @@ function OpenRouterTtsEngine() {
   const models = {lite: "google/gemini-3.8-flash-lite-tts", standard: "google/gemini-3.8-flash-tts"}
   const voices = ["Zephyr", "Puck", "Charon", "Kore", "Fenrir", "Leda", "Orus", "Aoede", "Callirrhoe", "Autonoe", "Enceladus", "Iapetus", "Umbriel", "Algieba", "Despina", "Erinome", "Algenib", "Rasalgethi", "Laomedeia", "Achernar", "Alnilam", "Schedar", "Gacrux", "Pulcherrima", "Achird", "Zubenelgenubi", "Vindemiatrix", "Sadachbia", "Sadaltager", "Sulafat"]
   const langs = ["en-US", "en-GB", "de-DE", "de-CH", "de-AT"]
+  // Seconds of audio per character of text, the figure js/speech.js reckons with too.
+  const playingTime = 0.059
   const refusals = {401: "OpenRouter refused the API key.", 402: "The OpenRouter credit is used up.", 429: "OpenRouter is busy, try again in a moment."}
   this.test = async function(apiKey) {
     const res = await fetch(endpoint, request(apiKey, "Hallo.", "Algenib", models.standard))
     if (!res.ok) throw explained(await providerErrorFrom(res))
+    // The key has passed by now; audio that breaks off or hangs is billed, at the text's playing time.
+    const seconds = await promiseTimeout(5000, "The audio did not end", res.arrayBuffer())
+      .then(body => body.byteLength / 48000, () => playingTime * "Hallo.".length)
+    return {model: "standard", characters: "Hallo.".length, seconds}
   }
   this.speak = function(utterance, options, playbackState$) {
     const urlPromise = getAudioUrl(utterance, options)
@@ -507,15 +548,22 @@ function OpenRouterTtsEngine() {
     if (!Object.hasOwn(models, model)) throw new Error("Unknown Gemini model: " + model)
     const {openrouterCreds} = await getSettings(["openrouterCreds"])
     if (!openrouterCreds) throw new Error("No OpenRouter key is saved.")
+    const prices = currentGeminiPrices()
     const res = await fetchWithRetry(endpoint, request(openrouterCreds.apiKey, text, voiceId, models[model]), {engine: "openrouter", method: "POST", voice: voiceId, text, model})
       .catch(err => { throw explained(err) })
     if (!/^audio\//.test(res.headers.get("content-type") || "")) throw new Error("OpenRouter's answer was not audio")
-    const pcm = new Uint8Array(await res.arrayBuffer())
-    if (!pcm.length) throw new Error("OpenRouter returned no audio")
-    // Billed by audio length, so audio far beyond the text's playing time (0.059 s per character, js/speech.js) stops the read.
+    const count = seconds => countCost(prices.then(known => geminiCost(known, model, text.length, seconds)))
+    // An answer that breaks off is billed, so it counts at the text's playing time.
+    const pcm = new Uint8Array(await res.arrayBuffer().catch(async err => {
+      await count(playingTime * text.length)
+      throw err
+    }))
     const seconds = pcm.length / 48000
+    await count(seconds)
+    if (!pcm.length) throw new Error("OpenRouter returned no audio")
+    // Billed by audio length, so audio far beyond the text's playing time stops the read.
     // keepCached: a fetch-ahead and the later speak of this piece get this rejection instead of a new billed request.
-    if (seconds > 3 * 0.059 * text.length + 10) throw Object.assign(new Error(`OpenRouter returned ${Math.round(seconds)} s of audio for ${text.length} characters; the read stops to keep the cost down`), {keepCached: true})
+    if (seconds > 3 * playingTime * text.length + 10) throw Object.assign(new Error(`OpenRouter returned ${Math.round(seconds)} s of audio for ${text.length} characters; the read stops to keep the cost down`), {keepCached: true})
     const wav = new Uint8Array(44 + pcm.length)
     wav.set(new Uint8Array(wavHeader(pcm.length, 24000)), 0)
     wav.set(pcm, 44)
@@ -544,6 +592,7 @@ function MistralTtsEngine() {
   this.test = async function(apiKey) {
     const res = await fetch(endpoint + "/audio/speech", request(apiKey, "Hi.", "voice_481", 1))
     if (!res.ok) throw await providerErrorFrom(res)
+    return {characters: "Hi.".length}
   }
   this.speak = function(utterance, options, playbackState$) {
     const urlPromise = getAudioUrl(utterance, options)
@@ -614,6 +663,7 @@ function MistralTtsEngine() {
     if (!mistralCreds) throw new Error("No Mistral key is saved.")
     if (!voiceId) voiceId = await resolveVoiceId(voiceName)
     const res = await fetchWithRetry(endpoint + "/audio/speech", request(mistralCreds.apiKey, text, voiceId, expressiveness), {engine: "mistral", method: "POST", voice: voiceId, text, expressiveness})
+    await countCost(listCost("voxtral-mini-tts-3-0", {characters: text.length}))
     return {type: "audio/mpeg", bytes: Uint8Array.from(atob((await res.json()).audio_data), c => c.charCodeAt(0))}
   }
 }

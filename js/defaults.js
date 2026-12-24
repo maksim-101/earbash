@@ -806,6 +806,53 @@ function detectTabLanguage(tabId) {
   })
 }
 
+// The language rule of a read, here so the background can tell a page's language the same way before a read.
+const LANGUAGE_SAMPLE_CHARS = 240
+
+function preprocess(text) {
+  text = truncateRepeatedChars(text, 3)
+  return text.replace(/https?:\/\/\S+/g, "HTTP URL.")
+}
+
+function combineTexts(output, texts) {
+  for (var i=0; i<texts.length && output.length<LANGUAGE_SAMPLE_CHARS; i++) output += (texts[i] + " ");
+  return output;
+}
+
+function detectLanguageOf(text, declared) {
+  return browserDetectLanguage(text, declared)
+    .then(function(lang) {
+      //exclude commonly misdetected languages in short text
+      return text.length < 100 && ["cy", "eo"].includes(lang) ? null : lang
+    })
+}
+
+function browserDetectLanguage(text, declared) {
+  if (!brapi.i18n.detectLanguage) return Promise.resolve(null);
+  return new Promise(function(fulfill) {
+    brapi.i18n.detectLanguage(text, fulfill);
+  })
+  .then(function(result) {
+    //a short text with an unreliable guess keeps the language the page declares
+    if (result && !(text.length < 100 && result.isReliable === false)) {
+        var list = result.languages.filter(function(item) {return item.language != "und"});
+        list.sort(function(a,b) {return b.percentage-a.percentage});
+        //the Search browser's percentage is how sure Apple's recognizer is, not a share of the text as in Chromium: an unsure
+        //guess (foreign names in the opening) does not overrule the language the page declares
+        return list[0] && (!inSearchBrowser || list[0].percentage >= 80 || !declared) ? list[0].language : null;
+    }
+    else {
+      return null;
+    }
+  })
+}
+
+function chooseLanguage(declared, detected) {
+  var lang = (!detected || declared && declared.startsWith(detected)) ? declared : detected
+  console.log("Declared", declared, "- Detected", detected, "- Chosen", lang)
+  return config.langMap[lang] || lang || 'en-US'
+}
+
 function truncateRepeatedChars(text, max) {
   var result = ""
   var startIndex = 0

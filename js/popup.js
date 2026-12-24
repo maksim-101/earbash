@@ -58,7 +58,14 @@ async function init() {
   for (const radio of document.querySelectorAll(".model input")) radio.onchange = onModelChange
   for (const button of document.querySelectorAll(".preview")) button.onclick = onPreview
   for (const card of document.querySelectorAll(".card")) initCard(card)
+  brapi.storage.onChanged.addListener(changes => {
+    if (changes.geminiPrices) showEstimate().catch(console.error)
+    if (changes.spending) showMonth().catch(console.error)
+  })
 
+  measure().catch(console.error)
+  // As a window the popup stays open while its tab may go to another page.
+  if (queryString.tab) window.addEventListener("focus", () => measure().catch(console.error))
   await refreshMain()
   await refreshPlaybackControls()
   setInterval(() => refreshPlaybackControls().catch(console.error), 1000)
@@ -91,6 +98,51 @@ async function refreshMain() {
   const rate = document.getElementById("rate")
   rate.value = settings.rate || defaults.rate
   rate.oninput()
+  showEstimate().catch(console.error)
+  showMonth().catch(console.error)
+}
+
+// What Play would read, as {characters, lang}, or nothing: then the button says Play alone.
+let measured
+let measureCount = 0, measuredLast = 0
+
+// The price shown stands until the answer is there. An answer that a newer one has overtaken is dropped.
+async function measure() {
+  const count = ++measureCount
+  const result = await bgPageInvoke("measureTab", [await getTargetTabId()])
+  if (count < measuredLast) return
+  measuredLast = count
+  measured = result
+  await showEstimate()
+}
+
+async function showEstimate() {
+  const article = measured
+  const lang = article && parseLang(article.lang).lang
+  const select = lang && document.getElementById("voice-" + lang)
+  const [{geminiPrices}, model] = await Promise.all([getSettings(["geminiPrices"]), select && getGeminiModel(lang)])
+  // A newer measure shows its own price.
+  if (article !== measured) return
+  const cost = select && select.value ? estimateCost(geminiPrices || geminiStartPrices, select.value, model, lang, article.characters) : null
+  document.getElementById("play").textContent = cost == null ? "Play" : "Play · " + (cost < 0.01 ? "" : "about ") + dollarText(cost)
+}
+
+async function showMonth() {
+  // Asking also has the background read an old price list again.
+  const spending = await bgPageInvoke("getSpending")
+  const month = document.getElementById("month")
+  // Without a start date nothing has been counted, and $0.00 would look like a figure.
+  month.hidden = !spending || !spending.since || !document.getElementById("no-keys").hidden
+  if (month.hidden) return
+  const now = new Date(), since = new Date(spending.since)
+  const firstMonth = since.getFullYear() == now.getFullYear() && since.getMonth() == now.getMonth()
+  month.textContent = (firstMonth
+    ? "Since " + since.getDate() + " " + since.toLocaleString("en-US", {month: "short"})
+    : now.toLocaleString("en-US", {month: "long"}) + " so far") + ": " + dollarText(spending.dollars)
+}
+
+function dollarText(dollars) {
+  return dollars > 0 && dollars < 0.01 ? "under $0.01" : "$" + dollars.toFixed(2)
 }
 
 async function onVoiceChange(event) {
@@ -98,6 +150,7 @@ async function onVoiceChange(event) {
   preferredVoices[event.target.dataset.lang] = event.target.value
   await updateSettings({preferredVoices})
   await refreshModel(event.target.dataset.lang)
+  await showEstimate()
 }
 
 // Only Gemini voices come in two models, so the switch shows under them alone; German has none.
@@ -112,6 +165,7 @@ async function onModelChange(event) {
   const geminiModels = (await getSetting("geminiModels")) || {}
   geminiModels[event.target.closest(".model").dataset.lang] = event.target.value
   await updateSettings({geminiModels})
+  await showEstimate()
 }
 
 async function onPreview(event) {
@@ -139,8 +193,10 @@ async function getTargetTabId() {
   return queryString.tab ? Number(queryString.tab) : (await getActiveTab()).id
 }
 
+let reading = false
+
 async function refreshPlaybackControls() {
-  const [{state, playbackError}, {playingTabId}, tabId] = await Promise.all([
+  const [{state, playbackError, noAnswer}, {playingTabId}, tabId] = await Promise.all([
     bgPageInvoke("getPlaybackState"),
     brapi.storage.local.get(["playingTabId"]),
     getTargetTabId(),
@@ -149,6 +205,10 @@ async function refreshPlaybackControls() {
   document.getElementById("idle-controls").hidden = active
   document.getElementById("playing-controls").hidden = !active
   document.getElementById("pause").textContent = state == "PAUSED" ? "Resume" : "Pause"
+  const wasReading = reading
+  // A read from the context menu stores no tab, so it may be this one's.
+  reading = (playingTabId == null || playingTabId == tabId) && (state != "STOPPED" || !!noAnswer)
+  if (wasReading && !reading) measure().catch(console.error)
   if (state == "STOPPED" && playbackError) showStatus("#main-status", errorText(playbackError), "error")
 }
 
@@ -277,9 +337,11 @@ function initCard(card) {
     try {
       if (!apiKey) throw new Error("Paste an API key first.")
       if (!await permission) throw new Error("Permission not granted")
-      await provider.engine.test(apiKey)
+      const used = await provider.engine.test(apiKey)
       await updateSettings({[provider.setting]: {apiKey}})
       await clearSettings(provider.clear.filter(key => key != provider.setting))
+      // After the save, since the background asks for current prices only with a saved key. The card does not wait.
+      bgPageInvoke("countKeyTest", [card.dataset.provider, used]).catch(console.error)
       input.value = ""
       showStatus(status, provider.success, "ok")
       await refresh()

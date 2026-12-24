@@ -25,6 +25,7 @@ var handlers = {
   rewind: rewind,
   seek: seek,
   activateReader,
+  measureTab,
   openPopupWindow,
   openSettings,
   getReaderFonts,
@@ -36,12 +37,23 @@ var handlers = {
   logRequest: answerLogRequest,
   getSpeechVoice: async (voiceName, lang) => ({voice: await getSpeechVoice(voiceName, lang)}),
   fetchAudio: answerFetchAudio,
+  getSpending,
+  countKeyTest,
 }
 
 registerMessageListener("serviceWorker", handlers)
 
+// At every load, so the month's figure says since when it counts even before the first read.
+startSpending()
+
 function answerLogRequest(entry) {
   return writeRequestLog({...entry, t: Number.isFinite(entry.t) ? entry.t : Date.now(), context: senderContext(this.sender)})
+}
+
+// Only the popup tests keys, so no page can add to the month's figure.
+function countKeyTest(provider, use) {
+  if (senderContext(this.sender) != "popup") throw new Error("Only the popup reports a key test")
+  return countCost(keyTestCost(provider, use))
 }
 
 // A sender outside Earbash's own pages is a script on a web page, whatever its entry claims.
@@ -192,6 +204,9 @@ async function playText(text, opts) {
   const task = currentTask.begin()
   try {
     await unlockPageAudio(tab)
+    // A newer start may have come meanwhile, and the stored tab is then its own.
+    task.check()
+    await brapi.storage.local.set({selectionTabId: tab ? tab.id : null})
     await brapi.storage.local.remove("playingTabId")
     await preparePlayer(tab, task)
   }
@@ -240,9 +255,7 @@ async function startPlayTab(tab, release) {
     }
     else {
       const frameId = handler.getFrameId && await checked(getAllFrames(tab.id).then(frames => handler.getFrameId(frames)))
-      if (!await checked(contentScriptAlreadyInjected(tab, frameId))) {
-        await checked(injectContentScript(tab, frameId, handler.extraScripts))
-      }
+      await checked(loadPageScripts(tab, frameId, handler.extraScripts, () => task.check()))
       await checked(brapi.storage.local.set({"sourceUri": "contentscript:" + tab.id + (frameId ? ":" + frameId : "")}))
     }
 
@@ -320,6 +333,88 @@ async function reloadAndPlayTab(tabId) {
   await playTab(tab.id)
 }
 
+// Measurements under way, by tab.
+const measurements = new Map()
+
+// What Play would read in the tab, for the popup to price, or null. A popup opened again shares the measurement under
+// way, so that they do not queue up in a long page; one the page never answers is given up after 20 s.
+function measureTab(tabId) {
+  if (senderContext(this.sender) != "popup") throw new Error("Only the popup asks for a measurement")
+  if (!measurements.has(tabId)) {
+    measurements.set(tabId, withinOrElse(measurePage(tabId), null, 20000, false).finally(() => measurements.delete(tabId)))
+  }
+  return measurements.get(tabId)
+}
+
+// Begins no start and stores nothing, and runs nothing in a page that is being read or that another reader than the
+// general one would read.
+async function measurePage(tabId) {
+  const measurable = async () => {
+    const tab = await getTab(tabId)
+    return tab && tab.url && isOrdinaryArticle(tab.url) && !await isBeingRead(tab.id) ? tab : null
+  }
+  try {
+    if (!await measurable()) return null
+    // Waited for before the loading, which a Play pressed meanwhile would otherwise wait on.
+    if (!await waitUntilParsed(tabId)) return null
+    const start = currentTask.task
+    // Asked again: the wait may have outlasted the page, or a start may have come.
+    const tab = await measurable()
+    if (!tab) return null
+    await loadPageScripts(tab, undefined, undefined, () => {
+      // A Play pressed meanwhile may have stopped waiting for this loading and put the scripts in itself.
+      if (currentTask.task != start) throw new Error("A start has come")
+    })
+    if (await isBeingRead(tab.id)) return null
+    const measured = await sendToPage(tab.id, {dest: "contentScript", method: "measure"}, 0)
+    if (!measured || measured.error) return null
+    const {characters, lang, sample} = measured
+    const language = chooseLanguage(lang, await detectLanguageOf(sample, lang) || "")
+    // The tab may have gone to another page meanwhile; another place on the same page is the same text.
+    const pageOf = ({url}) => url.split("#")[0]
+    return pageOf(await getTab(tabId)) == pageOf(tab) ? {characters, lang: language} : null
+  }
+  catch (err) {
+    return null
+  }
+}
+
+// Asks the player directly: sendToPlayer and getPlaybackState forget a lost player or hand its read over.
+async function isBeingRead(tabId) {
+  if (pendingPlayTabs.has(tabId)) return true
+  // A selection read has no playingTabId, which stands for a tab the reader follows.
+  const {playingTabId, selectionTabId} = await brapi.storage.local.get(["playingTabId", "selectionTabId"])
+  if ((playingTabId ?? selectionTabId) != tabId) return false
+  if (currentTask.isActive()) return true
+  const player = await getActivePlayer()
+  if (!player) return false
+  const message = {dest: "player", playerId: player.id, method: "getPlaybackState"}
+  const answer = await withinOrElse(deliverToPlayer(player, message).catch(() => null), null, 500, false)
+  if (answer) return answer.state != "STOPPED"
+  // Silent: gone with its page, or there and unable to answer.
+  return await playerIsThere(player) !== false
+}
+
+// Some page readers mark the page once, when they are loaded, so the page is parsed first. False where the page
+// refuses, gives no answer, shows a PDF, or is still being parsed after 10 s.
+async function waitUntilParsed(tabId) {
+  const end = Date.now() + 10000
+  while (Date.now() < end) {
+    const asked = brapi.scripting.executeScript({target: {tabId}, func: () => {
+      // A PDF, or a page that holds nothing else: Play refuses it, so nothing is loaded into it.
+      const only = document.body && document.body.children.length == 1 && document.body.children[0]
+      const isPdf = document.contentType == "application/pdf" || only && only.matches("embed[type='application/pdf']")
+      return isPdf ? null : document.readyState
+    }})
+    const answer = await withinOrElse(asked, null, end - Date.now(), false)
+    const state = answer && answer[0] && answer[0].result
+    if (typeof state != "string") return false
+    if (state != "loading") return true
+    await waitMillis(100)
+  }
+  return false
+}
+
 // Logged so a Stop that seems to do nothing shows whether it reached the background and a player.
 function stop() {
   currentTask.cancel()
@@ -391,21 +486,26 @@ function handleHeadlessError(err) {
   //TODO: let user knows somehow
 }
 
-async function contentScriptAlreadyInjected(tab, frameId) {
+// Which of the two groups of page scripts the page has: the helpers with content.js, and a reader for the page.
+async function pageScriptsLoaded(tab, frameId) {
   const items = await brapi.scripting.executeScript({
     target: {
       tabId: tab.id,
       frameIds: frameId ? [frameId] : undefined,
     },
     func: function() {
-      return typeof brapi != "undefined"
+      // An element of the page can stand under any name, but never as a function. Looking into one that is a frame of
+      // another site throws.
+      let reader = false
+      try { reader = typeof readAloudDoc == "object" && !!readAloudDoc && typeof readAloudDoc.getTexts == "function" } catch (err) {}
+      return {helpers: typeof registerMessageListener == "function", reader}
     }
   }).catch(async err => {
     logRequest({engine: "play", text: "page access refused" + (tab && tab.url ? "" : " (address hidden)") + ": " + err.message})
     throw await pageAccessError(tab, err)
   })
   // The first touch of the page. Where Safari keeps the extension out (its own pages), the call returns no answer instead of failing.
-  if (!items || !items[0] || typeof items[0].result != "boolean") {
+  if (!items || !items[0] || !items[0].result || typeof items[0].result.helpers != "boolean") {
     logRequest({engine: "play", text: "page access refused: " + JSON.stringify(items)})
     throw await pageAccessError(tab)
   }
@@ -428,8 +528,8 @@ async function pageAccessError(tab, err) {
   return new Error(JSON.stringify({code}))
 }
 
-async function injectContentScript(tab, frameId, extraScripts) {
-  await brapi.scripting.executeScript({
+async function injectContentScript(tab, frameId, extraScripts, loaded = {}) {
+  if (!loaded.helpers) await brapi.scripting.executeScript({
     target: {
       tabId: tab.id,
       frameIds: frameId ? [frameId] : undefined,
@@ -442,6 +542,7 @@ async function injectContentScript(tab, frameId, extraScripts) {
       "js/content.js",
     ]
   })
+  if (loaded.reader) return
   // Without a frameId, Safari may take the answer of another frame (a consent iframe) as undefined.
   const files = extraScripts || await sendToPage(tab.id, {dest: "contentScript", method: "getRequireJs"}, frameId || 0)
   if (files && files.error) throw new Error(files.error.message)
@@ -457,6 +558,27 @@ async function injectContentScript(tab, frameId, extraScripts) {
     files: files
   })
   console.info("Content handler", files)
+}
+
+// Loadings under way, by tab and frame: js/defaults.js throws when a page gets it twice.
+const pendingLoadings = new Map()
+
+// stillWanted throws when the caller's start was canceled, so that nothing more goes into the page.
+async function loadPageScripts(tab, frameId, extraScripts, stillWanted) {
+  const key = tab.id + ":" + (frameId || 0)
+  // Another loading is only waited for: it may have failed, hang, or belong to a page since left, so the page is asked again.
+  while (pendingLoadings.has(key)) {
+    const other = pendingLoadings.get(key)
+    if (await withinOrElse(other, false, 3000, false) === false && pendingLoadings.get(key) === other) pendingLoadings.delete(key)
+  }
+  const loading = (async () => {
+    const loaded = await pageScriptsLoaded(tab, frameId)
+    if (stillWanted) stillWanted()
+    await injectContentScript(tab, frameId, extraScripts, loaded)
+  })()
+  const done = loading.catch(() => {}).then(() => { if (pendingLoadings.get(key) === done) pendingLoadings.delete(key) })
+  pendingLoadings.set(key, done)
+  return loading
 }
 
 async function relayToContentScript(tabId, message, frameId, token) {
@@ -876,7 +998,7 @@ async function sendToPlayer(message) {
   let result
   try {
     if (inSearchBrowser && await playerIsThere(player) === false) throw new Error("The player is gone")
-    const sent = inSearchBrowser && player.frame ? brapi.tabs.sendMessage(player.tabId, message, {frameId: player.frameId}) : brapi.runtime.sendMessage(message)
+    const sent = deliverToPlayer(player, message)
     result = await (inSearchBrowser && ["getPlaybackState", "stop"].includes(message.method) ? withinOrElse(sent, undefined, 2000, false) : sent)
   }
   catch (err) {
@@ -889,6 +1011,10 @@ async function sendToPlayer(message) {
   if (result === undefined && (player.frame || inSearchBrowser) && ["getPlaybackState", "stop"].includes(message.method)) logRequest({engine: "player", text: (player.frame ? "frame" : "tab") + " player gave no answer to " + message.method})
   if (result && result.error) throw result.error
   else return result
+}
+
+function deliverToPlayer(player, message) {
+  return inSearchBrowser && player.frame ? brapi.tabs.sendMessage(player.tabId, message, {frameId: player.frameId}) : brapi.runtime.sendMessage(message)
 }
 
 // The read a frame player is giving, with the position its last state answer reported. A page can remove the frame
